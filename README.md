@@ -40,11 +40,17 @@ Sample posts and text in `[square brackets]` show on your machine (`make dev` se
    approve and merge it.
 
 `master` only accepts pull requests that Yug approved and whose tests passed. New commits on
-`dev` cancel an earlier approval. The rules are in `.github/rulesets/master.json`. GitHub
-doesn't read that file, so import it again in the repository's settings after a change.
+`dev` cancel an earlier approval.
+
+`dev` only accepts pull requests that pass the tests and scans, and that record a code review
+and a security review. [CLAUDE.md](CLAUDE.md) describes that standard.
+
+The rules for both branches are in `.github/rulesets/`. GitHub doesn't read those files, so
+import them again in the repository's settings after a change.
 
 CI runs linting, type checks, unit, integration and browser tests on every pull request
-into `dev` and on every push to `dev` and `master`.
+into `dev` and on every push to `dev` and `master`. So do a secret scan with gitleaks and code
+scanning with CodeQL. Pull requests also get a check for vulnerable dependencies.
 
 ## Deployment
 
