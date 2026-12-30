@@ -104,6 +104,8 @@ export type Aim = { focus: number; weights: number[] } | null;
 const GAP = 11;
 const VISIBLE_LAYERS = 4.2;
 const NO_DROP = -9;
+/** Looks a little below the top layer, because there is nothing above it to see. */
+const HIGHEST_VIEW = 0.6;
 const RESTING_WEIGHT = 0.12;
 
 export class StackView extends View {
@@ -184,7 +186,10 @@ export class StackView extends View {
     const isPhone = width < 600;
     return {
       scale: Math.min(width / (isPhone ? 41 : 44), height / 46, 26),
-      centreY: -this.focus * GAP * Math.cos(PITCH) - 2.5 + (isPhone ? 1 : 0),
+      centreY:
+        -Math.max(this.focus, HIGHEST_VIEW) * GAP * Math.cos(PITCH) -
+        2.5 +
+        (isPhone ? 1 : 0),
     };
   }
 

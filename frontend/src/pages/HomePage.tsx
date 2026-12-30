@@ -13,12 +13,21 @@ import styles from "./HomePage.module.css";
 
 const SUGGESTIONS = 3;
 
-/** Shown before there are any posts. */
+/** The stack is never shorter than this. */
+const MIN_LAYERS = 5;
+
 const allPrograms: Layer[] = (Object.keys(programs) as ProgramName[]).map(
   (program) => ({ program, topic: programs[program].topic }),
 );
 const allLit: Aim = { focus: 1, weights: allPrograms.map(() => 1) };
 const noLayers: Layer[] = [];
+
+/** While there are only a few posts, plates that nobody has written about yet lie under them. */
+function toLayers(posts: Layer[]): Layer[] {
+  const used = new Set(posts.map(({ program }) => program));
+  const spare = allPrograms.filter(({ program }) => !used.has(program));
+  return [...posts, ...spare.slice(0, Math.max(0, MIN_LAYERS - posts.length))];
+}
 
 export function HomePage() {
   const profileState = useOutletContext<ProfileState>();
@@ -42,7 +51,7 @@ export function HomePage() {
 
   const layers = useMemo(() => {
     if (postsState.status === "loading") return noLayers;
-    return posts?.length ? posts : allPrograms;
+    return posts?.length ? toLayers(posts) : allPrograms;
   }, [postsState.status, posts]);
   const aim = useMemo((): Aim | undefined => {
     if (postsState.status === "loading") return undefined;
