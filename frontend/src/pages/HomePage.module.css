@@ -47,11 +47,20 @@
   line-height: 1;
 }
 
-.intro p {
-  min-height: 4.26em;
+/* Room for three lines, so the page does not jump while they load. */
+.about {
+  min-height: 85px;
   margin-top: 24px;
   font-size: 20px;
   line-height: 1.42;
+}
+
+.about p + p {
+  margin-top: 0.7em;
+}
+
+.intro a {
+  margin-top: 22px;
 }
 
 .ask {
@@ -113,7 +122,7 @@
     font-size: 58px;
   }
 
-  .intro p {
+  .about {
     margin-top: 16px;
     font-size: 18px;
   }

@@ -1,4 +1,4 @@
-"""Reads who Yug is, and what he has done, from content/profile.yaml.
+"""Reads who Yug is, and what Yug has built, from content/profile.yaml.
 
 Text in [square brackets] is a placeholder that still needs Yug's own words. It is shown while
 the site is being worked on and left out of the live site.
@@ -6,7 +6,6 @@ the site is being worked on and left out of the live site.
 
 import re
 from pathlib import Path
-from typing import Any
 
 import yaml
 from pydantic import ValidationError
@@ -15,9 +14,6 @@ from app.models import Profile
 
 PLACEHOLDER = re.compile(r"\[.*\]", re.DOTALL)
 
-# Without one of these an entry has nothing to show, so the whole entry goes.
-REQUIRED_KEYS = ("name", "title", "label", "url")
-
 
 class InvalidProfileError(ValueError):
     """profile.yaml is malformed."""
@@ -25,14 +21,6 @@ class InvalidProfileError(ValueError):
 
 def is_placeholder(value: object) -> bool:
     return isinstance(value, str) and PLACEHOLDER.search(value) is not None
-
-
-def without_placeholders(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [
-        {key: value for key, value in entry.items() if not is_placeholder(value)}
-        for entry in entries
-        if not any(is_placeholder(entry.get(key)) for key in REQUIRED_KEYS)
-    ]
 
 
 def load_profile(content_dir: Path, *, include_placeholders: bool = False) -> Profile:
@@ -44,10 +32,13 @@ def load_profile(content_dir: Path, *, include_placeholders: bool = False) -> Pr
         raise InvalidProfileError(f"profile.yaml: {error}") from error
     if include_placeholders:
         return profile
-    data = profile.model_dump()
-    return Profile.model_validate(
-        {
-            key: without_placeholders(value) if isinstance(value, list) else value
-            for key, value in data.items()
-        }
+    return Profile(
+        name=profile.name,
+        about=[text for text in profile.about if not is_placeholder(text)],
+        booking_url=None if is_placeholder(profile.booking_url) else profile.booking_url,
+        links=[
+            link
+            for link in profile.links
+            if not is_placeholder(link.label) and not is_placeholder(link.url)
+        ],
     )

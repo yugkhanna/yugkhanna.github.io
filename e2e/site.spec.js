@@ -41,8 +41,8 @@ test("a visitor can ask the stack", async ({ page }) => {
 });
 
 test("the live site leaves out samples and placeholders", async ({ page }) => {
-  await page.goto("/work");
-  await expect(page.getByText("Real project")).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText("Summary used by tests only.")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("[");
   await page.goto("/blog/sample-post");
   await expect(
@@ -143,7 +143,7 @@ test("an AI agent and the person see the same answer", async ({ page }) => {
 for (const width of [320, 390, 768, 1101, 1920])
   test(`pages fit a screen ${width} pixels wide`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/", "/work", "/blog", "/blog/newer-post"]) {
+    for (const path of ["/", "/blog", "/blog/newer-post"]) {
       await page.goto(path);
       await expect(page.getByRole("link", { name: "GitHub" })).toBeVisible();
       // The page clips what sticks out, so look at each control and line of text instead.

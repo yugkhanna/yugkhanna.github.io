@@ -10,28 +10,30 @@ FIXTURES = Path(__file__).parent.parent / "fixtures"
 
 def test_placeholders_are_left_out() -> None:
     profile = load_profile(FIXTURES)
-    assert [(project.name, project.summary) for project in profile.projects] == [
-        ("Real project", None)
-    ]
-    assert profile.roles[0].place == "Somewhere"
-    assert profile.roles[0].years is None
+    assert profile.about == ["Summary used by tests only."]
+    assert profile.booking_url == "https://example.com/book"
     assert [link.label for link in profile.links] == ["GitHub"]
 
 
 def test_placeholders_are_kept_when_asked_for() -> None:
     profile = load_profile(FIXTURES, include_placeholders=True)
-    assert len(profile.projects) == 2
-    assert profile.roles[0].years == "[Year] to now"
+    assert profile.about[1] == "Before this I [did something]."
+    assert [link.label for link in profile.links] == ["GitHub", "Email"]
 
 
-def test_the_real_profile_has_no_brackets_once_live() -> None:
-    assert "[" not in "".join(
-        str(value)
-        for entries in load_profile(DEFAULT_CONTENT_DIR).model_dump().values()
-        if isinstance(entries, list)
-        for entry in entries
-        for value in entry.values()
+def test_a_placeholder_booking_link_is_left_out(tmp_path: Path) -> None:
+    text = (FIXTURES / "profile.yaml").read_text(encoding="utf-8")
+    (tmp_path / "profile.yaml").write_text(
+        text.replace("https://example.com/book", '"[link]"'), encoding="utf-8"
     )
+    assert load_profile(tmp_path).booking_url is None
+
+
+def test_the_real_profile_has_no_placeholders_once_live() -> None:
+    profile = load_profile(DEFAULT_CONTENT_DIR)
+    texts = [*profile.about, profile.booking_url or ""]
+    texts += [text for link in profile.links for text in (link.label, link.url)]
+    assert not [text for text in texts if "[" in text]
 
 
 def test_rejects_a_malformed_profile(tmp_path: Path) -> None:

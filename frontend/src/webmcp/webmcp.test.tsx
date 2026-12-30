@@ -31,7 +31,7 @@ async function renderWithWebMcp(path = "/") {
       "ask_the_stack",
       "list_posts",
       "read_post",
-      "get_work",
+      "about_yug",
       "open_page",
     ]);
   });
@@ -44,14 +44,14 @@ async function renderWithWebMcp(path = "/") {
 }
 
 describe("WebMCP tools", () => {
-  it("lets an agent list and read posts, and look up work", async () => {
+  it("lets an agent list and read posts, and learn about Yug", async () => {
     stubApi(site);
     const { call } = await renderWithWebMcp();
     expect(JSON.parse(await call("list_posts"))).toEqual([post, olderPost]);
     expect(JSON.parse(await call("read_post", { slug: "a-post" }))).toEqual(
       post,
     );
-    expect(JSON.parse(await call("get_work"))).toEqual(profile);
+    expect(JSON.parse(await call("about_yug"))).toEqual(profile);
     await expect(call("read_post")).rejects.toThrow("slug is required");
   });
 
@@ -69,19 +69,19 @@ describe("WebMCP tools", () => {
 
   it("answers an agent without leaving another page", async () => {
     stubApi(site);
-    const { call } = await renderWithWebMcp("/work");
+    const { call } = await renderWithWebMcp("/blog");
     await act(() => call("ask_the_stack", { question: "How do agents work?" }));
     expect(
-      await screen.findByRole("heading", { name: "What I built" }),
+      await screen.findByRole("heading", { name: "Deeper is older" }),
     ).toBeInTheDocument();
   });
 
   it("lets an agent open known pages and posts only", async () => {
     stubApi(site);
     const { call } = await renderWithWebMcp();
-    await act(() => call("open_page", { page: "work" }));
+    await act(() => call("open_page", { page: "blog" }));
     expect(
-      await screen.findByRole("heading", { name: "What I built" }),
+      await screen.findByRole("heading", { name: "Deeper is older" }),
     ).toBeInTheDocument();
     await act(() => call("open_page", { page: "blog", slug: "a-post" }));
     expect(await screen.findByText("The body")).toBeInTheDocument();

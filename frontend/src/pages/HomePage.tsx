@@ -2,6 +2,7 @@ import { useCallback, useMemo } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router";
 import { Answer } from "../components/Answer";
 import { AskForm } from "../components/AskForm";
+import { BookButton, BookCall } from "../components/BookCall";
 import type { ProfileState } from "../components/Layout";
 import { type ProgramName, askTheStack, fetchPosts } from "../lib/api";
 import { useFetch } from "../lib/useFetch";
@@ -20,7 +21,9 @@ const allLit: Aim = { focus: 1, weights: allPrograms.map(() => 1) };
 const noLayers: Layer[] = [];
 
 export function HomePage() {
-  const profile = useOutletContext<ProfileState>();
+  const profileState = useOutletContext<ProfileState>();
+  const profile =
+    profileState.status === "ready" ? profileState.data : undefined;
   const [params, setParams] = useSearchParams();
   const postsState = useFetch(fetchPosts);
   const posts = postsState.status === "ready" ? postsState.data : undefined;
@@ -65,7 +68,12 @@ export function HomePage() {
             Yug <br />
             Khanna
           </h1>
-          <p>{profile.status === "ready" && profile.data.intro}</p>
+          <div className={styles.about}>
+            {profile?.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          {profile?.booking_url && <BookButton url={profile.booking_url} />}
         </div>
         <Stack layers={layers} aim={aim} className={styles.stack} />
         {posts && posts.length > 0 && (
@@ -82,6 +90,7 @@ export function HomePage() {
         )}
       </div>
       {posts && posts.length > 0 && <HowItWorks />}
+      {profile?.booking_url && <BookCall url={profile.booking_url} />}
     </>
   );
 }

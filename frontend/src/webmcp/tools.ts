@@ -1,7 +1,7 @@
 import { askTheStack, fetchPost, fetchPosts, fetchProfile } from "../lib/api";
 import type { WebMcpTool } from "./types";
 
-const PAGES = { home: "/", work: "/work", blog: "/blog" } as const;
+const PAGES = { home: "/", blog: "/blog" } as const;
 
 const isPage = (value: unknown): value is keyof typeof PAGES =>
   typeof value === "string" && Object.hasOwn(PAGES, value);
@@ -63,9 +63,9 @@ export function createTools({ navigate, getPath }: Site): WebMcpTool[] {
         JSON.stringify(await fetchPost(requireText(slug, "slug"))),
     },
     {
-      name: "get_work",
+      name: "about_yug",
       description:
-        "Get Yug Khanna's projects, roles, skills and profile links.",
+        "Get a short summary of Yug Khanna and what Yug has built, profile links, and the address for booking a 15 minute call.",
       inputSchema: { type: "object", properties: {} },
       annotations: { readOnlyHint: true },
       execute: async () => JSON.stringify(await fetchProfile()),

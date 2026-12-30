@@ -38,7 +38,6 @@ export function Layout() {
             <NavLink to="/" end>
               Home
             </NavLink>
-            <NavLink to="/work">Work</NavLink>
             <NavLink to="/blog">Blog</NavLink>
           </nav>
         </div>

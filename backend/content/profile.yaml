@@ -1,57 +1,20 @@
-# Who Yug is and what he has done. Text in [square brackets] still needs Yug's own words:
+# What the home page says about Yug. Text in [square brackets] still needs Yug's own words:
 # it shows on local and preview sites, and is left out of the live one.
-# `program` picks the small animation on the plate. See README.md for the list.
 
 name: Yug Khanna
-intro: >-
-  I build software, AI and agentic systems. Every post I write becomes a layer in this stack,
-  and every layer is a small program, running right now.
 
-projects:
-  - name: "[Project name]"
-    summary: "[What it does, who uses it, and the result]"
-    program: sort
-  - name: "[Project name]"
-    summary: "[The hard part, and how you solved it]"
-    program: waves
-  - name: "[Project name]"
-    summary: "[What changed because of it]"
-    program: life
+# The summary under the name, one paragraph per item. Not a resume: say it the way you would tell
+# a friend. A paragraph with anything in [brackets] is left out of the live site as a whole.
+about:
+  - >-
+    I build software, AI and agentic systems. This site is one of them: every post becomes a layer
+    in the stack, and every layer is a small program, running right now.
+  - >-
+    Before this I [built the coolest thing you have made] and [cracked the problem everyone was
+    stuck on]. Away from the keyboard, [what you do for fun].
 
-# The last two come from the 2018 site.
-roles:
-  - title: "[Current role]"
-    place: "[Company, and what you own there]"
-    years: "[Year] to now"
-  - title: "[Previous role]"
-    place: "[Company, and one result]"
-    years: "[Years]"
-  - title: Microsoft Student Partner
-    place: University of Waterloo
-    years: "[Years]"
-  - title: Computer engineering (co‑op)
-    place: University of Waterloo
-    years: "[Years]"
-
-skills:
-  - name: Python
-    detail: services, data and agents
-    program: python
-  - name: C++
-    detail: "[what you use it for]"
-    program: small
-  - name: AWS and Azure
-    detail: where things run
-    program: cache
-  - name: Deep learning
-    detail: training and testing models
-    program: curve
-  - name: Agentic systems
-    detail: tools, evaluation, WebMCP
-    program: agents
-  - name: Testing
-    detail: unit and integration
-    program: test
+# Where "Book a 15 min call with me" goes, such as a Cal.com page. The button is hidden while this is a placeholder.
+booking_url: "[your booking link]"
 
 # These addresses come from the 2018 site.
 links:

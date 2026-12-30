@@ -1,19 +1,8 @@
 name: Test Person
-intro: Intro used by tests only.
-projects:
-  - name: Real project
-    summary: "[Summary to write]"
-    program: sort
-  - name: "[Project name]"
-    program: life
-roles:
-  - title: Engineer
-    place: Somewhere
-    years: "[Year] to now"
-skills:
-  - name: Python
-    detail: services
-    program: python
+about:
+  - Summary used by tests only.
+  - Before this I [did something].
+booking_url: https://example.com/book
 links:
   - label: GitHub
     url: https://example.com/github

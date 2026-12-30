@@ -4,6 +4,7 @@ import { agents } from "./agents";
 import { ask } from "./ask";
 import { attention } from "./attention";
 import { cache } from "./cache";
+import { call } from "./call";
 import { curve } from "./curve";
 import { evaluation } from "./eval";
 import { life } from "./life";
@@ -44,6 +45,7 @@ export const programs: Record<ProgramName, Program> = {
   ask,
   attention,
   cache,
+  call,
   curve,
   eval: evaluation,
   life,
