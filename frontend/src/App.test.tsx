@@ -15,9 +15,9 @@ describe("App", () => {
   it("moves between pages from the navigation", async () => {
     stubApi(site);
     renderAt("/");
-    await userEvent.click(screen.getByRole("link", { name: "Work" }));
+    await userEvent.click(screen.getByRole("link", { name: "Blog" }));
     expect(
-      await screen.findByRole("heading", { name: "What I built" }),
+      await screen.findByRole("heading", { name: "Deeper is older" }),
     ).toBeInTheDocument();
   });
 
@@ -42,7 +42,7 @@ describe("App", () => {
     expect(localStorage.getItem("theme")).toBe("Midnight");
   });
 
-  it.each(["/nowhere", "/blog/missing"])(
+  it.each(["/nowhere", "/work", "/blog/missing"])(
     "shows not found at %s",
     async (path) => {
       stubApi({});
@@ -101,6 +101,42 @@ describe("home page", () => {
     renderAt("/");
     expect(await screen.findByText("The introduction")).toBeInTheDocument();
     expect(screen.queryByLabelText("Ask the stack")).not.toBeInTheDocument();
+  });
+});
+
+describe("home page summary", () => {
+  it("tells the visitor about Yug and offers a call", async () => {
+    stubApi(site);
+    renderAt("/");
+    expect(await screen.findByText("A highlight")).toBeInTheDocument();
+    const buttons = screen.getAllByRole("link", {
+      name: "Book a 15 min consultation",
+    });
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons)
+      expect(button).toHaveAttribute("href", "https://example.com/book");
+  });
+
+  it("leaves out the call until there is a booking page", async () => {
+    stubApi({
+      ...site,
+      "/api/profile": { ...profile, booking_url: null },
+    });
+    renderAt("/");
+    expect(await screen.findByText("The introduction")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Book a 15 min consultation/),
+    ).not.toBeInTheDocument();
+  });
+
+  it("never links to a placeholder", async () => {
+    stubApi({
+      ...site,
+      "/api/profile": { ...profile, booking_url: "[your booking link]" },
+    });
+    renderAt("/");
+    const [button] = await screen.findAllByText("Book a 15 min consultation");
+    expect(button).not.toHaveAttribute("href");
   });
 });
 
@@ -207,26 +243,5 @@ describe("post page", () => {
     const guessing = await screen.findByRole("button", { name: "Guessing" });
     await userEvent.click(guessing);
     expect(guessing).toHaveAttribute("aria-pressed", "true");
-  });
-});
-
-describe("work page", () => {
-  it("shows projects, roles and skills", async () => {
-    stubApi(site);
-    renderAt("/work");
-    expect(
-      await screen.findByRole("link", { name: "A project" }),
-    ).toHaveAttribute("href", "https://example.com/project");
-    expect(screen.getByText("Engineer")).toBeInTheDocument();
-    expect(screen.getByText("Python")).toBeInTheDocument();
-  });
-
-  it("leaves out the parts that are empty", async () => {
-    stubApi({ "/api/profile": { ...profile, projects: [], roles: [] } });
-    renderAt("/work");
-    expect(
-      await screen.findByRole("heading", { name: "My work" }),
-    ).toBeInTheDocument();
-    expect(screen.queryByText("Where I was")).not.toBeInTheDocument();
   });
 });

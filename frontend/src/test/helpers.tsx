@@ -38,17 +38,8 @@ export const post: Post = {
 
 export const profile: Profile = {
   name: "Test Person",
-  intro: "The introduction",
-  projects: [
-    {
-      name: "A project",
-      summary: "What it does",
-      program: "sort",
-      url: "https://example.com/project",
-    },
-  ],
-  roles: [{ title: "Engineer", place: "Somewhere", years: null }],
-  skills: [{ name: "Python", detail: "services", program: "python" }],
+  about: ["The introduction", "A highlight"],
+  booking_url: "https://example.com/book",
   links: [{ label: "GitHub", url: "https://example.com/github" }],
 };
 

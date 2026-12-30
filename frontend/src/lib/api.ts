@@ -7,6 +7,7 @@ export type ProgramName =
   | "ask"
   | "attention"
   | "cache"
+  | "call"
   | "curve"
   | "eval"
   | "life"
@@ -49,15 +50,9 @@ export interface AskResult {
 
 export interface Profile {
   name: string;
-  intro: string;
-  projects: {
-    name: string;
-    summary: string | null;
-    program: ProgramName;
-    url: string | null;
-  }[];
-  roles: { title: string; place: string | null; years: string | null }[];
-  skills: { name: string; detail: string | null; program: ProgramName }[];
+  /** One paragraph per item. */
+  about: string[];
+  booking_url: string | null;
   links: { label: string; url: string }[];
 }
 

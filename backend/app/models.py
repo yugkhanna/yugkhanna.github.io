@@ -13,6 +13,7 @@ Program = Literal[
     "ask",
     "attention",
     "cache",
+    "call",
     "curve",
     "eval",
     "life",
@@ -90,25 +91,6 @@ class ProfileModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class Project(ProfileModel):
-    name: str
-    summary: str | None = None
-    program: Program
-    url: str | None = None
-
-
-class Role(ProfileModel):
-    title: str
-    place: str | None = None
-    years: str | None = None
-
-
-class Skill(ProfileModel):
-    name: str
-    detail: str | None = None
-    program: Program
-
-
 class ProfileLink(ProfileModel):
     label: str
     url: str
@@ -116,8 +98,10 @@ class ProfileLink(ProfileModel):
 
 class Profile(ProfileModel):
     name: str
-    intro: str
-    projects: list[Project]
-    roles: list[Role]
-    skills: list[Skill]
+    about: list[str] = Field(
+        description="A short, informal summary with career highlights, one paragraph per item."
+    )
+    booking_url: str | None = Field(
+        default=None, description="Where anyone can book a 15 minute call with Yug."
+    )
     links: list[ProfileLink]

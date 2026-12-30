@@ -12,7 +12,7 @@ Stack: every blog post is a plate that runs a small program about its idea, and 
 | `frontend/src/theme/`  | The four colour themes. New visitors see Harbour                    |
 | `frontend/src/webmcp/` | The tools AI agents can use on the site, through WebMCP             |
 | `backend/`             | FastAPI, serving everything under `/api/`                           |
-| `backend/content/`     | Posts and the work page. [How to change them](backend/content/README.md) |
+| `backend/content/`     | Posts and the home page's words. [How to change them](backend/content/README.md) |
 | `e2e/`                 | Browser tests that run the front end and back end together          |
 | `vercel.json`          | Sends `/api/` to the back end and everything else to the front end  |
 
@@ -62,7 +62,7 @@ To undo a bad release, use Instant Rollback in Vercel.
 
 ## WebMCP
 
-Agents get five tools: `ask_the_stack`, `list_posts`, `read_post`, `get_work` and `open_page`.
+Agents get five tools: `ask_the_stack`, `list_posts`, `read_post`, `about_yug` and `open_page`.
 Asking goes through `/api/ask`, the same as the question box on the home page.
 
 Chrome offers WebMCP as an origin trial, so visitors' browsers need a trial token on the
