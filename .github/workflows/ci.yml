@@ -93,6 +93,15 @@ jobs:
     with:
       target: preview
 
+  announce:
+    name: Announce dev
+    needs: [preview]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/announce.yml
+
   production:
     name: Deploy production
     needs: [backend, frontend, e2e]

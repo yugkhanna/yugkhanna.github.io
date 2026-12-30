@@ -43,10 +43,11 @@ into `dev` and on every push to `dev` and `master`.
 
 GitHub Actions deploys to Vercel only after every test passes:
 
-| Event                                | Result                                                         |
-| ------------------------------------ | -------------------------------------------------------------- |
-| Pull request into `dev`, or a push to it | A private preview, linked from the pull request or the run |
-| Push to `master`                     | The live site, followed by a check that the page and API answer |
+| Event                   | Result                                                                       |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| Pull request into `dev` | A private preview, linked from the pull request                              |
+| Push to `dev`           | https://yugkhanna-dev.vercel.app (private), and a GitHub notification to Yug |
+| Push to `master`        | https://yugkhanna.vercel.app, then a check that the page and API answer      |
 
 No Vercel token is stored in GitHub. Vercel trusts this repository's workflows through a
 [Vercel CLI policy](https://vercel.com/docs/cli/oidc), limited to the `yugkhanna` project.

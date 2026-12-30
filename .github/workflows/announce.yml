@@ -1,25 +1,23 @@
-name: Release pull request
+name: Announce the dev deployment
 
-# Keeps one pull request open from dev into master. GitHub Actions opens it because
-# GitHub does not let people approve pull requests that they opened themselves.
+# Called by ci.yml once dev is deployed. It keeps one release pull request open from dev
+# into master, and mentions the owner on it so that GitHub notifies them.
+# GitHub Actions opens it because nobody can approve a pull request they opened.
 on:
-  push:
-    branches: [dev]
+  workflow_call:
 
 permissions:
   contents: read
   pull-requests: write
 
-concurrency:
-  group: release-pr
-
 jobs:
-  open:
-    name: Open or update
+  announce:
+    name: Update the release and notify
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
+      DEV_URL: https://yugkhanna-dev.vercel.app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,7 +29,7 @@ jobs:
             exit 0
           fi
           {
-            echo "Approving and merging this updates the live site, https://yugkhanna.vercel.app."
+            echo "Test it at $DEV_URL. Approving and merging this updates https://yugkhanna.vercel.app."
             echo
             echo "Included:"
             echo
@@ -44,5 +42,10 @@ jobs:
           if [ -n "$number" ]; then
             gh pr edit "$number" --body-file body.md
           else
-            gh pr create --base master --head dev --title "Release dev to master" --body-file body.md
+            number=$(gh pr create --base master --head dev --title "Release dev to master" --body-file body.md | grep -oE '[0-9]+$')
           fi
+          gh pr comment "$number" --body "@$GITHUB_REPOSITORY_OWNER \`dev\` is deployed and ready to test: $DEV_URL
+
+          Latest change: $(git log -1 --format='%b' | head -n 1) ($(git rev-parse --short HEAD))
+
+          To release it, approve and merge this pull request."
