@@ -1,0 +1,97 @@
+.prose {
+  padding-top: 40px;
+  font-size: 20px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2,
+.prose h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.prose h2 {
+  margin-top: 1.6em;
+  font-size: 32px;
+}
+
+.prose h3 {
+  margin-top: 1.4em;
+  font-size: 24px;
+}
+
+.prose :is(h2, h3) + * {
+  margin-top: 0.4em;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.1em;
+}
+
+.prose li + li {
+  margin-top: 8px;
+}
+
+.prose code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 0.86em;
+}
+
+.prose pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 18px;
+  border-left: 5px solid var(--line);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+  padding: 8px 18px 8px 0;
+  border-bottom: 1.5px solid var(--line);
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .prose {
+    padding-top: 28px;
+    font-size: 18px;
+  }
+
+  .prose h2 {
+    font-size: 26px;
+  }
+
+  .prose pre {
+    font-size: 15px;
+  }
+}

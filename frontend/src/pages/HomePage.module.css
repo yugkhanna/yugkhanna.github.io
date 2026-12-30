@@ -1,0 +1,147 @@
+/* Wide screens: words on the left, and the stack fills the right from the top of the page. */
+.hero {
+  position: relative;
+  min-height: 872px;
+}
+
+.stack {
+  position: absolute;
+  top: -68px;
+  right: max(-80px, calc((1280px - 100vw) / 2));
+  width: min(60vw, 820px);
+  height: 940px;
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+
+.intro,
+.ask {
+  position: relative;
+  width: min(470px, 38vw);
+}
+
+/* Drags beside the words still reach the stack behind them. */
+.hero {
+  pointer-events: none;
+}
+
+.hero > * {
+  pointer-events: auto;
+}
+
+.stack {
+  z-index: 0;
+}
+
+.intro,
+.ask {
+  z-index: 1;
+}
+
+.intro {
+  padding-top: 44px;
+}
+
+.intro h1 {
+  font-size: 104px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.intro p {
+  min-height: 4.26em;
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 1.42;
+}
+
+.ask {
+  margin-top: 34px;
+}
+
+.how {
+  padding-top: 90px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.steps li {
+  padding-top: 12px;
+  border-top: 5px solid var(--topic-0);
+}
+
+.steps li:nth-child(2) {
+  border-color: var(--topic-1);
+}
+
+.steps li:nth-child(3) {
+  border-color: var(--topic-2);
+}
+
+.steps h3 {
+  font-size: 20px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 28px;
+}
+
+/* One column: the words, then the stack, then the question. */
+@media (max-width: 1100px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .intro,
+  .ask {
+    width: auto;
+    max-width: 560px;
+  }
+
+  .intro {
+    padding-top: 22px;
+  }
+
+  .intro h1 {
+    font-size: 58px;
+  }
+
+  .intro p {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  .stack {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: clamp(470px, 90vw, 760px);
+    margin-top: 4px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ask {
+    margin-top: 16px;
+  }
+
+  .how {
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 24px;
+  }
+}

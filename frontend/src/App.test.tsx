@@ -1,20 +1,144 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { post, renderAt, stubApi } from "./test/helpers";
+import {
+  answerTo,
+  olderPost,
+  post,
+  profile,
+  renderAt,
+  site,
+  stubApi,
+} from "./test/helpers";
 
 describe("App", () => {
   it("moves between pages from the navigation", async () => {
+    stubApi(site);
     renderAt("/");
     await userEvent.click(screen.getByRole("link", { name: "Work" }));
-    expect(screen.getByRole("heading", { name: "Work" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "What I built" }),
+    ).toBeInTheDocument();
   });
 
-  it("opens a post from the blog index", async () => {
-    stubApi({ "/api/posts": [post], "/api/posts/a-post": post });
+  it("shows the profile links in the footer", async () => {
+    stubApi(site);
+    renderAt("/");
+    expect(await screen.findByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://example.com/github",
+    );
+  });
+
+  it("switches themes and remembers the choice", async () => {
+    stubApi(site);
+    renderAt("/");
+    const midnight = screen.getByRole("button", { name: "Midnight colours" });
+    await userEvent.click(midnight);
+    expect(midnight).toHaveAttribute("aria-pressed", "true");
+    expect(
+      document.documentElement.style.getPropertyValue("--background"),
+    ).toBe("#181C3B");
+    expect(localStorage.getItem("theme")).toBe("Midnight");
+  });
+
+  it.each(["/nowhere", "/blog/missing"])(
+    "shows not found at %s",
+    async (path) => {
+      stubApi({});
+      renderAt(path);
+      expect(
+        await screen.findByRole("heading", { name: "Nothing at this depth" }),
+      ).toBeInTheDocument();
+    },
+  );
+});
+
+describe("home page", () => {
+  it("answers the first suggestion before anyone asks", async () => {
+    stubApi(site);
+    renderAt("/");
+    expect(await screen.findByText("The answer.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "A post" })).toHaveAttribute(
+      "href",
+      "/blog/a-post",
+    );
+    expect(
+      screen.getByText("90% match. Then “An older post”, 10%."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Agents" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("asks what the visitor types", async () => {
+    const answer = answerTo("caching & bugs");
+    answer.matches = [{ ...olderPost, share: 1 }];
+    stubApi({ ...site, "/api/ask?q=caching%20%26%20bugs": answer });
+    renderAt("/");
+    await userEvent.type(
+      await screen.findByLabelText("Ask the stack"),
+      "caching & bugs{Enter}",
+    );
+    expect(await screen.findByText("The older answer.")).toBeInTheDocument();
+    expect(screen.getByText("100% match.")).toBeInTheDocument();
+  });
+
+  it("says when nothing matches", async () => {
+    stubApi({
+      ...site,
+      "/api/ask?q=bread": { question: "bread", matches: [] },
+    });
+    renderAt("/?q=bread");
+    expect(
+      await screen.findByText("Nothing in the stack about that yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("hides the question box until there are posts", async () => {
+    stubApi({ ...site, "/api/posts": [] });
+    renderAt("/");
+    expect(await screen.findByText("The introduction")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Ask the stack")).not.toBeInTheDocument();
+  });
+});
+
+describe("blog page", () => {
+  it("shows posts on a thread, with a mark for each quiet month", async () => {
+    stubApi(site);
     renderAt("/blog");
-    await userEvent.click(await screen.findByRole("link", { name: "A post" }));
-    expect(await screen.findByText("The body")).toBeInTheDocument();
+    await screen.findByRole("heading", { name: "A post" });
+    expect(
+      screen
+        .getAllByRole("listitem", { hidden: true })
+        .map((item) => item.querySelector("h2, span")?.textContent),
+    ).toEqual([
+      expect.stringContaining("2 Jan 2026"),
+      "December 2025",
+      "November",
+      expect.stringContaining("2 Oct 2025"),
+    ]);
+  });
+
+  it("switches off plates from other topics", async () => {
+    stubApi(site);
+    renderAt("/blog");
+    const topics = await screen.findByRole("group", { name: "Topic" });
+    const software = within(topics).getByRole("button", { name: "Software" });
+    await userEvent.click(software);
+    expect(software).toHaveAttribute("aria-pressed", "true");
+    const [newer, older] = screen.getAllByRole("listitem");
+    expect(newer?.className).toMatch(/off/);
+    expect(older?.className).not.toMatch(/off/);
+  });
+
+  it("says when posts are samples", async () => {
+    stubApi({ ...site, "/api/posts": [{ ...post, sample: true }] });
+    renderAt("/blog");
+    expect(
+      await screen.findByText("Sample posts and dates for now."),
+    ).toBeInTheDocument();
   });
 
   it("says when there are no posts", async () => {
@@ -30,15 +154,67 @@ describe("App", () => {
       "Could not load the posts.",
     );
   });
+});
 
-  it.each(["/nowhere", "/blog/missing"])(
-    "shows not found at %s",
-    async (path) => {
-      stubApi({});
-      renderAt(path);
-      expect(
-        await screen.findByRole("heading", { name: "Page not found" }),
-      ).toBeInTheDocument();
-    },
-  );
+describe("post page", () => {
+  it("opens from the blog and leads to the next one down", async () => {
+    stubApi(site);
+    renderAt("/blog");
+    await userEvent.click(await screen.findByRole("link", { name: /A post/ }));
+    expect(await screen.findByText("The body")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("link", { name: /An older post/ }));
+    expect(await screen.findByText("The older body")).toBeInTheDocument();
+    expect(screen.queryByText("One layer down")).not.toBeInTheDocument();
+  });
+
+  it("renders Markdown and leaves out raw HTML", async () => {
+    const body = "## A heading\n\n`code`\n\n<script>bad()</script>";
+    stubApi({ "/api/posts/a-post": { ...post, body_markdown: body } });
+    renderAt("/blog/a-post");
+    expect(
+      await screen.findByRole("heading", { name: "A heading", level: 2 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("code").tagName).toBe("CODE");
+    expect(document.querySelector("main script")).toBeNull();
+  });
+
+  it("starts still without fast drawing, and moves one step at a time", async () => {
+    stubApi(site);
+    renderAt("/blog/a-post");
+    const step = await screen.findByRole("button", { name: "One step" });
+    const before = Number.parseInt(screen.getByText(/of 3 found/).textContent);
+    await userEvent.click(step);
+    expect(screen.getByText(/of 3 found/)).toHaveTextContent(
+      `${String(before + 1)} steps`,
+    );
+  });
+
+  it("switches how the demo runs", async () => {
+    stubApi(site);
+    renderAt("/blog/a-post");
+    const guessing = await screen.findByRole("button", { name: "Guessing" });
+    await userEvent.click(guessing);
+    expect(guessing).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("work page", () => {
+  it("shows projects, roles and skills", async () => {
+    stubApi(site);
+    renderAt("/work");
+    expect(
+      await screen.findByRole("link", { name: "A project" }),
+    ).toHaveAttribute("href", "https://example.com/project");
+    expect(screen.getByText("Engineer")).toBeInTheDocument();
+    expect(screen.getByText("Python")).toBeInTheDocument();
+  });
+
+  it("leaves out the parts that are empty", async () => {
+    stubApi({ "/api/profile": { ...profile, projects: [], roles: [] } });
+    renderAt("/work");
+    expect(
+      await screen.findByRole("heading", { name: "My work" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Where I was")).not.toBeInTheDocument();
+  });
 });

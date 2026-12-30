@@ -1,5 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
 
-afterEach(cleanup);
+// jsdom has no canvas, no layout and no media queries. The browser tests cover drawing.
+HTMLCanvasElement.prototype.getContext = () => null;
+window.scrollTo = () => undefined;
+window.matchMedia = (query) =>
+  ({ matches: false, media: query }) as MediaQueryList;
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  vi.useRealTimers();
+});

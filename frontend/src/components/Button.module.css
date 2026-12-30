@@ -1,0 +1,25 @@
+.button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: none;
+  font-size: 16px;
+  text-align: left;
+}
+
+.button:hover {
+  background: var(--surface);
+}
+
+.button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--background);
+}
+
+@media (max-width: 900px) {
+  .button {
+    padding: 0 9px;
+    font-size: 15px;
+  }
+}

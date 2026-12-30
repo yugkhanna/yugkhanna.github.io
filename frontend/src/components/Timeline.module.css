@@ -1,0 +1,155 @@
+/* The thread runs behind the middle of every plate. */
+.timeline {
+  --thread: 30.5%;
+  --plate-height: calc(min(100vw, 1280px) * 0.336);
+
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 0;
+  bottom: 60px;
+  left: var(--thread);
+  width: 1.5px;
+  background: var(--line);
+  content: "";
+}
+
+.layer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* The plate fades itself, and stays solid so that the thread does not show through it. */
+.text > * {
+  transition: opacity 0.4s;
+}
+
+.off .text > * {
+  opacity: 0.5;
+}
+
+.plate {
+  flex: 0 0 53%;
+  width: 53%;
+  height: var(--plate-height);
+  margin-left: 4%;
+}
+
+.text {
+  flex: 1;
+  max-width: 436px;
+  margin-left: 36px;
+  padding-right: 36px;
+}
+
+.text p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+}
+
+.link h2 {
+  margin-top: 4px;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.link:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+}
+
+.month {
+  position: relative;
+  height: 38px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.month::before {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--thread) - 6px);
+  width: 13px;
+  height: 1.5px;
+  background: currentcolor;
+  content: "";
+}
+
+.month span {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--thread) + 18px);
+  transform: translateY(-50%);
+}
+
+/* The thread turns to dashes over the years before the first post. */
+.gap {
+  position: relative;
+  left: calc(var(--thread) - 1px);
+  width: 4px;
+  height: 190px;
+  background: repeating-linear-gradient(
+    var(--background) 0 8px,
+    transparent 8px 12px
+  );
+  transition: background 0.4s;
+}
+
+.bedrock {
+  position: relative;
+  left: calc(var(--thread) - 130px);
+  width: 260px;
+  height: 60px;
+  padding-top: 8px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    --thread: 50%;
+    --plate-height: clamp(210px, 66vw, 480px);
+  }
+
+  .layer {
+    display: block;
+  }
+
+  .plate {
+    position: relative;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* Covers the thread, which would otherwise run through the words. */
+  .text {
+    position: relative;
+    max-width: none;
+    margin-left: 0;
+    padding: 2px 22px 18px;
+    background: var(--background);
+    transition: background 0.4s;
+  }
+
+  .link h2 {
+    font-size: 25px;
+  }
+
+  .month {
+    height: 30px;
+  }
+
+  .gap {
+    height: 120px;
+  }
+}
