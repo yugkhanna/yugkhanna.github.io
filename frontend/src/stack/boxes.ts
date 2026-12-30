@@ -21,7 +21,8 @@ export const FLOATS_PER_BOX = 10;
 /** Room for nine whole plates, which is as many as the stack shows at once. */
 export const MAX_BOXES = 10 * (CELLS + 8);
 
-const COLUMN_HEIGHT = 6.2;
+/** A value of 1 stands this many cells tall. */
+export const COLUMN_HEIGHT = 6.2;
 const SLAB = { width: 26, height: 1.1 };
 
 /** One reused buffer, because it is refilled for every canvas on every frame. */

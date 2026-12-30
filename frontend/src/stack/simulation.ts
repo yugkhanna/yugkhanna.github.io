@@ -8,7 +8,12 @@ import {
   isInside,
   read,
 } from "./grid";
-import { type ProgramContext, type Step, programs } from "./programs";
+import {
+  type Program,
+  type ProgramContext,
+  type Step,
+  programs,
+} from "./programs";
 
 /** Steps run before a plate is first shown, so that nothing starts out empty. */
 const WARM_UP = 46;
@@ -26,8 +31,8 @@ export class Simulation {
   private readonly runStep: Step;
   private readonly listeners = new Set<() => void>();
 
-  constructor(name: ProgramName) {
-    const program = programs[name];
+  /** Pass a `program` to run one that is not a post's own, such as a figure in an article. */
+  constructor(name: ProgramName, program: Program = programs[name]) {
     this.context = {
       random: createRandom(7 + name.length * 31 + name.charCodeAt(0)),
       mode: program.modes?.initial ?? 0,

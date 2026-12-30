@@ -29,6 +29,8 @@ export interface Renderer {
     camera: Camera,
     size: Size,
   ) => void;
+  /** Hands back whatever the browser lent it. It can't draw after this. */
+  dispose: () => void;
 }
 
 export type Colour = [red: number, green: number, blue: number];

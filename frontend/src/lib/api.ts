@@ -10,6 +10,7 @@ export type ProgramName =
   | "call"
   | "curve"
   | "eval"
+  | "lamps"
   | "life"
   | "python"
   | "small"

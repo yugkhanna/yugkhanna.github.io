@@ -17,3 +17,8 @@ Newer body.
 ```python
 print("code")
 ```
+
+```figure
+break-the-blog
+The experiment.
+```

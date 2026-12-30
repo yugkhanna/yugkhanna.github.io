@@ -7,6 +7,7 @@ import { cache } from "./cache";
 import { call } from "./call";
 import { curve } from "./curve";
 import { evaluation } from "./eval";
+import { lamps } from "./lamps";
 import { life } from "./life";
 import { python } from "./python";
 import { small } from "./small";
@@ -48,6 +49,7 @@ export const programs: Record<ProgramName, Program> = {
   call,
   curve,
   eval: evaluation,
+  lamps,
   life,
   python,
   small,

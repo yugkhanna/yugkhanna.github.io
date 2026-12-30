@@ -136,9 +136,12 @@ function buildProgram(gl: WebGL2RenderingContext): WebGLProgram {
  * Draws every plate on one hidden WebGL surface and copies the result into ordinary canvases.
  * Browsers only allow a few WebGL surfaces per page, and the blog can show many plates.
  * Returns null when WebGL is not available. `onLost` runs if the browser takes it away later.
+ * The experiments pass in a `surface` that is on the page, to draw on it without a copy.
  */
-export function createWebglRenderer(onLost: () => void): Renderer | null {
-  const surface = document.createElement("canvas");
+export function createWebglRenderer(
+  onLost: () => void,
+  surface = document.createElement("canvas"),
+): Renderer | null {
   const gl = surface.getContext("webgl2", {
     antialias: true,
     preserveDrawingBuffer: true,
@@ -234,10 +237,17 @@ export function createWebglRenderer(onLost: () => void): Renderer | null {
         VERTICES.length / FLOATS_PER_VERTEX,
         boxes.count,
       );
+      if (canvas === surface) return;
 
       const target = canvas.getContext("2d");
       target?.clearRect(0, 0, width, height);
       target?.drawImage(surface, 0, 0, width, height, 0, 0, width, height);
+    },
+
+    dispose() {
+      surface.removeEventListener("webglcontextlost", onLost);
+      // Frees the surface now. Browsers would otherwise wait for the garbage collector.
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
 }

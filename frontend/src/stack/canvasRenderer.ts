@@ -129,5 +129,9 @@ export function createCanvasRenderer(initialTheme: Theme): Renderer {
         );
       }
     },
+
+    dispose() {
+      // Nothing was borrowed.
+    },
   };
 }
