@@ -155,8 +155,6 @@ This is what each part means, now that you have met them all:
 
 There is one camera angle, one light and one set of shading rules for all of it. That began as a design choice, so that a maze and a wave would look like parts of the same object. It turned out to be the engineering answer as well. One hidden surface can draw every plate *because* every plate is the same list of boxes, seen from the same place, under the same light. If each post had its own style of picture, there would be nothing to share.
 
-I should say who did the work. AI agents designed, wrote and tested this site, and this article's experiment, under my direction. I chose the design, and I decide what ships.
-
 So here is the site as it stands, with this post as its newest layer. The programs below it are written and waiting for their posts.
 
 ```figure

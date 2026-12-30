@@ -13,6 +13,11 @@
   overflow-wrap: break-word;
 }
 
+/* It only takes the focus from the back to top button. */
+.title:focus {
+  outline: none;
+}
+
 .older {
   padding-top: 90px;
 }
