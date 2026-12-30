@@ -46,7 +46,7 @@ def test_rejects_bad_front_matter(text: str) -> None:
 
 
 def test_every_real_post_is_valid() -> None:
-    load_posts(DEFAULT_CONTENT_DIR / "posts", include_samples=True)
+    load_posts(DEFAULT_CONTENT_DIR / "posts")
 
 
 def test_every_program_exists_in_the_front_end() -> None:

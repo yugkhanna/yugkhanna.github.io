@@ -13,16 +13,6 @@
   overflow-wrap: break-word;
 }
 
-.sample {
-  padding-top: 40px;
-  color: var(--muted);
-  font-size: 20px;
-}
-
-.sample + div {
-  padding-top: 20px;
-}
-
 .older {
   padding-top: 90px;
 }
@@ -60,11 +50,6 @@
 
   .title {
     font-size: clamp(38px, 11.3vw, 60px);
-  }
-
-  .sample {
-    padding-top: 28px;
-    font-size: 18px;
   }
 
   .older {

@@ -39,11 +39,11 @@ def parse_post(slug: str, text: str) -> tuple[PostMetadata, Post]:
     return metadata, post
 
 
-def load_posts(posts_dir: Path, *, include_samples: bool = False) -> list[Post]:
+def load_posts(posts_dir: Path) -> list[Post]:
     """Published posts, newest first. Drafts are always left out."""
     posts = []
     for path in posts_dir.glob("*.md"):
         metadata, post = parse_post(path.stem, path.read_text(encoding="utf-8"))
-        if not metadata.draft and (include_samples or not metadata.sample):
+        if not metadata.draft:
             posts.append(post)
     return sorted(posts, key=lambda post: (post.published_at, post.slug), reverse=True)

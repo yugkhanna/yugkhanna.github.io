@@ -28,11 +28,6 @@ draft: true
 
 Remove `draft: true` to publish it. The tests fail if any post has a mistake in this block.
 
-## Sample posts
-
-Posts with `sample: true` came with the design. They show on local and preview sites, and never on
-the live one. Delete them as real posts arrive.
-
 # Changing the home page
 
 Edit `profile.yaml` for the summary about you, the booking link and the footer links. Anything still in `[square brackets]` is left out of the live site.

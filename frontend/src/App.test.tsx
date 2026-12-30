@@ -72,6 +72,15 @@ describe("home page", () => {
     );
   });
 
+  it("offers no choice of questions while there is only one", async () => {
+    stubApi({ ...site, "/api/posts": [post] });
+    renderAt("/");
+    expect(await screen.findByText("The answer.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Agents" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("asks what the visitor types", async () => {
     const answer = answerTo("caching & bugs");
     answer.matches = [{ ...olderPost, share: 1 }];
@@ -82,7 +91,7 @@ describe("home page", () => {
       "caching & bugs{Enter}",
     );
     expect(await screen.findByText("The older answer.")).toBeInTheDocument();
-    expect(screen.getByText("100% match.")).toBeInTheDocument();
+    expect(screen.queryByText(/% match/)).not.toBeInTheDocument();
   });
 
   it("says when nothing matches", async () => {
@@ -181,12 +190,15 @@ describe("blog page", () => {
     expect(older?.className).not.toMatch(/off/);
   });
 
-  it("says when posts are samples", async () => {
-    stubApi({ ...site, "/api/posts": [{ ...post, sample: true }] });
+  it("keeps the first post simple", async () => {
+    stubApi({ ...site, "/api/posts": [post] });
     renderAt("/blog");
     expect(
-      await screen.findByText("Sample posts and dates for now."),
+      await screen.findByText(/this is the first one/),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("group", { name: "Topic" }),
+    ).not.toBeInTheDocument();
   });
 
   it("says when there are no posts", async () => {

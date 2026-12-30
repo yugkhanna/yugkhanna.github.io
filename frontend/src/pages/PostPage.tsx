@@ -37,11 +37,6 @@ export function PostPage() {
         <PostMeta post={post} />
         <h1 className={styles.title}>{post.title}</h1>
         <Demo key={post.slug} post={post} />
-        {post.sample && (
-          <p className={styles.sample}>
-            Sample text, so you can judge how reading feels.
-          </p>
-        )}
         <Prose>{post.body_markdown}</Prose>
       </article>
       {post.older && (

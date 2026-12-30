@@ -27,7 +27,6 @@ export interface PostSummary {
   program: ProgramName;
   tags: string[];
   suggestion: { label: string; question: string } | null;
-  sample: boolean;
   reading_minutes: number;
 }
 
