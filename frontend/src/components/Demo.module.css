@@ -1,0 +1,24 @@
+.plate {
+  width: min(100vw, 1000px);
+  height: min(66vw, 600px);
+  margin-top: 6px;
+  /* Wider than the text, and still centred on it. */
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.status {
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  margin-top: 10px;
+  color: var(--muted);
+}

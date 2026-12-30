@@ -1,16 +1,18 @@
 # Yug Khanna's personal website
 
-A React front end and a FastAPI back end, deployed together on Vercel. The pages are
-unstyled placeholders until the design is agreed.
+A React front end and a FastAPI back end, deployed together on Vercel. The design is called The
+Stack: every blog post is a plate that runs a small program about its idea, and deeper is older.
 
 ## Layout
 
 | Path                   | What it holds                                                       |
 | ---------------------- | ------------------------------------------------------------------- |
 | `frontend/`            | React and TypeScript, built with Vite                               |
+| `frontend/src/stack/`  | The plates: the programs on them, and how they are drawn            |
+| `frontend/src/theme/`  | The four colour themes. New visitors see Harbour                    |
 | `frontend/src/webmcp/` | The tools AI agents can use on the site, through WebMCP             |
 | `backend/`             | FastAPI, serving everything under `/api/`                           |
-| `backend/content/`     | Blog posts as Markdown. [How to write one](backend/content/README.md) |
+| `backend/content/`     | Posts and the work page. [How to change them](backend/content/README.md) |
 | `e2e/`                 | Browser tests that run the front end and back end together          |
 | `vercel.json`          | Sends `/api/` to the back end and everything else to the front end  |
 
@@ -25,6 +27,11 @@ make check    # lint, type checks and every test
 ```
 
 The browser tests need Chromium once: `cd e2e && npx playwright install chromium`.
+
+## Placeholders
+
+Sample posts and text in `[square brackets]` show on your machine (`make dev` sets
+`SHOW_PLACEHOLDERS=1`) and on Vercel previews. The live site leaves them out.
 
 ## Branches
 
@@ -54,6 +61,9 @@ No Vercel token is stored in GitHub. Vercel trusts this repository's workflows t
 To undo a bad release, use Instant Rollback in Vercel.
 
 ## WebMCP
+
+Agents get five tools: `ask_the_stack`, `list_posts`, `read_post`, `get_work` and `open_page`.
+Asking goes through `/api/ask`, the same as the question box on the home page.
 
 Chrome offers WebMCP as an origin trial, so visitors' browsers need a trial token on the
 site before agents can see the tools. The API is still changing. Its

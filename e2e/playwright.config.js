@@ -10,7 +10,7 @@ export default defineConfig({
     {
       command: "uv run uvicorn app.main:app --port 8000",
       cwd: "../backend",
-      env: { CONTENT_DIR: "tests/fixtures" },
+      env: { CONTENT_DIR: "tests/fixtures", SHOW_PLACEHOLDERS: "" },
       url: "http://127.0.0.1:8000/api/health",
     },
     {

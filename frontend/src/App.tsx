@@ -1,11 +1,16 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router";
 import { Layout } from "./components/Layout";
 import { BlogPage } from "./pages/BlogPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
-import { PostPage } from "./pages/PostPage";
 import { WorkPage } from "./pages/WorkPage";
 import { useWebMcp } from "./webmcp/useWebMcp";
+
+// Loaded on demand, because only posts need the Markdown reader.
+const PostPage = lazy(async () => ({
+  default: (await import("./pages/PostPage")).PostPage,
+}));
 
 export function App() {
   useWebMcp();

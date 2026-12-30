@@ -1,0 +1,40 @@
+.row {
+  display: flex;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.swatch span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.swatch[aria-pressed="true"] span {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4.5px var(--ink);
+}
+
+.phoneOnly {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .wideOnly {
+    display: none;
+  }
+
+  .phoneOnly {
+    display: grid;
+  }
+}

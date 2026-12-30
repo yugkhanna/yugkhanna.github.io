@@ -1,0 +1,11 @@
+.canvas {
+  display: block;
+  width: 100%;
+  cursor: grab;
+  /* Sideways drags turn the plate, and up and down still scrolls the page. */
+  touch-action: pan-y;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}

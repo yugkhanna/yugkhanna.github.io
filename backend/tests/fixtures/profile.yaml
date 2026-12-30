@@ -1,0 +1,21 @@
+name: Test Person
+intro: Intro used by tests only.
+projects:
+  - name: Real project
+    summary: "[Summary to write]"
+    program: sort
+  - name: "[Project name]"
+    program: life
+roles:
+  - title: Engineer
+    place: Somewhere
+    years: "[Year] to now"
+skills:
+  - name: Python
+    detail: services
+    program: python
+links:
+  - label: GitHub
+    url: https://example.com/github
+  - label: Email
+    url: "[address]"

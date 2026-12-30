@@ -1,0 +1,65 @@
+# Who Yug is and what he has done. Text in [square brackets] still needs Yug's own words:
+# it shows on local and preview sites, and is left out of the live one.
+# `program` picks the small animation on the plate. See README.md for the list.
+
+name: Yug Khanna
+intro: >-
+  I build software, AI and agentic systems. Every post I write becomes a layer in this stack,
+  and every layer is a small program, running right now.
+
+projects:
+  - name: "[Project name]"
+    summary: "[What it does, who uses it, and the result]"
+    program: sort
+  - name: "[Project name]"
+    summary: "[The hard part, and how you solved it]"
+    program: waves
+  - name: "[Project name]"
+    summary: "[What changed because of it]"
+    program: life
+
+# The last two come from the 2018 site.
+roles:
+  - title: "[Current role]"
+    place: "[Company, and what you own there]"
+    years: "[Year] to now"
+  - title: "[Previous role]"
+    place: "[Company, and one result]"
+    years: "[Years]"
+  - title: Microsoft Student Partner
+    place: University of Waterloo
+    years: "[Years]"
+  - title: Computer engineering (co‑op)
+    place: University of Waterloo
+    years: "[Years]"
+
+skills:
+  - name: Python
+    detail: services, data and agents
+    program: python
+  - name: C++
+    detail: "[what you use it for]"
+    program: small
+  - name: AWS and Azure
+    detail: where things run
+    program: cache
+  - name: Deep learning
+    detail: training and testing models
+    program: curve
+  - name: Agentic systems
+    detail: tools, evaluation, WebMCP
+    program: agents
+  - name: Testing
+    detail: unit and integration
+    program: test
+
+# These addresses come from the 2018 site.
+links:
+  - label: GitHub
+    url: https://github.com/yugkhanna
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/yug-khanna-a54163b8/
+  - label: Medium
+    url: https://medium.com/@yugkhanna1
+  - label: Email
+    url: "[mailto: the address you want public]"
