@@ -29,7 +29,7 @@ The browser tests need Chromium once: `cd e2e && npx playwright install chromium
 ## Branches
 
 1. Branch from `dev` and open a pull request back into `dev`.
-2. When `dev` is stable, open a pull request from `dev` into `main`.
+2. When `dev` is stable, open a pull request from `dev` into `master`.
 
 CI runs linting, type checks, unit, integration and browser tests on every pull request.
 
@@ -40,7 +40,7 @@ GitHub Actions deploys to Vercel only after every test passes:
 | Event                                | Result                                                         |
 | ------------------------------------ | -------------------------------------------------------------- |
 | Pull request into `dev`, or a push to it | A private preview, linked from the pull request or the run |
-| Push to `main`                       | The live site, followed by a check that the page and API answer |
+| Push to `master`                     | The live site, followed by a check that the page and API answer |
 
 No Vercel token is stored in GitHub. Vercel trusts this repository's workflows through a
 [Vercel CLI policy](https://vercel.com/docs/cli/oidc), limited to the `yugkhanna` project.
