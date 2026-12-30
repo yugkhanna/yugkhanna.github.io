@@ -130,6 +130,7 @@ export default function OneFrame() {
                   {index < filled && (
                     <Plate
                       program={program}
+                      isCopy={index === drawing}
                       {...(simulations[index]
                         ? { simulation: simulations[index] }
                         : {})}

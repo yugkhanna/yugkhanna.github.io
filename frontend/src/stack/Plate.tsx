@@ -15,6 +15,8 @@ interface Props {
   muted?: boolean;
   /** Pass one in to control it from outside. */
   simulation?: Simulation;
+  /** Set when another plate on the page already runs the same simulation. */
+  isCopy?: boolean;
   className?: string | undefined;
 }
 
@@ -25,6 +27,7 @@ export function Plate({
   label = programs[program].label,
   muted = false,
   simulation: given,
+  isCopy = false,
   className = "",
 }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -35,8 +38,10 @@ export function Plate({
 
   useEffect(() => {
     if (canvas.current)
-      return stage.add(new PlateView(canvas.current, simulation, topic));
-  }, [simulation, topic]);
+      return stage.add(
+        new PlateView(canvas.current, simulation, topic, isCopy),
+      );
+  }, [simulation, topic, isCopy]);
 
   useEffect(() => {
     simulation.setMuted(muted);

@@ -36,6 +36,25 @@ describe("figures in Markdown", () => {
     expect(document.querySelector("pre")).toHaveTextContent("toString");
   });
 
+  it("keeps a visual as the reader left it when the page renders again", async () => {
+    const text = "```figure\none-frame\nA caption.\n```";
+    const view = render(<Prose>{text}</Prose>);
+    await userEvent.click(await screen.findByRole("button", { name: "Next" }));
+    view.rerender(<Prose>{text}</Prose>);
+    expect(screen.getByRole("table")).toBeInTheDocument();
+  });
+
+  it("keeps the caption when a visual fails", async () => {
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    figures.broken = () => {
+      throw new Error("broken");
+    };
+    show("broken");
+    delete figures.broken;
+    expect(await screen.findByText(/could not load/)).toBeInTheDocument();
+    expect(screen.getByText("A caption.")).toBeInTheDocument();
+  });
+
   it("only uses figures that exist, each with a caption", () => {
     for (const [file, text] of Object.entries(posts))
       for (const [, source = ""] of text.matchAll(/^```figure\n(.*?)^```/gms))

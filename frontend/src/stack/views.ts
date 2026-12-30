@@ -72,12 +72,15 @@ export class PlateView extends View {
     canvas: HTMLCanvasElement,
     readonly simulation: Simulation,
     topic: Topic,
+    /** Only shows the simulation, because another view already runs it. */
+    private readonly isCopy = false,
   ) {
     super(canvas);
     this.topic = topicIndex(topic);
   }
 
   update(tick: Tick) {
+    if (this.isCopy) return;
     this.simulation.advance(tick.steps);
     this.simulation.settle(easing(tick, 0.0008));
   }

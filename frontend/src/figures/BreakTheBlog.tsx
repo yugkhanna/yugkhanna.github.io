@@ -34,7 +34,9 @@ export default function BreakTheBlog() {
   const [plates, setPlates] = useState(17);
   const [method, setMethod] = useState<Method>("one_each");
   const [isRunning, setIsRunning] = useState(false);
-  const [result, setResult] = useState<Result | "no WebGL" | null>(null);
+  const [result, setResult] = useState<Result | "no WebGL" | "failed" | null>(
+    null,
+  );
   const root = useRef<HTMLDivElement>(null);
   const running = useRef<AbortController>(null);
 
@@ -57,6 +59,9 @@ export default function BreakTheBlog() {
         );
         setResult(outcome ?? "no WebGL");
         return outcome;
+      } catch (error) {
+        setResult("failed");
+        throw error;
       } finally {
         running.current = null;
         setIsRunning(false);
@@ -105,7 +110,7 @@ export default function BreakTheBlog() {
     [run],
   );
 
-  const dark = result && result !== "no WebGL" ? result.dark : [];
+  const dark = result && typeof result !== "string" ? result.dark : [];
   return (
     <div ref={root}>
       <div role="group" aria-label="Method" className={styles.controls}>
@@ -161,9 +166,11 @@ export default function BreakTheBlog() {
         ))}
       </div>
       <p role="status" className={styles.result}>
-        {result === "no WebGL"
-          ? "This browser has no WebGL, so there is nothing to break. In Chromium, 17 plates with a surface each left 1 dark."
-          : result && describe(result)}
+        {result === "failed" &&
+          "The experiment stopped before it finished. Keep this page open and try again."}
+        {result === "no WebGL" &&
+          "This browser has no WebGL, so there is nothing to break. In Chromium, 17 plates with a surface each left 1 dark."}
+        {result && typeof result !== "string" && describe(result)}
       </p>
     </div>
   );

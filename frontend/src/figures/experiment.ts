@@ -24,10 +24,21 @@ const SIZE = { width: 120, height: 80, pixelRatio: 2 };
 const FRAMES = 45;
 const names = Object.keys(programs) as ProgramName[];
 
+/** Waits for the next frame, or a moment longer when the browser has stopped drawing. */
+const nextFrame = () =>
+  new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, 500);
+    requestAnimationFrame(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+
 /**
  * Opens real WebGL surfaces, one for each canvas or one for all, draws for about a second and
  * reports which plates went dark. The site's own surface is closed meanwhile, so the browser never
- * takes that one, and everything is handed back at the end. Null when there is no WebGL.
+ * takes that one, and everything is handed back at the end. Null when there is no WebGL. Throws if
+ * it could not finish, so that half an experiment never looks like a result.
  */
 export async function runExperiment(
   canvases: HTMLCanvasElement[],
@@ -81,8 +92,11 @@ export async function runExperiment(
 
     const boxes = new BoxList();
     const steps = stage.isPlaying() ? 1 : 0;
-    for (let frame = 0; frame < FRAMES && !signal.aborted; frame++) {
-      await new Promise(requestAnimationFrame);
+    for (let frame = 0; frame < FRAMES; frame++) {
+      await nextFrame();
+      signal.throwIfAborted();
+      if (document.hidden)
+        throw new Error("The experiment only runs while its page is visible");
       plates.forEach(({ renderer, view }, index) => {
         if (!renderer) dark.add(index);
         if (!renderer || dark.has(index)) return;

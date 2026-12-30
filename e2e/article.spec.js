@@ -26,18 +26,28 @@ test("the experiment runs in an article and hands the site its surface back", as
 
   await figure.getByRole("button", { name: "One shared surface" }).click();
   await run.click();
-  await expect(result).toContainText("17 plates on 1 surface. Every plate is lit.");
+  await expect(result).toContainText(
+    "17 plates on 1 surface. Every plate is lit.",
+  );
 
   // Still moving with WebGL, and not on the fallback, which starts paused.
-  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Pause", exact: true }),
+  ).toBeVisible();
   const post = page.locator("article canvas").first();
-  const before = await post.evaluate((canvas) => canvas.toDataURL());
-  await expect
-    .poll(() => post.evaluate((canvas) => canvas.toDataURL()))
-    .not.toBe(before);
+  await post.scrollIntoViewIfNeeded();
+  const isMoving = () =>
+    post.evaluate(async (canvas) => {
+      const before = canvas.toDataURL();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return canvas.toDataURL() !== before;
+    });
+  await expect.poll(isMoving).toBe(true);
 });
 
-test("an agent can run the experiment on that article only", async ({ page }) => {
+test("an agent can run the experiment on that article only", async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     window.tools = new Map();
     document.modelContext = {
@@ -63,6 +73,15 @@ test("an agent can run the experiment on that article only", async ({ page }) =>
     surfaces: 18,
     dark: [1, 2],
   });
-  await page.getByRole("link", { name: "Home", exact: true }).click();
+  // Leaving halfway is an error, and never looks like a result.
+  const stopped = await page.evaluate(async () => {
+    const answer = window.tools
+      .get("run_plate_experiment")
+      .execute({ plates: 20, method: "one_each" })
+      .catch(() => "stopped");
+    document.querySelector('nav a[href="/"]').click();
+    return answer;
+  });
+  expect(stopped).toBe("stopped");
   await expect.poll(hasTool).toBe(false);
 });
