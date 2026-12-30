@@ -1,0 +1,48 @@
+name: Release pull request
+
+# Keeps one pull request open from dev into master. GitHub Actions opens it because
+# GitHub does not let people approve pull requests that they opened themselves.
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-pr
+
+jobs:
+  open:
+    name: Open or update
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          if [ -z "$(git rev-list origin/master..HEAD)" ]; then
+            echo "master already has everything in dev."
+            exit 0
+          fi
+          {
+            echo "Approving and merging this updates the live site, https://yugkhanna.vercel.app."
+            echo
+            echo "Included:"
+            echo
+            # The first body line of a merge commit is its pull request's title.
+            git log origin/master..HEAD --first-parent --merges --format='%s%x09%b' |
+              sed -nE 's/^Merge pull request #([0-9]+) from [^\t]+\t(.+)$/- \2 (#\1)/p'
+          } > body.md
+          cat body.md
+          number=$(gh pr list --base master --head dev --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file body.md
+          else
+            gh pr create --base master --head dev --title "Release dev to master" --body-file body.md
+          fi
