@@ -1,0 +1,63 @@
+name: Deploy to Vercel
+
+# Called by ci.yml once every test has passed.
+on:
+  workflow_call:
+    inputs:
+      target:
+        description: preview or production
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write # Exchanged for a short-lived Vercel token, so no secret is stored.
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: ${{ inputs.target }}
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      # These ids are not secrets.
+      VERCEL_ORG_ID: team_ccLK4PgEOArdMdTnTKcTQtwQ
+      VERCEL_PROJECT_ID: prj_76GH2qokZja7ySXRP7CROKcpTwGf
+      PRODUCTION_URL: https://yugkhanna.vercel.app
+      TARGET: ${{ inputs.target }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --global vercel@69.11.0
+      - name: Sign in to Vercel
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ env.VERCEL_ORG_ID }}
+      - name: Build
+        run: |
+          vercel pull --yes --environment="$TARGET"
+          if [ "$TARGET" = production ]; then vercel build --prod; else vercel build; fi
+      - name: Deploy
+        id: deploy
+        run: |
+          args=(--prebuilt --meta githubDeployment=1 --meta githubCommitRef="$BRANCH")
+          if [ "$TARGET" = production ]; then args+=(--prod); fi
+          output=$(vercel deploy "${args[@]}")
+          echo "$output"
+          url=$(grep -oE 'https://[A-Za-z0-9.-]+\.vercel\.app' <<< "$output" | head -n 1)
+          if [ "$TARGET" = production ]; then url=$PRODUCTION_URL; fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Check the live site
+        if: inputs.target == 'production'
+        run: |
+          retry=(--fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3)
+          curl "${retry[@]}" "$PRODUCTION_URL/api/health"
+          curl "${retry[@]}" "$PRODUCTION_URL/blog" | grep '<div id="root">'

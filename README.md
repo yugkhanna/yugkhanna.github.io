@@ -33,6 +33,19 @@ The browser tests need Chromium once: `cd e2e && npx playwright install chromium
 
 CI runs linting, type checks, unit, integration and browser tests on every pull request.
 
+## Deployment
+
+GitHub Actions deploys to Vercel only after every test passes:
+
+| Event                                | Result                                                         |
+| ------------------------------------ | -------------------------------------------------------------- |
+| Pull request into `dev`, or a push to it | A private preview, linked from the pull request or the run |
+| Push to `main`                       | The live site, followed by a check that the page and API answer |
+
+No Vercel token is stored in GitHub. Vercel trusts this repository's workflows through a
+[Vercel CLI policy](https://vercel.com/docs/cli/oidc), limited to the `yugkhanna` project.
+To undo a bad release, use Instant Rollback in Vercel.
+
 ## WebMCP
 
 Chrome offers WebMCP as an origin trial, so visitors' browsers need a trial token on the
