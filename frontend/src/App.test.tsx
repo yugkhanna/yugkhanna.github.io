@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -236,6 +236,27 @@ describe("post page", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("code").tagName).toBe("CODE");
     expect(document.querySelector("main script")).toBeNull();
+  });
+
+  it("offers a way back to the top once the reader is a screen down", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockReturnValue(undefined);
+    stubApi(site);
+    renderAt("/blog/a-post");
+    const title = await screen.findByRole("heading", { name: "A post" });
+    const name = "Back to the top";
+    expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+
+    vi.stubGlobal("scrollY", window.innerHeight + 1);
+    fireEvent.scroll(window);
+    await userEvent.click(screen.getByRole("button", { name }));
+    expect(scrollTo).toHaveBeenLastCalledWith(
+      expect.objectContaining({ top: 0 }),
+    );
+    expect(title).toHaveFocus();
+
+    vi.stubGlobal("scrollY", 0);
+    fireEvent.scroll(window);
+    expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
   });
 
   it("starts still without fast drawing, and moves one step at a time", async () => {

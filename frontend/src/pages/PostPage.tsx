@@ -1,5 +1,6 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { Link, useParams } from "react-router";
+import { BackToTop } from "../components/BackToTop";
 import { Demo } from "../components/Demo";
 import { PostMeta } from "../components/PostMeta";
 import { Prose } from "../components/Prose";
@@ -16,6 +17,7 @@ export function PostPage() {
     [slug],
   );
   const state = useFetch(load);
+  const title = useRef<HTMLHeadingElement>(null);
 
   if (state.status === "loading")
     return <p className={styles.column}>Loading post…</p>;
@@ -35,7 +37,9 @@ export function PostPage() {
       <meta name="description" content={post.summary} />
       <article>
         <PostMeta post={post} />
-        <h1 className={styles.title}>{post.title}</h1>
+        <h1 ref={title} tabIndex={-1} className={styles.title}>
+          {post.title}
+        </h1>
         <Demo key={post.slug} post={post} />
         <Prose>{post.body_markdown}</Prose>
       </article>
@@ -54,6 +58,11 @@ export function PostPage() {
           </Link>
         </section>
       )}
+      <BackToTop
+        onUse={() => {
+          title.current?.focus({ preventScroll: true });
+        }}
+      />
     </div>
   );
 }
