@@ -22,6 +22,9 @@ export interface Result {
 
 const SIZE = { width: 120, height: 80, pixelRatio: 2 };
 const FRAMES = 45;
+/** Slow machines stop here instead, after enough frames for every lost surface to be reported. */
+const MAX_MS = 1500;
+const MIN_FRAMES = 6;
 const names = Object.keys(programs) as ProgramName[];
 
 /** Waits for the next frame, or a moment longer when the browser has stopped drawing. */
@@ -92,7 +95,9 @@ export async function runExperiment(
 
     const boxes = new BoxList();
     const steps = stage.isPlaying() ? 1 : 0;
+    const started = performance.now();
     for (let frame = 0; frame < FRAMES; frame++) {
+      if (frame >= MIN_FRAMES && performance.now() - started > MAX_MS) break;
       await nextFrame();
       signal.throwIfAborted();
       if (document.hidden)

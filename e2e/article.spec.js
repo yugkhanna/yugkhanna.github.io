@@ -9,6 +9,9 @@ const countColours = (canvas) =>
     return new Set(new Uint32Array(data.buffer)).size;
   });
 
+/** Test machines have no graphics card, so the processor draws every plate. */
+const slow = { timeout: 15_000 };
+
 test("the experiment runs in an article and hands the site its surface back", async ({
   page,
 }) => {
@@ -18,7 +21,7 @@ test("the experiment runs in an article and hands the site its surface back", as
   const run = figure.getByRole("button", { name: "Try to break it" });
 
   await run.click();
-  await expect(result).toContainText("17 plates on 17 surfaces.");
+  await expect(result).toContainText("17 plates on 17 surfaces.", slow);
   await expect(result).toContainText("Dark: 1.");
   const plates = figure.locator("canvas");
   expect(await countColours(plates.nth(0))).toBe(1);
@@ -28,6 +31,7 @@ test("the experiment runs in an article and hands the site its surface back", as
   await run.click();
   await expect(result).toContainText(
     "17 plates on 1 surface. Every plate is lit.",
+    slow,
   );
 
   // Still moving with WebGL, and not on the fallback, which starts paused.
