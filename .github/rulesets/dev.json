@@ -31,7 +31,7 @@
           { "context": "CodeQL (python)", "integration_id": 15368 },
           { "context": "CodeQL (javascript-typescript)", "integration_id": 15368 },
           { "context": "CodeQL (actions)", "integration_id": 15368 },
-          { "context": "Dependency review", "integration_id": 15368 },
+          { "context": "Dependency scan", "integration_id": 15368 },
           { "context": "Reviews recorded", "integration_id": 15368 }
         ]
       }

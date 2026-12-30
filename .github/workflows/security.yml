@@ -64,14 +64,22 @@ jobs:
           category: /language:${{ matrix.language }}
 
   dependencies:
-    name: Dependency review
-    if: github.event_name == 'pull_request'
+    name: Dependency scan
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          fail-on-severity: moderate
+          version: 0.14.0 # uv audit is still experimental.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: uv audit --locked --preview-features audit-command
+        working-directory: backend
+      - run: npm audit --package-lock-only --audit-level=moderate
+        working-directory: frontend
+      - run: npm audit --package-lock-only --audit-level=moderate
+        working-directory: e2e

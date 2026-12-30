@@ -49,8 +49,8 @@ The rules for both branches are in `.github/rulesets/`. GitHub doesn't read thos
 import them again in the repository's settings after a change.
 
 CI runs linting, type checks, unit, integration and browser tests on every pull request
-into `dev` and on every push to `dev` and `master`. So do a secret scan with gitleaks and code
-scanning with CodeQL. Pull requests also get a check for vulnerable dependencies.
+into `dev` and on every push to `dev` and `master`. So do a secret scan with gitleaks, code
+scanning with CodeQL and a scan for vulnerable dependencies.
 
 ## Deployment
 

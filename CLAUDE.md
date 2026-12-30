@@ -11,7 +11,7 @@ Every pull request needs all of these, including small ones and Dependabot's:
    is real.
 3. **Security review:** review the full diff for security problems (`/security-review`). Fix
    what is real.
-4. **Scans:** the secret scan, CodeQL and the dependency review are green. Never silence a
+4. **Scans:** the secret scan, CodeQL and the dependency scan are green. Never silence a
    finding to get a green check. If a secret was ever committed, tell Yug to revoke it.
    Deleting it from the code is not enough.
 
