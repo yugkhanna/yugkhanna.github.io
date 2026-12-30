@@ -12,7 +12,7 @@ def get_content_dir() -> Path:
 
 
 def show_placeholders() -> bool:
-    """Whether to serve sample posts and [bracketed] text.
+    """Whether to serve [bracketed] text.
 
     Off unless asked for, so a missing setting can never publish made-up content. Vercel sets
     VERCEL_ENV to "production" on the live site and "preview" everywhere else.

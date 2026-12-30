@@ -33,7 +33,7 @@ export function AskForm({ question, suggestions, onAsk }: Props) {
           <button type="submit">Ask</button>
         </div>
       </form>
-      {suggestions.length > 0 && (
+      {suggestions.length > 1 && (
         <div className={styles.suggestions}>
           {suggestions.map((suggestion) => (
             <Button

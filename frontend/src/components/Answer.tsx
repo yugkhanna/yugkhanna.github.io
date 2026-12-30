@@ -28,12 +28,14 @@ function Matches({ matches: [best, second] }: Pick<AskResult, "matches">) {
       <p>
         <Link to={`/blog/${best.slug}`}>{best.title}</Link>
       </p>
-      <p className={styles.share}>
-        {percent(best.share)} match.
-        {second &&
-          second.share > 0.02 &&
-          ` Then “${second.title}”, ${percent(second.share)}.`}
-      </p>
+      {/* With nothing to compare it to, the best match is always 100%, which says nothing. */}
+      {second && (
+        <p className={styles.share}>
+          {percent(best.share)} match.
+          {second.share > 0.02 &&
+            ` Then “${second.title}”, ${percent(second.share)}.`}
+        </p>
+      )}
     </>
   );
 }

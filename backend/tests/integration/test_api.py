@@ -29,14 +29,6 @@ def test_lists_published_posts_newest_first(client: TestClient) -> None:
     assert "body_markdown" not in posts[0]
 
 
-def test_samples_are_only_served_when_asked_for(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setenv("SHOW_PLACEHOLDERS", "1")
-    posts = client.get("/api/posts").json()
-    assert [post["slug"] for post in posts] == ["sample-post", "newer-post", "older-post"]
-
-
 def test_reads_one_post_and_the_one_below_it(client: TestClient) -> None:
     newer = client.get("/api/posts/newer-post").json()
     assert newer["body_markdown"].startswith("Newer body.")
@@ -45,8 +37,8 @@ def test_reads_one_post_and_the_one_below_it(client: TestClient) -> None:
     assert client.get("/api/posts/older-post").json()["older"] is None
 
 
-@pytest.mark.parametrize("slug", ["missing", "draft-post", "sample-post"])
-def test_unknown_draft_and_sample_posts_are_404(client: TestClient, slug: str) -> None:
+@pytest.mark.parametrize("slug", ["missing", "draft-post"])
+def test_unknown_and_draft_posts_are_404(client: TestClient, slug: str) -> None:
     assert client.get(f"/api/posts/{slug}").status_code == 404
 
 

@@ -19,7 +19,6 @@ def make_post(slug: str, title: str, tags: list[str], body: str = "") -> Post:
         program="ask",
         tags=tags,
         suggestion=None,
-        sample=False,
         reading_minutes=1,
         body_markdown=body,
     )
@@ -58,7 +57,7 @@ def test_a_very_long_question_does_not_overflow() -> None:
 
 
 def test_every_suggested_question_finds_its_own_post() -> None:
-    posts = load_posts(DEFAULT_CONTENT_DIR / "posts", include_samples=True)
+    posts = load_posts(DEFAULT_CONTENT_DIR / "posts")
     for post in posts:
         if post.suggestion:
             assert ask(post.suggestion.question, posts).matches[0].slug == post.slug

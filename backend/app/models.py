@@ -45,7 +45,6 @@ class PostSummary(BaseModel):
     program: Program
     tags: list[str]
     suggestion: Suggestion | None
-    sample: bool
     reading_minutes: int
 
 
@@ -73,7 +72,6 @@ class PostMetadata(BaseModel):
     tags: list[str] = []
     suggestion: Suggestion | None = None
     draft: bool = False
-    sample: bool = False
 
 
 class Match(BaseModel):

@@ -40,11 +40,11 @@ test("a visitor can ask the stack", async ({ page }) => {
   await expect(page.getByText("The newer answer.")).toBeVisible();
 });
 
-test("the live site leaves out samples and placeholders", async ({ page }) => {
+test("the live site leaves out placeholders", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Summary used by tests only.")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("[");
-  await page.goto("/blog/sample-post");
+  await page.goto("/blog/draft-post");
   await expect(
     page.getByRole("heading", { name: "Nothing at this depth" }),
   ).toBeVisible();

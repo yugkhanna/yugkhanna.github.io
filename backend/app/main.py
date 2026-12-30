@@ -12,7 +12,7 @@ from app.profile import load_profile
 
 
 def get_posts() -> list[Post]:
-    return load_posts(get_content_dir() / "posts", include_samples=show_placeholders())
+    return load_posts(get_content_dir() / "posts")
 
 
 def get_profile() -> Profile:

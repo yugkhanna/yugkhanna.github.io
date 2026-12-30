@@ -32,7 +32,7 @@ The browser tests need Chromium once: `cd e2e && npx playwright install chromium
 
 ## Placeholders
 
-Sample posts and text in `[square brackets]` show on your machine (`make dev` sets
+Text in `[square brackets]` shows on your machine (`make dev` sets
 `SHOW_PLACEHOLDERS=1`) and on Vercel previews. The live site leaves them out.
 
 ## Branches
