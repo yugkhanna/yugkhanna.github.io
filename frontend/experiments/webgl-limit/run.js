@@ -68,7 +68,6 @@ const posts = Array.from({ length: POSTS }, (_, index) => {
     program: PROGRAMS[number % 5],
     tags: [],
     suggestion: null,
-    sample: false,
     reading_minutes: 5,
   };
 });

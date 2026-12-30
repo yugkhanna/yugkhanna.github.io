@@ -11,7 +11,7 @@ const PAGES: ProgramName[] = ["test", "waves", "sort"];
 const STEPS = [
   {
     name: "Step",
-    text: "The program moves on by one step. All it knows is a grid of 576 values.",
+    text: "The program moves on by one step. All it knows is a grid of 576 blocks.",
   },
   {
     name: "List",
@@ -60,7 +60,7 @@ export default function OneFrame() {
             viewBox="0 0 24 24"
             className={styles.values}
             role="img"
-            aria-label="A flat grid of 24 by 24 squares. The darker the square, the higher its value."
+            aria-label="A flat grid of 24 by 24 squares. The stronger the square, the higher its value."
           >
             {Array.from(first.height, (height, cell) => (
               <rect

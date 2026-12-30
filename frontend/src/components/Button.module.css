@@ -12,6 +12,11 @@
   background: var(--surface);
 }
 
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--background);
