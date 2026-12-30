@@ -1,1 +1,41 @@
-## Portfolio Website
+# Yug Khanna's personal website
+
+A React front end and a FastAPI back end, deployed together on Vercel. The pages are
+unstyled placeholders until the design is agreed.
+
+## Layout
+
+| Path                   | What it holds                                                       |
+| ---------------------- | ------------------------------------------------------------------- |
+| `frontend/`            | React and TypeScript, built with Vite                               |
+| `frontend/src/webmcp/` | The tools AI agents can use on the site, through WebMCP             |
+| `backend/`             | FastAPI, serving everything under `/api/`                           |
+| `backend/content/`     | Blog posts as Markdown. [How to write one](backend/content/README.md) |
+| `e2e/`                 | Browser tests that run the front end and back end together          |
+| `vercel.json`          | Sends `/api/` to the back end and everything else to the front end  |
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/) and Node 22.22.2 or later.
+
+```bash
+make install
+make dev      # site on http://localhost:5173, API docs on http://localhost:8000/api/docs
+make check    # lint, type checks and every test
+```
+
+The browser tests need Chromium once: `cd e2e && npx playwright install chromium`.
+
+## Branches
+
+1. Branch from `dev` and open a pull request back into `dev`.
+2. When `dev` is stable, open a pull request from `dev` into `main`.
+
+CI runs linting, type checks, unit, integration and browser tests on every pull request.
+
+## WebMCP
+
+Chrome offers WebMCP as an origin trial, so visitors' browsers need a trial token on the
+site before agents can see the tools. The API is still changing. Its
+[change list](https://developer.chrome.com/docs/ai/webmcp/updates) is worth checking before
+editing `frontend/src/webmcp/`. Browsers without WebMCP ignore the tools.
