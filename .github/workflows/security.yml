@@ -34,7 +34,11 @@ jobs:
           curl -sSfL -o "$RUNNER_TEMP/$file" "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/$file"
           echo "$SHA256  $RUNNER_TEMP/$file" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
-      - run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --no-banner .'
+      - name: Scan every commit
+        # -m includes merge commits, which git log otherwise shows without their changes.
+        run: >-
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose --no-banner
+          --log-opts="--all --full-history -m" .
 
   codeql:
     name: CodeQL (${{ matrix.language }})
