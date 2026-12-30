@@ -33,6 +33,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # Vercel runs the back end on whichever Python this machine has installed.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: backend/.python-version
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -45,6 +49,13 @@ jobs:
         run: |
           vercel pull --yes --environment="$TARGET"
           if [ "$TARGET" = production ]; then vercel build --prod; else vercel build; fi
+      - name: Check the Python version
+        run: |
+          # Compiled packages crash at runtime if these two differ.
+          wanted="python$(cat backend/.python-version)"
+          built=$(jq -r .runtime .vercel/output/services/backend/functions/fastapi.func/.vc-config.json)
+          echo "wanted $wanted, built for $built"
+          [ "$wanted" = "$built" ]
       - name: Deploy
         id: deploy
         run: |
