@@ -124,7 +124,9 @@ describe("home page summary", () => {
     });
     renderAt("/");
     expect(await screen.findByText("The introduction")).toBeInTheDocument();
-    expect(screen.queryByText(/Book a 15 min consultation/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Book a 15 min consultation/),
+    ).not.toBeInTheDocument();
   });
 
   it("never links to a placeholder", async () => {
