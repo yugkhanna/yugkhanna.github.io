@@ -48,6 +48,21 @@ describe("programs", () => {
     expect(weights[2]).toBeGreaterThan(weights[1] ?? 1);
   });
 
+  it("puts out a lamp for every one past the limit, unless they share", () => {
+    const darkCounts = (mode: number) => {
+      const simulation = new Simulation("lamps");
+      simulation.setMode(mode);
+      return Array.from({ length: 120 }, () => {
+        simulation.advance(1);
+        return simulation.getStatus();
+      });
+    };
+    expect(darkCounts(0)).toContain("16 tiles, 0 dark");
+    expect(darkCounts(0)).toContain("17 tiles, 1 dark");
+    expect(darkCounts(0)).toContain("20 tiles, 4 dark");
+    expect(darkCounts(1)).toContain("20 tiles, 0 dark");
+  });
+
   it("follows the rules of life", () => {
     const row = [cellAt(4, 5), cellAt(5, 5), cellAt(6, 5)];
     const column = [cellAt(5, 4), cellAt(5, 5), cellAt(5, 6)];

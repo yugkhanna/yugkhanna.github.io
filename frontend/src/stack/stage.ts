@@ -24,6 +24,7 @@ class Stage {
   private request = 0;
   private lastFrame = 0;
   private unspentSeconds = 0;
+  private isLent = false;
 
   /** Shows a view until the returned function is called. */
   add(view: View): () => void {
@@ -73,6 +74,25 @@ class Stage {
     this.schedule();
   };
 
+  /**
+   * Stops drawing and closes the WebGL surface, so that an experiment can use every one the
+   * browser allows. The plates keep their last picture until the returned function is called.
+   */
+  lend(): () => void {
+    this.isPlaying(); // Settled now, because working it out later could open a surface.
+    const wasFast = this.getRenderer().isFast;
+    this.isLent = true;
+    if (wasFast) {
+      this.renderer?.dispose();
+      this.renderer = null;
+    }
+    return () => {
+      this.isLent = false;
+      if (wasFast && !this.getRenderer().isFast) this.stopSlowMotion();
+      this.refresh();
+    };
+  }
+
   private getInitialMotion() {
     const saved = loadSetting(MOTION_KEY);
     if (saved) return saved === "play";
@@ -91,9 +111,7 @@ class Stage {
     try {
       const renderer = createWebglRenderer(() => {
         this.renderer = createCanvasRenderer(this.theme);
-        // Not saved, because the reader did not choose it.
-        this.playing = false;
-        for (const listener of this.listeners) listener();
+        this.stopSlowMotion();
         this.refresh();
       });
       if (renderer) {
@@ -106,13 +124,20 @@ class Stage {
     return createCanvasRenderer(this.theme);
   }
 
+  /** Not saved, because the reader did not choose it. */
+  private stopSlowMotion() {
+    this.playing = false;
+    for (const listener of this.listeners) listener();
+  }
+
   private readonly schedule = () => {
-    if (this.request === 0 && this.views.size > 0)
+    if (!this.isLent && this.request === 0 && this.views.size > 0)
       this.request = requestAnimationFrame(this.frame);
   };
 
   private readonly frame = (now: number) => {
     this.request = 0;
+    if (this.isLent) return;
     const playing = this.isPlaying();
     const seconds = Math.min(0.1, (now - this.lastFrame) / 1000);
     if (playing) {

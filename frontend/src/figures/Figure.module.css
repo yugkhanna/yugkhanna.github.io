@@ -1,0 +1,461 @@
+.figure {
+  margin-inline: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Extra room, because a visual is a pause in the reading. */
+.figure:not(:first-child) {
+  margin-top: 2em;
+}
+
+.figure + * {
+  margin-top: 2em;
+}
+
+.figure figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.figure p,
+.figure li {
+  font-size: inherit;
+}
+
+.loading {
+  height: 380px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.controls + .controls,
+.columns + .controls,
+.explain + .controls,
+.figure form + .controls,
+.controls + pre,
+.slider + .controls {
+  margin-top: 14px;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: minmax(90px, 9em) 1fr 3.4em;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.slider input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.slider span:last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.plate {
+  height: min(62vw, 430px);
+}
+
+.block {
+  height: min(70vw, 380px);
+}
+
+.stack {
+  height: min(110vw, 560px);
+}
+
+/* The camera looks at the top plate, which leaves the space above it empty. */
+.crop {
+  overflow: hidden;
+}
+
+.crop canvas {
+  margin-top: max(-22vw, -110px);
+}
+
+.code {
+  margin: 14px 0 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Screenshots */
+.shots {
+  display: grid;
+  gap: 18px;
+}
+
+.shots p {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+
+/* The thread of a stack's dates */
+.figure .thread {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+
+.thread::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 6px;
+  width: 1.5px;
+  background: var(--line);
+  content: "";
+}
+
+.figure .thread li {
+  position: relative;
+  margin-top: 6px;
+}
+
+.thread i,
+.thread .quiet::before,
+.thread .bedrock::before {
+  position: absolute;
+  top: 0.5em;
+  left: -26px;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  content: "";
+}
+
+.thread .quiet {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.thread .quiet::before {
+  top: 0.7em;
+  height: 1.5px;
+  background: var(--muted);
+}
+
+.thread .bedrock::before {
+  background: var(--ink);
+}
+
+/* Scores */
+.figure .scores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figure .scores li {
+  margin-top: 10px;
+}
+
+.scores span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bar {
+  height: 8px;
+  margin-top: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--topic-0);
+  transition: width 0.4s;
+}
+
+.field {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Break the blog */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+  margin-block: 14px;
+}
+
+.cell {
+  position: relative;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+
+.cell canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.cell > span {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dark {
+  border: 1.5px dashed var(--ink);
+}
+
+.dark::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  content: "dark";
+}
+
+.result {
+  min-height: 3em;
+  font-weight: 600;
+}
+
+/* One frame */
+.figure .steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figure .steps li {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 5px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.figure .steps li[aria-current] {
+  border-color: var(--topic-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scene {
+  display: grid;
+  align-content: center;
+  height: 330px;
+  margin-block: 16px;
+}
+
+.values {
+  display: block;
+  width: min(100%, 300px);
+  margin: 0 auto;
+}
+
+.numbers {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.surfaces {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.hidden {
+  padding: 8px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 4px;
+}
+
+.hidden canvas {
+  height: 200px;
+}
+
+.pages {
+  display: grid;
+  gap: 8px;
+}
+
+.page {
+  height: 92px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+
+.page canvas {
+  height: 100%;
+}
+
+.surfaces p {
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .steps li {
+    font-size: 13px;
+  }
+
+  .surfaces {
+    gap: 12px;
+  }
+
+  .hidden canvas {
+    height: 150px;
+  }
+}
+
+.explain {
+  min-height: 6em;
+}
+
+@media (min-width: 701px) {
+  .explain {
+    min-height: 4.6em;
+  }
+}
+
+/* Charts */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-size: 14px;
+}
+
+.chart text {
+  fill: var(--muted);
+}
+
+.chart .value {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 10px;
+}
+
+.legend > span::before {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: currentcolor;
+  content: "";
+}
+
+.legend > span > span {
+  color: var(--ink);
+}
+
+.chartTitle {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.bars {
+  display: grid;
+  gap: 8px;
+}
+
+.bars > div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.bars span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars i {
+  height: 22px;
+  border-radius: 0 4px 4px 0;
+}
+
+@media (max-width: 700px) {
+  .slider {
+    grid-template-columns: 5.5em 1fr 2.4em;
+  }
+
+  /* The chart is drawn at about half its size here. */
+  .chart {
+    font-size: 24px;
+  }
+}
+
+.numbersTable summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .bars > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

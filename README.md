@@ -9,10 +9,12 @@ Stack: every blog post is a plate that runs a small program about its idea, and 
 | ---------------------- | ------------------------------------------------------------------- |
 | `frontend/`            | React and TypeScript, built with Vite                               |
 | `frontend/src/stack/`  | The plates: the programs on them, and how they are drawn            |
+| `frontend/src/figures/` | The live visuals inside articles                                   |
 | `frontend/src/theme/`  | The four colour themes. New visitors see Harbour                    |
 | `frontend/src/webmcp/` | The tools AI agents can use on the site, through WebMCP             |
 | `backend/`             | FastAPI, serving everything under `/api/`                           |
 | `backend/content/`     | Posts and the home page's words. [How to change them](backend/content/README.md) |
+| `frontend/experiments/` | Tests behind an article's numbers, and their results              |
 | `e2e/`                 | Browser tests that run the front end and back end together          |
 | `vercel.json`          | Sends `/api/` to the back end and everything else to the front end  |
 
@@ -69,7 +71,9 @@ To undo a bad release, use Instant Rollback in Vercel.
 ## WebMCP
 
 Agents get five tools: `ask_the_stack`, `list_posts`, `read_post`, `about_yug` and `open_page`.
-Asking goes through `/api/ask`, the same as the question box on the home page.
+Asking goes through `/api/ask`, the same as the question box on the home page. An article can add
+a tool of its own while it is open, such as `run_plate_experiment` in
+`frontend/src/figures/BreakTheBlog.tsx`.
 
 Chrome offers WebMCP as an origin trial, so visitors' browsers need a trial token on the
 site before agents can see the tools. The API is still changing. Its

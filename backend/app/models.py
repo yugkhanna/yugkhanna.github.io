@@ -16,6 +16,7 @@ Program = Literal[
     "call",
     "curve",
     "eval",
+    "lamps",
     "life",
     "python",
     "small",
