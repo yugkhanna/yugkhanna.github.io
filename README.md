@@ -36,18 +36,25 @@ Sample posts and text in `[square brackets]` show on your machine (`make dev` se
 ## Branches
 
 1. Branch from `dev` and open a pull request back into `dev`.
-2. When `dev` is stable, open a pull request from `dev` into `master`.
+2. GitHub Actions keeps a "Release dev to master" pull request open. When `dev` is stable,
+   approve and merge it.
 
-CI runs linting, type checks, unit, integration and browser tests on every pull request.
+`master` only accepts pull requests that Yug approved and whose tests passed. New commits on
+`dev` cancel an earlier approval. The rules are in `.github/rulesets/master.json`. GitHub
+doesn't read that file, so import it again in the repository's settings after a change.
+
+CI runs linting, type checks, unit, integration and browser tests on every pull request
+into `dev` and on every push to `dev` and `master`.
 
 ## Deployment
 
 GitHub Actions deploys to Vercel only after every test passes:
 
-| Event                                | Result                                                         |
-| ------------------------------------ | -------------------------------------------------------------- |
-| Pull request into `dev`, or a push to it | A private preview, linked from the pull request or the run |
-| Push to `master`                     | The live site, followed by a check that the page and API answer |
+| Event                   | Result                                                                       |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| Pull request into `dev` | A private preview, linked from the pull request                              |
+| Push to `dev`           | https://yugkhanna-dev.vercel.app (private), and a GitHub notification to Yug |
+| Push to `master`        | https://yugkhanna.vercel.app, then a check that the page and API answer      |
 
 No Vercel token is stored in GitHub. Vercel trusts this repository's workflows through a
 [Vercel CLI policy](https://vercel.com/docs/cli/oidc), limited to the `yugkhanna` project.
