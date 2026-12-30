@@ -110,7 +110,7 @@ describe("home page summary", () => {
     renderAt("/");
     expect(await screen.findByText("A highlight")).toBeInTheDocument();
     const buttons = screen.getAllByRole("link", {
-      name: "Book a 15 min call with me",
+      name: "Book a 15 min consultation",
     });
     expect(buttons).toHaveLength(2);
     for (const button of buttons)
@@ -124,7 +124,7 @@ describe("home page summary", () => {
     });
     renderAt("/");
     expect(await screen.findByText("The introduction")).toBeInTheDocument();
-    expect(screen.queryByText(/Book a 15 min call/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Book a 15 min consultation/)).not.toBeInTheDocument();
   });
 
   it("never links to a placeholder", async () => {
@@ -133,7 +133,7 @@ describe("home page summary", () => {
       "/api/profile": { ...profile, booking_url: "[your booking link]" },
     });
     renderAt("/");
-    const [button] = await screen.findAllByText("Book a 15 min call with me");
+    const [button] = await screen.findAllByText("Book a 15 min consultation");
     expect(button).not.toHaveAttribute("href");
   });
 });

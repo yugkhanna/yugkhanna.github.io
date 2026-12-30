@@ -13,16 +13,14 @@ about:
     Before this I [built the coolest thing you have made] and [cracked the problem everyone was
     stuck on]. Away from the keyboard, [what you do for fun].
 
-# Where "Book a 15 min call with me" goes, such as a Cal.com page.
+# Where "Book a 15 min consultation" goes, such as a Cal.com page.
 booking_url: https://cal.com/yug-khanna-yevsib/15min
 
-# These addresses come from the 2018 site.
+# The LinkedIn and GitHub addresses come from the 2018 site.
 links:
-  - label: GitHub
-    url: https://github.com/yugkhanna
   - label: LinkedIn
     url: https://www.linkedin.com/in/yug-khanna-a54163b8/
-  - label: Medium
-    url: https://medium.com/@yugkhanna1
+  - label: GitHub
+    url: https://github.com/yugkhanna
   - label: Email
-    url: "[mailto: the address you want public]"
+    url: mailto:yugkhanna1@gmail.com

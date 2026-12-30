@@ -11,7 +11,7 @@ export function BookButton({ url }: { url: string }) {
         ? { title: "Needs a booking link", "aria-disabled": true, role: "link" }
         : { href: url })}
     >
-      Book a 15 min call with me
+      Book a 15 min consultation
     </a>
   );
 }
