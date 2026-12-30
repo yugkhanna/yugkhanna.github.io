@@ -91,6 +91,9 @@ class Stage {
     try {
       const renderer = createWebglRenderer(() => {
         this.renderer = createCanvasRenderer(this.theme);
+        // Not saved, because the reader did not choose it.
+        this.playing = false;
+        for (const listener of this.listeners) listener();
         this.refresh();
       });
       if (renderer) {

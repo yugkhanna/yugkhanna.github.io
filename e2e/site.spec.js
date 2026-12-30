@@ -82,6 +82,27 @@ test("a still picture is drawn when there is no WebGL", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Play" })).toHaveCount(2);
 });
 
+test("plates stop and stay visible when the browser takes WebGL away", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      const context = getContext.call(this, type, ...rest);
+      if (type === "webgl2") window.plateContext = context;
+      return context;
+    };
+  });
+  await page.goto("/blog/newer-post");
+  await expect(page.getByRole("button", { name: "Pause" })).toHaveCount(2);
+  await page.evaluate(() =>
+    window.plateContext.getExtension("WEBGL_lose_context").loseContext(),
+  );
+  await expect(page.getByRole("button", { name: "Play" })).toHaveCount(2);
+  const plate = page.getByRole("img", { name: /looking for three tools/ });
+  await expect.poll(() => countColours(plate)).toBeGreaterThan(50);
+});
+
 test("nothing moves for people who ask for less motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/blog/newer-post");

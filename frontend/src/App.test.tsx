@@ -121,6 +121,18 @@ describe("blog page", () => {
     ]);
   });
 
+  it("marks every month of a gap longer than a year", async () => {
+    const complaints = vi.spyOn(console, "error");
+    stubApi({
+      ...site,
+      "/api/posts": [post, { ...olderPost, published_at: "2024-10-02" }],
+    });
+    renderAt("/blog");
+    await screen.findByRole("heading", { name: "A post" });
+    expect(screen.getAllByText("November")).toHaveLength(2);
+    expect(complaints).not.toHaveBeenCalled();
+  });
+
   it("switches off plates from other topics", async () => {
     stubApi(site);
     renderAt("/blog");

@@ -44,9 +44,9 @@ export function Timeline({ posts, topic }: Props) {
               </li>
               {older &&
                 quietMonths(post.published_at, older.published_at).map(
-                  (month) => (
+                  (month, gap) => (
                     <li
-                      key={`${post.slug} ${month}`}
+                      key={`${post.slug} ${String(gap)}`}
                       className={styles.month}
                       aria-hidden="true"
                     >
