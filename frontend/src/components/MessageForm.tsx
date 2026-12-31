@@ -1,0 +1,130 @@
+import { type FormEvent, useId, useState } from "react";
+import { MAX_MESSAGE_LENGTH, mailtoWith, sendMessage } from "../lib/messages";
+import bookCall from "./BookCall.module.css";
+import styles from "./form.module.css";
+
+interface Props {
+  /** Yug's address. */
+  email: string;
+  /** Whether the site can send it. If not, it opens in the visitor's own email app. */
+  canSend: boolean;
+}
+
+export function MessageForm({ email, canSend }: Props) {
+  const [status, setStatus] = useState<
+    "writing" | "sending" | "sent" | "failed"
+  >("writing");
+  const [message, setMessage] = useState("");
+  const id = useId();
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!message.trim() || status === "sending") return;
+    if (!canSend) {
+      window.location.assign(mailtoWith(email, message));
+      return;
+    }
+    const data = new FormData(event.currentTarget);
+    const read = (field: string) => {
+      const value = data.get(field);
+      return typeof value === "string" ? value.trim() : "";
+    };
+    setStatus("sending");
+    try {
+      await sendMessage({
+        message: message.trim(),
+        email: read("email"),
+        name: read("name"),
+        website: read("website"),
+      });
+      setMessage("");
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  return (
+    <>
+      <div role="status">
+        {status === "sent" && (
+          <p className={styles.sent}>Sent. I’ll write back to your email.</p>
+        )}
+      </div>
+      {status !== "sent" && (
+        <form
+          className={styles.form}
+          onSubmit={(event) => {
+            void submit(event);
+          }}
+        >
+          <label htmlFor={`${id}-message`}>What’s on your mind?</label>
+          <textarea
+            id={`${id}-message`}
+            rows={4}
+            required
+            maxLength={MAX_MESSAGE_LENGTH}
+            value={message}
+            onChange={(event) => {
+              setMessage(event.target.value);
+            }}
+          />
+          {canSend ? (
+            <>
+              <label htmlFor={`${id}-email`}>
+                Your email, so I can write back
+              </label>
+              <input
+                id={`${id}-email`}
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+              />
+              <label htmlFor={`${id}-name`}>Your name, if you like</label>
+              <input
+                id={`${id}-name`}
+                name="name"
+                autoComplete="name"
+                maxLength={80}
+              />
+              {/* A trap for bots, which fill in every field. */}
+              <input
+                name="website"
+                hidden
+                tabIndex={-1}
+                autoComplete="off"
+                aria-label="Leave this empty"
+              />
+            </>
+          ) : (
+            <p className={styles.small}>
+              This opens your email app, with your message filled in.
+            </p>
+          )}
+          <button
+            type="submit"
+            className={`${bookCall.button} ${styles.submit}`}
+            disabled={status === "sending"}
+          >
+            {!canSend
+              ? "Continue in your email app"
+              : status === "sending"
+                ? "Sending"
+                : "Send"}
+          </button>
+        </form>
+      )}
+      <div role="alert">
+        {status === "failed" && (
+          <p className={styles.small}>
+            That didn’t send. Try again, or{" "}
+            <a href={mailtoWith(email, message)}>send it from your email app</a>
+            .
+          </p>
+        )}
+      </div>
+    </>
+  );
+}

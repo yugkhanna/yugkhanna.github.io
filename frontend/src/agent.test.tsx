@@ -15,7 +15,7 @@ import {
 
 const site = {
   ...siteWithoutFeatures,
-  "/api/features": { agent: true, call_prep: true },
+  "/api/features": { agent: true, call_prep: true, messages: false },
 };
 const ref = { slug: "a-post", title: "A post" };
 const search: AgentEvent = {
@@ -57,7 +57,10 @@ const ask = async () => {
 
 describe("feature flags", () => {
   it("keep both features off the page until they are set", async () => {
-    stubApi({ ...typed, "/api/features": { agent: false, call_prep: false } });
+    stubApi({
+      ...typed,
+      "/api/features": { agent: false, call_prep: false, messages: false },
+    });
     renderAt("/");
     await userEvent.type(
       await screen.findByLabelText("Ask the stack"),

@@ -14,7 +14,11 @@ const PostPage = lazy(async () => ({
 }));
 
 /** Also when the answer never comes. */
-const noFeatures: Features = { agent: false, call_prep: false };
+const noFeatures: Features = {
+  agent: false,
+  call_prep: false,
+  messages: false,
+};
 
 export function App() {
   const state = useFetch(fetchFeatures);

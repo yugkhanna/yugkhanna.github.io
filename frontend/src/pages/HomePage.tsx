@@ -42,6 +42,10 @@ export function HomePage({ features }: { features: Features }) {
   const profileState = useOutletContext<ProfileState>();
   const profile =
     profileState.status === "ready" ? profileState.data : undefined;
+  const email =
+    profile?.links
+      .find(({ url }) => url.startsWith("mailto:"))
+      ?.url.slice("mailto:".length) ?? null;
   const [params, setParams] = useSearchParams();
   const postsState = useFetch(fetchPosts);
   const posts = postsState.status === "ready" ? postsState.data : undefined;
@@ -143,8 +147,13 @@ export function HomePage({ features }: { features: Features }) {
         )}
       </div>
       {posts && posts.length > 0 && <HowItWorks hasAgent={features.agent} />}
-      {profile?.booking_url && (
-        <BookCall url={profile.booking_url} canPrepare={features.call_prep} />
+      {profile && (profile.booking_url ?? email) && (
+        <BookCall
+          url={profile.booking_url}
+          email={email}
+          canPrepare={features.call_prep}
+          canSend={features.messages}
+        />
       )}
     </>
   );

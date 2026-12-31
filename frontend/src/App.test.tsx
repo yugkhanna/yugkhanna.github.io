@@ -149,6 +149,90 @@ describe("home page summary", () => {
   });
 });
 
+describe("sending a message", () => {
+  const withEmail = {
+    ...site,
+    "/api/profile": {
+      ...profile,
+      links: [{ label: "Email", url: "mailto:yug@example.com" }],
+    },
+  };
+  const canSend = {
+    ...withEmail,
+    "/api/features": { agent: false, call_prep: false, messages: true },
+  };
+  const write = async () => {
+    renderAt("/");
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Send a message" }),
+    );
+    await userEvent.type(
+      screen.getByLabelText("What’s on your mind?"),
+      "Hi & hello",
+    );
+  };
+  const send = async () => {
+    await userEvent.type(
+      await screen.findByLabelText("Your email, so I can write back"),
+      "me@example.com",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+  };
+
+  it("sends it and says so", async () => {
+    stubApi({
+      ...canSend,
+      "/api/messages": new Response(null, { status: 204 }),
+    });
+    await write();
+    await send();
+    expect(await screen.findByText(/^Sent\./)).toBeInTheDocument();
+    const [, request] =
+      vi.mocked(fetch).mock.calls.find(([path]) => path === "/api/messages") ??
+      [];
+    expect(JSON.parse(request?.body as string)).toEqual({
+      message: "Hi & hello",
+      email: "me@example.com",
+      name: "",
+      website: "",
+    });
+  });
+
+  it("keeps the message and offers the email app when sending fails", async () => {
+    stubApi({
+      ...canSend,
+      "/api/messages": new Response(null, { status: 503 }),
+    });
+    await write();
+    await send();
+    expect(
+      await screen.findByRole("link", { name: "send it from your email app" }),
+    ).toHaveAttribute(
+      "href",
+      "mailto:yug@example.com?subject=Hello%20from%20your%20website&body=Hi%20%26%20hello",
+    );
+    expect(screen.getByLabelText("What’s on your mind?")).toHaveValue(
+      "Hi & hello",
+    );
+  });
+
+  it("uses the email app until the site can send", async () => {
+    stubApi(withEmail);
+    await write();
+    expect(
+      screen.getByRole("button", { name: "Continue in your email app" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Your email/)).not.toBeInTheDocument();
+  });
+
+  it("is not offered without an address", async () => {
+    stubApi(site);
+    renderAt("/");
+    await screen.findByText("Stuck on something?");
+    expect(screen.queryByText("Send a message")).not.toBeInTheDocument();
+  });
+});
+
 describe("blog page", () => {
   it("shows posts on a thread, with a mark for each quiet month", async () => {
     stubApi(site);

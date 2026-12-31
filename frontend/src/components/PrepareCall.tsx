@@ -10,7 +10,7 @@ import {
 } from "../lib/agent";
 import bookCall from "./BookCall.module.css";
 import { Button } from "./Button";
-import styles from "./PrepareCall.module.css";
+import styles from "./form.module.css";
 
 /** An optional way into a call: describe a problem, get an agenda, change it, then book. */
 export function PrepareCall({ url }: { url: string }) {
