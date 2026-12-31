@@ -31,11 +31,14 @@ def get_network(address: str) -> str:
         ip = ip_address(address)
     except ValueError:
         return address
-    return str(int(ip) >> 64) if isinstance(ip, IPv6Address) else address
+    if not isinstance(ip, IPv6Address):
+        return address
+    return str(ip.ipv4_mapped or int(ip) >> 64)
 
 
 class Limit:
-    """Counts recent messages by address, in memory only."""
+    """Counts recent tries by address, in memory only. Failed ones count too, or a script could
+    keep calling Resend with messages that it refuses."""
 
     def __init__(self) -> None:
         self._recent: deque[tuple[float, str]] = deque()
@@ -52,15 +55,6 @@ class Limit:
                 return False
             self._recent.append((now, visitor))
             return True
-
-    def forget(self, visitor: str) -> None:
-        """Gives back the latest message of a visitor, for when it couldn't be sent."""
-        network = get_network(visitor)
-        with self._lock:
-            for entry in reversed(self._recent):
-                if entry[1] == network:
-                    self._recent.remove(entry)
-                    return
 
 
 limit = Limit()

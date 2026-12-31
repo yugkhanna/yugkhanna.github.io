@@ -90,16 +90,17 @@ def test_limits_each_visitor_and_everyone(client: TestClient, resend: MagicMock)
     assert resend.call_count == messages.MAX_FROM_EVERYONE
 
 
-def test_failed_messages_do_not_count(client: TestClient, resend: MagicMock) -> None:
+def test_failed_messages_count_too(client: TestClient, resend: MagicMock) -> None:
     resend.side_effect = URLError("down")
     failed = [client.post("/api/messages", json=MESSAGE).status_code for _ in range(8)]
-    assert failed == [503] * 8
+    assert failed == [503] * 5 + [429] * 3
 
 
 def test_one_ipv6_connection_is_one_visitor() -> None:
     limit = messages.Limit()
     assert [limit.allows(f"2001:db8::{n}") for n in range(1, 7)] == [True] * 5 + [False]
     assert limit.allows("2001:db8:0:1::1")
+    assert messages.get_network("::ffff:1.1.1.1") == messages.get_network("1.1.1.1")
 
 
 def test_the_limit_wears_off(monkeypatch: pytest.MonkeyPatch) -> None:

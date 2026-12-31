@@ -100,7 +100,6 @@ def send_message(
     try:
         send(message, recipient)
     except MessageError as error:
-        limit.forget(visitor)
         raise HTTPException(status_code=503, detail="Not sent") from error
 
 
