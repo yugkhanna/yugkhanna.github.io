@@ -3,14 +3,16 @@ import { Link, useOutletContext, useSearchParams } from "react-router";
 import { AgentRun } from "../components/AgentRun";
 import { Answer } from "../components/Answer";
 import { AskForm } from "../components/AskForm";
-import { BookButton, BookCall } from "../components/BookCall";
+import { BookCall } from "../components/BookCall";
 import { Button } from "../components/Button";
+import { BookButton } from "../components/ContactChoices";
 import { Latest } from "../components/Latest";
 import type { ProfileState } from "../components/Layout";
 import {
   type Features,
   type ProgramName,
   askTheStack,
+  emailOf,
   fetchPosts,
 } from "../lib/api";
 import { useAgentRun } from "../lib/useAgentRun";
@@ -45,10 +47,7 @@ export function HomePage({ features }: { features: Features }) {
   const profileState = useOutletContext<ProfileState>();
   const profile =
     profileState.status === "ready" ? profileState.data : undefined;
-  const email =
-    profile?.links
-      .find(({ url }) => url.startsWith("mailto:"))
-      ?.url.slice("mailto:".length) ?? null;
+  const email = profile ? emailOf(profile) : null;
   const [params, setParams] = useSearchParams();
   const postsState = useFetch(fetchPosts);
   const posts = postsState.status === "ready" ? postsState.data : undefined;

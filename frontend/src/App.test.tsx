@@ -158,6 +158,43 @@ describe("home page summary", () => {
   });
 });
 
+describe("consulting page", () => {
+  it("opens from the navigation and offers a call and a message", async () => {
+    stubApi({
+      ...site,
+      "/api/profile": {
+        ...profile,
+        links: [{ label: "Email", url: "mailto:yug@example.com" }],
+      },
+    });
+    renderAt("/");
+    await userEvent.click(screen.getByRole("link", { name: "Consulting" }));
+    expect(
+      await screen.findByRole("heading", {
+        name: "Engineering consulting",
+        level: 1,
+      }),
+    ).toBeInTheDocument();
+    for (const button of await screen.findAllByRole("link", {
+      name: "Book a 15 min consultation",
+    }))
+      expect(button).toHaveAttribute("href", "https://example.com/book");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Send a message" }),
+    );
+    expect(screen.getByLabelText("What’s on your mind?")).toBeVisible();
+  });
+
+  it("still tells about the work when the profile does not load", async () => {
+    stubApi({});
+    renderAt("/consulting");
+    expect(
+      await screen.findByText(/^Our agent says the job is done/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Send a message")).not.toBeInTheDocument();
+  });
+});
+
 describe("sending a message", () => {
   const withEmail = {
     ...site,

@@ -71,7 +71,7 @@ To undo a bad release, use Instant Rollback in Vercel.
 
 ## Messages from visitors
 
-"Send a message" on the home page opens the visitor's email app until the back end has a
+"Send a message", on the home and consulting pages, opens the visitor's email app until the back end has a
 `RESEND_API_KEY`. With one, visitors send from the page, and [Resend](https://resend.com) emails the
 address behind the site's Email link. Create the Resend account with that same address, because
 without a domain set up in Resend it only delivers to the account's owner. To use your own domain,

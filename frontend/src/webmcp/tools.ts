@@ -7,7 +7,7 @@ import {
 import { askTheStack, fetchPost, fetchPosts, fetchProfile } from "../lib/api";
 import type { WebMcpTool } from "./types";
 
-const PAGES = { home: "/", blog: "/blog" } as const;
+const PAGES = { home: "/", blog: "/blog", consulting: "/consulting" } as const;
 
 const isPage = (value: unknown): value is keyof typeof PAGES =>
   typeof value === "string" && Object.hasOwn(PAGES, value);

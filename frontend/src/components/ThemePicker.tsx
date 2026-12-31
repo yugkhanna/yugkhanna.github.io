@@ -2,19 +2,15 @@ import { swatch, themes } from "../theme/themes";
 import { setTheme, useTheme } from "../theme/useTheme";
 import styles from "./ThemePicker.module.css";
 
-/** A row of colour themes. `compact` shrinks it to one "next" button on phones. */
-export function ThemePicker({ compact }: { compact: boolean }) {
+/** A row of colour themes, or one "next" button on phones. */
+export function ThemePicker() {
   const current = useTheme();
   const index = themes.findIndex(({ id }) => id === current.id);
   const next = themes[(index + 1) % themes.length] ?? themes[0];
 
   return (
     <>
-      <div
-        role="group"
-        aria-label="Colours"
-        className={compact ? `${styles.row} ${styles.wideOnly}` : styles.row}
-      >
+      <div role="group" aria-label="Colours" className={styles.row}>
         {themes.map((theme) => (
           <button
             key={theme.id}
@@ -31,18 +27,16 @@ export function ThemePicker({ compact }: { compact: boolean }) {
           </button>
         ))}
       </div>
-      {compact && (
-        <button
-          type="button"
-          className={`${styles.swatch} ${styles.phoneOnly}`}
-          aria-label={`Change colours to ${next.id}`}
-          onClick={() => {
-            setTheme(next);
-          }}
-        >
-          <span style={{ background: swatch(current) }} />
-        </button>
-      )}
+      <button
+        type="button"
+        className={`${styles.swatch} ${styles.phoneOnly}`}
+        aria-label={`Change colours to ${next.id}`}
+        onClick={() => {
+          setTheme(next);
+        }}
+      >
+        <span style={{ background: swatch(current) }} />
+      </button>
     </>
   );
 }

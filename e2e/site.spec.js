@@ -209,10 +209,10 @@ test("an AI agent and the person see the same answer", async ({ page }) => {
   await expect(page.getByText("The older answer.")).toBeVisible();
 });
 
-for (const width of [320, 390, 768, 1101, 1920])
+for (const width of [320, 361, 375, 390, 768, 1101, 1920])
   test(`pages fit a screen ${width} pixels wide`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/", "/blog", "/blog/newer-post"]) {
+    for (const path of ["/", "/blog", "/blog/newer-post", "/consulting"]) {
       await page.goto(path);
       await expect(page.getByRole("link", { name: "GitHub" })).toBeVisible();
       // The page clips what sticks out, so look at each control and line of text instead.
