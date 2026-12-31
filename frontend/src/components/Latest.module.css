@@ -13,6 +13,10 @@
   clip-path: inset(0 -100vmax);
 }
 
+.band :focus-visible {
+  outline-color: var(--background);
+}
+
 .kicker {
   font-size: 20px;
   font-weight: 600;
