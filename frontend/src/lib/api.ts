@@ -56,6 +56,12 @@ export interface Profile {
   links: { label: string; url: string }[];
 }
 
+/** Which unfinished features this deployment shows. */
+export interface Features {
+  agent: boolean;
+  call_prep: boolean;
+}
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -79,6 +85,9 @@ export const fetchPost = (slug: string, signal?: AbortSignal) =>
 
 export const fetchProfile = (signal?: AbortSignal) =>
   get<Profile>("/api/profile", signal);
+
+export const fetchFeatures = (signal?: AbortSignal) =>
+  get<Features>("/api/features", signal);
 
 /** The longest question the API accepts. */
 export const MAX_QUESTION_LENGTH = 200;

@@ -1,13 +1,15 @@
 import { Plate } from "../stack/Plate";
 import styles from "./BookCall.module.css";
+import { PrepareCall } from "./PrepareCall";
+
+const isPlaceholder = (url: string) => url.startsWith("[");
 
 /** Goes to Yug's booking page. Until there is one, preview sites show it without a link. */
 export function BookButton({ url }: { url: string }) {
-  const isPlaceholder = url.startsWith("[");
   return (
     <a
       className={styles.button}
-      {...(isPlaceholder
+      {...(isPlaceholder(url)
         ? { title: "Needs a booking link", "aria-disabled": true, role: "link" }
         : { href: url })}
     >
@@ -17,7 +19,13 @@ export function BookButton({ url }: { url: string }) {
 }
 
 /** The invitation at the end of the home page. */
-export function BookCall({ url }: { url: string }) {
+export function BookCall({
+  url,
+  canPrepare,
+}: {
+  url: string;
+  canPrepare: boolean;
+}) {
   return (
     <section className={`wrap ${styles.section}`}>
       <Plate program="call" className={styles.plate} />
@@ -28,6 +36,7 @@ export function BookCall({ url }: { url: string }) {
           on it together.
         </p>
         <BookButton url={url} />
+        {canPrepare && !isPlaceholder(url) && <PrepareCall url={url} />}
       </div>
     </section>
   );

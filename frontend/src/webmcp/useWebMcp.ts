@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { createTools } from "./tools";
+import type { Features } from "../lib/api";
+import { createTools, prepareCallTool } from "./tools";
 import type { WebMcpTool } from "./types";
 
 /** Offers tools to AI agents until the returned function is called. */
@@ -22,7 +23,7 @@ export function registerTools(tools: WebMcpTool[]): () => void {
 }
 
 /** Offers the site's tools to AI agents. Does nothing in browsers without WebMCP. */
-export function useWebMcp() {
+export function useWebMcp({ call_prep }: Features) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const path = useRef(pathname);
@@ -40,4 +41,8 @@ export function useWebMcp() {
       ),
     [navigate],
   );
+
+  useEffect(() => {
+    if (call_prep) return registerTools([prepareCallTool]);
+  }, [call_prep]);
 }

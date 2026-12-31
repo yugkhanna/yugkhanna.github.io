@@ -102,7 +102,12 @@ export interface Layer {
 }
 
 /** Where the light falls: how well each layer matches, or null when nothing does. */
-export type Aim = { focus: number; weights: number[] } | null;
+export type Aim = {
+  focus: number;
+  weights: number[];
+  /** Keeps the best match in the stack, for something found and not opened yet. */
+  isClosed?: boolean;
+} | null;
 
 const GAP = 11;
 const VISIBLE_LAYERS = 4.2;
@@ -135,7 +140,7 @@ export class StackView extends View {
     this.focus = this.targetFocus = Math.min(1, layers.length - 1);
   }
 
-  /** Lets a light fall through the stack, then slides out the best match. */
+  /** Lets a light fall through the stack, then slides out the best match unless told not to. */
   aim(aim: Aim) {
     const best = Math.max(0, ...(aim?.weights ?? []));
     this.layers.forEach((layer, index) => {
@@ -146,7 +151,7 @@ export class StackView extends View {
           : 0;
     });
     if (aim) this.targetFocus = aim.focus;
-    this.targetSlide = aim ? 1 : 0;
+    this.targetSlide = aim && !aim.isClosed ? 1 : 0;
     this.drop = -1;
   }
 

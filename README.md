@@ -13,6 +13,7 @@ Stack: every blog post is a plate that runs a small program about its idea, and 
 | `frontend/src/theme/`  | The four colour themes. New visitors see Harbour                    |
 | `frontend/src/webmcp/` | The tools AI agents can use on the site, through WebMCP             |
 | `backend/`             | FastAPI, serving everything under `/api/`                           |
+| `backend/app/agent/`   | The AI: the agent behind "Ask the stack", and the call notes        |
 | `backend/content/`     | Posts and the home page's words. [How to change them](backend/content/README.md) |
 | `frontend/experiments/` | Tests behind an article's numbers, and their results              |
 | `e2e/`                 | Browser tests that run the front end and back end together          |
@@ -68,10 +69,28 @@ No Vercel token is stored in GitHub. Vercel trusts this repository's workflows t
 [Vercel CLI policy](https://vercel.com/docs/cli/oidc), limited to the `yugkhanna` project.
 To undo a bad release, use Instant Rollback in Vercel.
 
+## Features behind flags
+
+Two features need an AI model. No provider has been chosen, so both are off everywhere:
+
+| Flag                  | What it turns on                                                              |
+| --------------------- | ----------------------------------------------------------------------------- |
+| `FEATURE_AGENT=1`     | "Ask the stack" runs an agent, and each of its steps shows on the plates      |
+| `FEATURE_CALL_PREP=1` | "Prepare for our call" turns a problem into notes to take to the booking page |
+
+These are environment variables of the back end. In Vercel, set one for Preview or Production and
+deploy again. While a flag is off, its endpoint answers 404 and the page doesn't mention it.
+
+`backend/app/agent/model.py` says what a provider has to do. Until `get_model` returns one, visitors
+see saved runs, and otherwise get the word search and write their own notes. Before turning a flag
+on for the live site, limit the rate of requests to `/api/agent/` and cap what the provider can
+charge.
+
 ## WebMCP
 
 Agents get five tools: `ask_the_stack`, `list_posts`, `read_post`, `about_yug` and `open_page`.
-Asking goes through `/api/ask`, the same as the question box on the home page. An article can add
+Asking goes through `/api/ask`, the same as the question box on the home page. With
+`FEATURE_CALL_PREP` on there is also `prepare_call`. An article can add
 a tool of its own while it is open, such as `run_plate_experiment` in
 `frontend/src/figures/BreakTheBlog.tsx`.
 

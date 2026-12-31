@@ -1,0 +1,24 @@
+{
+  "question": "How do agents work?",
+  "recorded_at": "2026-06-21",
+  "events": [
+    {
+      "type": "step",
+      "tool": "search_posts",
+      "detail": "agents work",
+      "posts": [{ "slug": "newer-post", "title": "Newer test post" }]
+    },
+    {
+      "type": "step",
+      "tool": "read_post",
+      "detail": "Newer test post",
+      "posts": [{ "slug": "newer-post", "title": "Newer test post" }]
+    },
+    {
+      "type": "answer",
+      "text": "The recorded test answer.",
+      "posts": [{ "slug": "newer-post", "title": "Newer test post" }]
+    },
+    { "type": "usage", "steps": 2, "tokens": 1200, "seconds": 3.4, "dollars": 0.0002 }
+  ]
+}

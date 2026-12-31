@@ -1,0 +1,33 @@
+.prepare {
+  margin-top: 14px;
+}
+
+.form {
+  margin-top: 22px;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
+  resize: vertical;
+}
+
+.small {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.found {
+  margin-top: 18px;
+}

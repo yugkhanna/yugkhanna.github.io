@@ -76,6 +76,33 @@ describe("WebMCP tools", () => {
     ).toBeInTheDocument();
   });
 
+  it("drafts notes for a call without booking it", async () => {
+    stubApi({
+      ...site,
+      "/api/features": { agent: false, call_prep: true },
+      "/api/agent/prepare": {
+        summary: "It loops.",
+        agenda: ["Why"],
+        question: "",
+        posts: [],
+        answered_by: null,
+      },
+    });
+    const { call, tools } = await renderWithWebMcp();
+    await waitFor(() => {
+      expect(tools.has("prepare_call")).toBe(true);
+    });
+    const reply = await call("prepare_call", { problem: "My agent loops" });
+    expect(JSON.parse(reply)).toMatchObject({
+      summary: "It loops.",
+      booking_url:
+        "https://example.com/book?notes=It+loops.%0A%0AAgenda%3A%0A1.+Why",
+    });
+    await expect(call("prepare_call", { problem: " " })).rejects.toThrow(
+      "problem is required",
+    );
+  });
+
   it("lets an agent open known pages and posts only", async () => {
     stubApi(site);
     const { call } = await renderWithWebMcp();

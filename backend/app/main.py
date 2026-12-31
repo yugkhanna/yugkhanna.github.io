@@ -1,12 +1,28 @@
 """FastAPI application. Vercel sends every /api/ request here with its path unchanged."""
 
+from collections.abc import AsyncIterator, Callable
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query
+from fastapi.responses import StreamingResponse
 
+from app.agent.answer import answer
+from app.agent.model import AgentError, CurrentModel
+from app.agent.prepare import prepare
+from app.agent.recorded import load_run, replay
 from app.ask import ask
-from app.config import get_content_dir, show_placeholders
-from app.models import AskResult, Post, PostPage, PostSummary, Profile
+from app.config import get_content_dir, is_on, show_placeholders
+from app.models import (
+    AgentQuestion,
+    AskResult,
+    CallPlan,
+    CallProblem,
+    Features,
+    Post,
+    PostPage,
+    PostSummary,
+    Profile,
+)
 from app.posts import load_posts
 from app.profile import load_profile
 
@@ -56,6 +72,58 @@ def ask_the_stack(
 @router.get("/profile")
 def read_profile(profile: Annotated[Profile, Depends(get_profile)]) -> Profile:
     return profile
+
+
+@router.get("/features")
+def read_features() -> Features:
+    return Features(agent=is_on("agent"), call_prep=is_on("call_prep"))
+
+
+def needs(feature: str) -> Callable[[], None]:
+    """Hides an endpoint while its feature is off."""
+
+    def check() -> None:
+        if not is_on(feature):
+            raise HTTPException(status_code=404)
+
+    return check
+
+
+@router.post("/agent/ask", dependencies=[Depends(needs("agent"))])
+async def ask_the_agent(
+    asked: AgentQuestion, posts: Posts, model: CurrentModel
+) -> StreamingResponse:
+    """Streams the agent's steps and its answer, as one JSON event on each line.
+
+    A saved run is served for the questions the site suggests, so only new ones use the model.
+    """
+    content_dir = get_content_dir()
+    recorded = load_run(asked.question, content_dir / "runs")
+
+    async def lines() -> AsyncIterator[str]:
+        if recorded:
+            for event in replay(recorded):
+                yield f"{event.model_dump_json()}\n"
+            return
+        # Placeholders never go to the model, not even on previews.
+        profile = load_profile(content_dir)
+        async for event in answer(asked.question, posts, profile, model):
+            yield f"{event.model_dump_json()}\n"
+
+    return StreamingResponse(
+        lines(), media_type="application/x-ndjson", headers={"Cache-Control": "no-store"}
+    )
+
+
+@router.post("/agent/prepare", dependencies=[Depends(needs("call_prep"))])
+async def prepare_call(described: CallProblem, posts: Posts, model: CurrentModel) -> CallPlan:
+    """Drafts an agenda for a call. It books nothing and stores nothing."""
+    try:
+        return await prepare(described.problem, posts, model)
+    except AgentError as error:
+        raise HTTPException(
+            status_code=429 if error.reason == "limit" else 503, detail=error.reason
+        ) from error
 
 
 app = FastAPI(

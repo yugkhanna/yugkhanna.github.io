@@ -1,12 +1,21 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router";
+import { AgentRun } from "../components/AgentRun";
 import { Answer } from "../components/Answer";
 import { AskForm } from "../components/AskForm";
 import { BookButton, BookCall } from "../components/BookCall";
+import { Button } from "../components/Button";
 import type { ProfileState } from "../components/Layout";
-import { type ProgramName, askTheStack, fetchPosts } from "../lib/api";
+import {
+  type Features,
+  type ProgramName,
+  askTheStack,
+  fetchPosts,
+} from "../lib/api";
+import { useAgentRun } from "../lib/useAgentRun";
 import { useFetch } from "../lib/useFetch";
 import { Stack } from "../stack/Stack";
+import { aimOfRun, latestMove } from "../stack/aimOfRun";
 import { programs } from "../stack/programs";
 import type { Aim, Layer } from "../stack/views";
 import styles from "./HomePage.module.css";
@@ -29,7 +38,7 @@ function toLayers(posts: Layer[]): Layer[] {
   return [...posts, ...spare.slice(0, Math.max(0, MIN_LAYERS - posts.length))];
 }
 
-export function HomePage() {
+export function HomePage({ features }: { features: Features }) {
   const profileState = useOutletContext<ProfileState>();
   const profile =
     profileState.status === "ready" ? profileState.data : undefined;
@@ -49,6 +58,27 @@ export function HomePage() {
   );
   const answer = useFetch(load);
 
+  // The agent only runs when a visitor asks it to. Opening a shared question is not asking.
+  const agent = useAgentRun();
+  const run = agent.run?.question === question ? agent.run : null;
+  const hasFailed = run?.events.some(({ type }) => type === "error");
+  const askArea = useRef<HTMLDivElement>(null);
+  const watchAgent = (asked: string) => {
+    agent.start(asked);
+    // In one column the stack is above the question, so bring both into view.
+    if (matchMedia("(max-width: 1100px)").matches)
+      requestAnimationFrame(() =>
+        askArea.current?.scrollIntoView({
+          block: "end",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        }),
+      );
+  };
+  const isFollowing = Boolean(run) && !hasFailed;
+  const move = latestMove(run?.events ?? []);
+
   const layers = useMemo(() => {
     if (postsState.status === "loading") return noLayers;
     return posts?.length ? toLayers(posts) : allPrograms;
@@ -56,6 +86,7 @@ export function HomePage() {
   const aim = useMemo((): Aim | undefined => {
     if (postsState.status === "loading") return undefined;
     if (!posts?.length) return allLit;
+    if (isFollowing) return aimOfRun(move, posts);
     if (answer.status === "loading") return undefined;
     const matches =
       answer.status === "ready" ? (answer.data?.matches ?? []) : [];
@@ -66,7 +97,7 @@ export function HomePage() {
       focus: posts.findIndex(({ slug }) => slug === best.slug),
       weights: posts.map(({ slug }) => shares.get(slug) ?? 0),
     };
-  }, [answer, postsState.status, posts]);
+  }, [answer, isFollowing, move, postsState.status, posts]);
 
   return (
     <>
@@ -86,27 +117,53 @@ export function HomePage() {
         </div>
         <Stack layers={layers} aim={aim} className={styles.stack} />
         {posts && posts.length > 0 && (
-          <div className={styles.ask}>
+          <div ref={askArea} className={styles.ask}>
             <AskForm
               question={question}
               suggestions={suggestions}
               onAsk={(asked) => {
                 void setParams({ q: asked }, { preventScrollReset: true });
+                if (features.agent) watchAgent(asked);
               }}
             />
-            <Answer state={answer} />
+            {run && <AgentRun run={run} />}
+            {(!run || hasFailed) && <Answer state={answer} />}
+            {features.agent && (!run || hasFailed) && question && (
+              <Button
+                onClick={() => {
+                  watchAgent(question);
+                }}
+              >
+                {hasFailed
+                  ? "Try the agent again"
+                  : "Watch an AI agent answer this"}
+              </Button>
+            )}
           </div>
         )}
       </div>
-      {posts && posts.length > 0 && <HowItWorks />}
-      {profile?.booking_url && <BookCall url={profile.booking_url} />}
+      {posts && posts.length > 0 && <HowItWorks hasAgent={features.agent} />}
+      {profile?.booking_url && (
+        <BookCall url={profile.booking_url} canPrepare={features.call_prep} />
+      )}
     </>
   );
 }
 
-function HowItWorks() {
+function HowItWorks({ hasAgent }: { hasAgent: boolean }) {
   return (
     <section className={`wrap ${styles.how}`}>
+      {hasAgent ? <AgentSteps /> : <SearchSteps />}
+      <Link to="/blog" className={styles.more}>
+        Take the stack apart
+      </Link>
+    </section>
+  );
+}
+
+function SearchSteps() {
+  return (
+    <>
       <h2 className="title">
         People and agents <br />
         ask it the same way
@@ -128,9 +185,40 @@ function HowItWorks() {
           <p>One line from the closest post, with a link to read the rest.</p>
         </li>
       </ol>
-      <Link to="/blog" className={styles.more}>
-        Take the stack apart
-      </Link>
-    </section>
+    </>
+  );
+}
+
+function AgentSteps() {
+  return (
+    <>
+      <h2 className="title">
+        Watch an agent <br />
+        find the answer
+      </h2>
+      <ol className={`plain-list ${styles.steps}`}>
+        <li>
+          <h3>A question goes in</h3>
+          <p>
+            Type one. Your own AI agent can search the stack too, through
+            WebMCP.
+          </p>
+        </li>
+        <li>
+          <h3>It falls through the layers</h3>
+          <p>
+            An AI agent looks for posts that fit, and they light up. When it
+            opens one to read, that plate slides out.
+          </p>
+        </li>
+        <li>
+          <h3>An answer comes out</h3>
+          <p>
+            A few sentences from what it read, with links. When the agent is
+            busy, you get the closest post instead.
+          </p>
+        </li>
+      </ol>
+    </>
   );
 }

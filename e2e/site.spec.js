@@ -40,6 +40,42 @@ test("a visitor can ask the stack", async ({ page }) => {
   await expect(page.getByText("The newer answer.")).toBeVisible();
 });
 
+test("a visitor can watch the agent find an answer", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Watch an AI agent answer this" })
+    .click();
+  const steps = page
+    .getByRole("list", { name: "Agent’s steps" })
+    .getByRole("listitem");
+  await expect(steps).toHaveText([
+    "Searched for “agents work” and found 1 post",
+    "Read “Newer test post”",
+  ]);
+  await expect(page.getByText("The recorded test answer.")).toBeVisible();
+  await expect(page.getByText(/A replay of a real run/)).toBeVisible();
+});
+
+test("asking and preparing a call still work without the AI", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Ask the stack").fill("older");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(page.getByText(/The agent isn’t available/)).toBeVisible();
+  await expect(page.getByText("The older answer.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Prepare for our call" }).click();
+  await page.getByLabel("What are you stuck on?").fill("My agent loops");
+  await page.getByRole("button", { name: "Draft an agenda" }).click();
+  await expect(page.getByLabel("Notes for the call")).toHaveValue(
+    "My agent loops",
+  );
+  await expect(
+    page.getByRole("link", { name: "Continue to booking" }),
+  ).toHaveAttribute("href", "https://example.com/book?notes=My+agent+loops");
+});
+
 test("the live site leaves out placeholders", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Summary used by tests only.")).toBeVisible();
@@ -132,7 +168,7 @@ test("an AI agent and the person see the same answer", async ({ page }) => {
     });
   });
   await page.goto("/");
-  await page.waitForFunction(() => window.agentTools.size === 5);
+  await page.waitForFunction(() => window.agentTools.size === 6);
   const reply = await page.evaluate(() =>
     window.agentTools.get("ask_the_stack").execute({ question: "older" }),
   );
@@ -148,7 +184,11 @@ for (const width of [320, 390, 768, 1101, 1920])
       await expect(page.getByRole("link", { name: "GitHub" })).toBeVisible();
       // The page clips what sticks out, so look at each control and line of text instead.
       const cutOff = await page.evaluate(() =>
-        [...document.querySelectorAll("a, button, input, p, h1, h2, h3")]
+        [
+          ...document.querySelectorAll(
+            "a, button, input, textarea, p, h1, h2, h3",
+          ),
+        ]
           .filter((element) => !element.matches(".visually-hidden"))
           .filter((element) => {
             const { left, right, width } = element.getBoundingClientRect();

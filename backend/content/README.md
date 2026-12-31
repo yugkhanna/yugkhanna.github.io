@@ -32,6 +32,19 @@ draft: true
 
 Remove `draft: true` to publish it. The tests fail if any post has a mistake in this block.
 
+# Saving an agent's run
+
+While `FEATURE_AGENT` is on, a question that the site suggests is best answered by a saved run,
+which costs nothing to show.
+Once the question works on the `dev` site, save a real run from `backend/`:
+
+```bash
+uv run python -m scripts.record_run https://yugkhanna-dev.vercel.app "The question?" a-name
+```
+
+It lands in `runs/`. Read the answer before you commit it, and never edit one by hand: the site
+says that it is a real run.
+
 # Changing the home page
 
 Edit `profile.yaml` for the summary about you, the booking link and the footer links. Anything still in `[square brackets]` is left out of the live site.
