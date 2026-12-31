@@ -1,5 +1,5 @@
 import { type FormEvent, useId, useState } from "react";
-import { MAX_MESSAGE_LENGTH, mailtoWith, sendMessage } from "../lib/messages";
+import { MAX_MESSAGE_LENGTH, sendMessage, toMailto } from "../lib/messages";
 import bookCall from "./BookCall.module.css";
 import styles from "./form.module.css";
 
@@ -16,12 +16,13 @@ export function MessageForm({ email, canSend }: Props) {
   >("writing");
   const [message, setMessage] = useState("");
   const id = useId();
+  const mailto = toMailto(email, message);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!message.trim() || status === "sending") return;
     if (!canSend) {
-      window.location.assign(mailtoWith(email, message));
+      window.location.assign(mailto.href);
       return;
     }
     const data = new FormData(event.currentTarget);
@@ -64,6 +65,7 @@ export function MessageForm({ email, canSend }: Props) {
             rows={4}
             required
             maxLength={MAX_MESSAGE_LENGTH}
+            readOnly={status === "sending"}
             value={message}
             onChange={(event) => {
               setMessage(event.target.value);
@@ -81,6 +83,8 @@ export function MessageForm({ email, canSend }: Props) {
                 autoComplete="email"
                 required
                 maxLength={254}
+                pattern="[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+"
+                title="An address like name@example.com"
               />
               <label htmlFor={`${id}-name`}>Your name, if you like</label>
               <input
@@ -100,7 +104,10 @@ export function MessageForm({ email, canSend }: Props) {
             </>
           ) : (
             <p className={styles.small}>
-              This opens your email app, with your message filled in.
+              {mailto.fits
+                ? "This opens your email app, with your message filled in."
+                : "This opens your email app. Your message is too long to fill in, so copy it first."}{" "}
+              No email app? Write to {email}.
             </p>
           )}
           <button
@@ -120,8 +127,8 @@ export function MessageForm({ email, canSend }: Props) {
         {status === "failed" && (
           <p className={styles.small}>
             That didn’t send. Try again, or{" "}
-            <a href={mailtoWith(email, message)}>send it from your email app</a>
-            .
+            <a href={mailto.href}>send it from your email app</a>.
+            {!mailto.fits && " It’s too long to fill in, so copy it first."}
           </p>
         )}
       </div>

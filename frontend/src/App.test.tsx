@@ -223,6 +223,7 @@ describe("sending a message", () => {
       screen.getByRole("button", { name: "Continue in your email app" }),
     ).toBeInTheDocument();
     expect(screen.queryByLabelText(/Your email/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Write to yug@example\.com/)).toBeInTheDocument();
   });
 
   it("is not offered without an address", async () => {

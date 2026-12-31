@@ -26,8 +26,9 @@ def client(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[TestClie
         f"{text}\n  - label: Mail\n    url: mailto:yug@example.com\n", encoding="utf-8"
     )
     monkeypatch.setenv("CONTENT_DIR", str(tmp_path))
-    monkeypatch.setenv("RESEND_API_KEY", "test-key")
+    monkeypatch.setenv("RESEND_API_KEY", "test-key\n")
     monkeypatch.delenv("MESSAGES_FROM", raising=False)
+    monkeypatch.setattr("app.main.limit", messages.Limit())
     with TestClient(app) as test_client:
         yield test_client
 
@@ -76,6 +77,26 @@ def test_drops_messages_from_bots(client: TestClient, resend: MagicMock) -> None
     answer = client.post("/api/messages", json=MESSAGE | {"website": "https://spam.example"})
     assert answer.status_code == 204
     resend.assert_not_called()
+
+
+def test_limits_each_visitor_and_everyone(client: TestClient, resend: MagicMock) -> None:
+    def write(address: str) -> int:
+        headers = {"x-real-ip": address}
+        return client.post("/api/messages", json=MESSAGE, headers=headers).status_code
+
+    assert [write("1.1.1.1") for _ in range(6)] == [204] * 5 + [429]
+    others = [write(f"2.2.2.{number}") for number in range(16)]
+    assert others == [204] * 15 + [429]
+    assert resend.call_count == messages.MAX_FROM_EVERYONE
+
+
+def test_the_limit_wears_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    now = 0.0
+    monkeypatch.setattr("app.messages.time.monotonic", lambda: now)
+    limit = messages.Limit()
+    assert [limit.allows("a") for _ in range(6)] == [True] * 5 + [False]
+    now = messages.WINDOW_SECONDS
+    assert limit.allows("a")
 
 
 def test_says_when_sending_failed(client: TestClient, resend: MagicMock) -> None:

@@ -77,6 +77,9 @@ address behind the site's Email link. Create the Resend account with that same a
 without a domain set up in Resend it only delivers to the account's owner. To use your own domain,
 set `MESSAGES_FROM`, such as `Your website <hello@example.com>`. Nothing is stored on the site.
 
+The back end limits how many messages it accepts. Before you set the key for Production, also add a
+rate limit for `/api/messages` in Vercel's firewall.
+
 ## Features behind flags
 
 Two features need an AI model. No provider has been chosen, so both are off everywhere:
