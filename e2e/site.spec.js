@@ -18,7 +18,9 @@ test("a visitor can go from the home page to a post", async ({ page }) => {
     "Older test post",
   ]);
   await expect(page.getByText("May", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Read the article: Newer test post" }).click();
+  await page
+    .getByRole("link", { name: "Read the article: Newer test post" })
+    .click();
   await expect(page.getByText("Newer body.")).toBeVisible();
   await expect(page).toHaveTitle("Newer test post | Yug Khanna");
 });
@@ -29,6 +31,36 @@ test("a post opens from its own address", async ({ page }) => {
     page.getByRole("heading", { name: "Older test post" }),
   ).toBeVisible();
 });
+
+for (const [width, place] of [
+  [1280, "below"],
+  [390, "above"],
+])
+  test(`the newest article is ${place} the question at ${width} pixels, also for the keyboard`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const read = page
+      .locator("section", { hasText: "Latest article" })
+      .getByRole("link", { name: /^Read the article/ });
+    const question = page.getByLabel("Ask the stack");
+    await expect(read).toBeVisible();
+    const [link, box] = [
+      await read.boundingBox(),
+      await question.boundingBox(),
+    ];
+    expect(link.y > box.y).toBe(place === "below");
+    const follows = await question.evaluate(
+      (input, other) =>
+        Boolean(
+          input.compareDocumentPosition(other) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+      await read.elementHandle(),
+    );
+    expect(follows).toBe(place === "below");
+  });
 
 test("a visitor can ask the stack", async ({ page }) => {
   await page.goto("/");
