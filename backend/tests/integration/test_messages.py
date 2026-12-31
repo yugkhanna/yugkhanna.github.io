@@ -52,7 +52,7 @@ def test_emails_the_message_to_the_site_owner(client: TestClient, resend: MagicM
     email = sent(resend)
     assert email["to"] == "yug@example.com"
     assert email["reply_to"] == "visitor@example.com"
-    assert email["text"].startswith("Hello there\n\nFrom Sam <visitor@example.com>.")
+    assert email["text"].startswith("Hello there\n\nName: Sam\nEmail: visitor@example.com\n")
 
 
 @pytest.mark.parametrize(
@@ -85,9 +85,21 @@ def test_limits_each_visitor_and_everyone(client: TestClient, resend: MagicMock)
         return client.post("/api/messages", json=MESSAGE, headers=headers).status_code
 
     assert [write("1.1.1.1") for _ in range(6)] == [204] * 5 + [429]
-    others = [write(f"2.2.2.{number}") for number in range(16)]
-    assert others == [204] * 15 + [429]
+    others = [write(f"2.2.2.{number}") for number in range(46)]
+    assert others == [204] * 45 + [429]
     assert resend.call_count == messages.MAX_FROM_EVERYONE
+
+
+def test_failed_messages_do_not_count(client: TestClient, resend: MagicMock) -> None:
+    resend.side_effect = URLError("down")
+    failed = [client.post("/api/messages", json=MESSAGE).status_code for _ in range(8)]
+    assert failed == [503] * 8
+
+
+def test_one_ipv6_connection_is_one_visitor() -> None:
+    limit = messages.Limit()
+    assert [limit.allows(f"2001:db8::{n}") for n in range(1, 7)] == [True] * 5 + [False]
+    assert limit.allows("2001:db8:0:1::1")
 
 
 def test_the_limit_wears_off(monkeypatch: pytest.MonkeyPatch) -> None:
