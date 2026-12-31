@@ -14,7 +14,7 @@ const QUESTIONS = [
   "Our AI finds the right documents, but gets answers wrong when the facts are spread across several. Do we need a knowledge graph, or better search?",
 ];
 
-const OFFERS = [
+const OFFERS: { title: string; text: string; note?: string }[] = [
   {
     title: "One-off review",
     text: "You have a design or a system. I tell you what I’d keep, change and worry about.",
@@ -26,6 +26,7 @@ const OFFERS = [
   {
     title: "Ongoing advice",
     text: "You’re building. I’m there regularly for the decisions that are hard to undo.",
+    note: "Ongoing work is on a retainer.",
   },
 ];
 
@@ -64,10 +65,11 @@ export function ConsultingPage({ features }: { features: Features }) {
       <section className={`wrap ${styles.offers}`}>
         <h2 className="title">Three ways to work together</h2>
         <ul className="plain-list">
-          {OFFERS.map(({ title, text }) => (
+          {OFFERS.map(({ title, text, note }) => (
             <li key={title}>
               <h3>{title}</h3>
               <p>{text}</p>
+              {note && <p className={styles.note}>{note}</p>}
             </li>
           ))}
         </ul>
