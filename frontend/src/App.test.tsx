@@ -175,6 +175,9 @@ describe("consulting page", () => {
         level: 1,
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText("Ongoing work is on a retainer."),
+    ).toBeInTheDocument();
     for (const button of await screen.findAllByRole("link", {
       name: "Book a 15 min consultation",
     }))
