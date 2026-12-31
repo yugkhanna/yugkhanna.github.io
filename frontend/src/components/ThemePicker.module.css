@@ -30,7 +30,7 @@
 }
 
 @media (max-width: 900px) {
-  .wideOnly {
+  .row {
     display: none;
   }
 

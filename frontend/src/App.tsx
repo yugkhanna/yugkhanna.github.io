@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { type Features, fetchFeatures } from "./lib/api";
 import { useFetch } from "./lib/useFetch";
 import { BlogPage } from "./pages/BlogPage";
+import { ConsultingPage } from "./pages/ConsultingPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { useWebMcp } from "./webmcp/useWebMcp";
@@ -30,6 +31,10 @@ export function App() {
         <Route index element={<HomePage features={features} />} />
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:slug" element={<PostPage />} />
+        <Route
+          path="consulting"
+          element={<ConsultingPage features={features} />}
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

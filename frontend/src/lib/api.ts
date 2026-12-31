@@ -108,3 +108,9 @@ export const MAX_QUESTION_LENGTH = 200;
 /** The one way to ask the stack, for the form on the home page and for AI agents. */
 export const askTheStack = (question: string, signal?: AbortSignal) =>
   get<AskResult>(`/api/ask?q=${encodeURIComponent(question)}`, signal);
+
+/** The address behind the profile's Email link. */
+export const emailOf = ({ links }: Profile) =>
+  links
+    .find(({ url }) => url.startsWith("mailto:"))
+    ?.url.slice("mailto:".length) ?? null;

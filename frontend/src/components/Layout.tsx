@@ -33,12 +33,13 @@ export function Layout() {
           </Link>
         )}
         <div className={styles.controls}>
-          <ThemePicker compact={!isHome} />
+          <ThemePicker />
           <nav aria-label="Main" className={styles.links}>
             <NavLink to="/" end>
               Home
             </NavLink>
             <NavLink to="/blog">Blog</NavLink>
+            <NavLink to="/consulting">Consulting</NavLink>
           </nav>
         </div>
       </header>

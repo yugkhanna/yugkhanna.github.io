@@ -112,6 +112,10 @@ describe("WebMCP tools", () => {
     ).toBeInTheDocument();
     await act(() => call("open_page", { page: "blog", slug: "a-post" }));
     expect(await screen.findByText("The body")).toBeInTheDocument();
+    await act(() => call("open_page", { page: "consulting" }));
+    expect(
+      await screen.findByRole("heading", { name: "Engineering consulting" }),
+    ).toBeInTheDocument();
     await expect(call("open_page", { page: "toString" })).rejects.toThrow(
       "Unknown page",
     );

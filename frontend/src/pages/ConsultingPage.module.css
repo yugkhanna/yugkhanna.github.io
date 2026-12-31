@@ -1,0 +1,108 @@
+.header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 30px;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 26px 0 24px;
+  font-size: 20px;
+  line-height: 1.42;
+}
+
+/* Room for the button, so the page does not jump while its address loads. */
+.book {
+  min-height: 50px;
+}
+
+.plate {
+  height: 460px;
+}
+
+.questions {
+  padding-top: 70px;
+}
+
+.questions ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 56px;
+  margin-top: 32px;
+}
+
+.questions li {
+  padding: 20px 0 30px;
+  border-top: 1.5px solid var(--line);
+  font-size: 24px;
+  letter-spacing: -0.012em;
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+
+.offers {
+  padding-top: 90px;
+}
+
+.offers ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 32px;
+}
+
+.offers li {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.offers h3 {
+  font-size: 20px;
+}
+
+.contact {
+  max-width: 560px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 28px;
+  }
+
+  .intro {
+    font-size: 18px;
+  }
+
+  .plate {
+    height: min(60vw, 440px);
+  }
+
+  .questions {
+    padding-top: 36px;
+  }
+
+  .questions ul {
+    grid-template-columns: 1fr;
+    margin-top: 18px;
+  }
+
+  .questions li {
+    padding: 16px 0 18px;
+    font-size: 20px;
+  }
+
+  .offers {
+    padding-top: 60px;
+  }
+
+  .offers ul {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+}
