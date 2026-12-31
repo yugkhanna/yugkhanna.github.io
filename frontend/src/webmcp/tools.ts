@@ -1,3 +1,9 @@
+import {
+  MAX_PROBLEM_LENGTH,
+  bookingWithNotes,
+  prepareCall,
+  toNotes,
+} from "../lib/agent";
 import { askTheStack, fetchPost, fetchPosts, fetchProfile } from "../lib/api";
 import type { WebMcpTool } from "./types";
 
@@ -98,3 +104,30 @@ export function createTools({ navigate, getPath }: Site): WebMcpTool[] {
     },
   ];
 }
+
+/** Needs the AI, so it is only offered while that feature is on. */
+export const prepareCallTool: WebMcpTool = {
+  name: "prepare_call",
+  description:
+    "Turn a problem into notes for a 15 minute call with Yug: a summary, an agenda, a question to think about, and posts about it. Returns a booking address with the notes filled in, for the person to open. It books nothing. An AI model reads the problem, so ask the person first and leave out anything confidential.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      problem: { type: "string", maxLength: MAX_PROBLEM_LENGTH },
+    },
+    required: ["problem"],
+  },
+  annotations: { readOnlyHint: true },
+  execute: async ({ problem }) => {
+    const [plan, { booking_url }] = await Promise.all([
+      prepareCall(requireText(problem, "problem")),
+      fetchProfile(),
+    ]);
+    return JSON.stringify({
+      ...plan,
+      booking_url: booking_url?.startsWith("http")
+        ? bookingWithNotes(booking_url, toNotes(plan))
+        : null,
+    });
+  },
+};

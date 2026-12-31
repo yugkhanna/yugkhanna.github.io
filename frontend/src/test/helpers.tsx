@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { vi } from "vitest";
 import { App } from "../App";
+import type { AgentEvent } from "../lib/agent";
 import type { AskResult, Post, Profile } from "../lib/api";
 
 export const olderPost: Post = {
@@ -63,17 +64,23 @@ export const site = {
   "/api/ask?q=How%20do%20agents%20work%3F": answerTo("How do agents work?"),
 };
 
-/** Answers each path with the given JSON, and anything else with a 404. */
+/** An agent's run, as the API sends it. */
+export const agentRun = (...events: AgentEvent[]) =>
+  new Response(events.map((event) => `${JSON.stringify(event)}\n`).join(""));
+
+/** Answers each path with the given JSON or response, and anything else with a 404. */
 export function stubApi(routes: Record<string, unknown>) {
   vi.stubGlobal(
     "fetch",
-    vi.fn((path: string) =>
-      Promise.resolve(
+    vi.fn((path: string) => {
+      const answer = routes[path];
+      if (answer instanceof Response) return Promise.resolve(answer.clone());
+      return Promise.resolve(
         path in routes
-          ? Response.json(routes[path])
+          ? Response.json(answer)
           : new Response(null, { status: 404 }),
-      ),
-    ),
+      );
+    }),
   );
 }
 

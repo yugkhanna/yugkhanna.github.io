@@ -1,9 +1,11 @@
 """Shapes returned by the API. Keep frontend/src/lib/api.ts in step with these."""
 
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 Topic = Literal["agents", "models", "software"]
 
@@ -104,3 +106,84 @@ class Profile(ProfileModel):
         default=None, description="Where anyone can book a 15 minute call with Yug."
     )
     links: list[ProfileLink]
+
+
+class Features(BaseModel):
+    """Which unfinished features this deployment shows."""
+
+    agent: bool
+    call_prep: bool
+
+
+class PostRef(BaseModel):
+    slug: str
+    title: str
+
+
+ToolName = Literal["search_posts", "read_post", "read_about_yug"]
+
+
+class ReplayEvent(BaseModel):
+    """Comes first when the rest was saved from an earlier run."""
+
+    type: Literal["replay"] = "replay"
+    recorded_at: date
+
+
+class StepEvent(BaseModel):
+    """The agent used a tool."""
+
+    type: Literal["step"] = "step"
+    tool: ToolName
+    detail: str = Field(description="What it searched for, or the title of what it read.")
+    posts: list[PostRef] = Field(description="The posts it found or read.")
+
+
+class AnswerEvent(BaseModel):
+    type: Literal["answer"] = "answer"
+    text: str = Field(description="Plain text.")
+    posts: list[PostRef] = Field(description="The posts the agent read.")
+
+
+class UsageEvent(BaseModel):
+    type: Literal["usage"] = "usage"
+    steps: int
+    tokens: int
+    seconds: float
+    dollars: float
+
+
+class ErrorEvent(BaseModel):
+    """Comes last, in place of an answer."""
+
+    type: Literal["error"] = "error"
+    reason: Literal["limit", "declined", "unavailable"]
+
+
+Event = ReplayEvent | StepEvent | AnswerEvent | UsageEvent | ErrorEvent
+
+
+class RecordedRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str
+    recorded_at: date
+    events: list[StepEvent | AnswerEvent | UsageEvent]
+
+
+class AgentQuestion(BaseModel):
+    question: NonBlank = Field(max_length=200)
+
+
+class CallProblem(BaseModel):
+    problem: NonBlank = Field(max_length=1200)
+
+
+class CallPlan(BaseModel):
+    """Notes for a call. Nothing is booked, sent or stored."""
+
+    summary: str
+    agenda: list[str]
+    question: str = Field(description="Something to think about before the call.")
+    posts: list[PostRef] = Field(description="Posts about the same problem.")
+    answered_by: PostRef | None = Field(description="A post that may already answer it.")

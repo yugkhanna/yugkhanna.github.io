@@ -1,6 +1,8 @@
 import { lazy } from "react";
 import { Route, Routes } from "react-router";
 import { Layout } from "./components/Layout";
+import { type Features, fetchFeatures } from "./lib/api";
+import { useFetch } from "./lib/useFetch";
 import { BlogPage } from "./pages/BlogPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -11,12 +13,17 @@ const PostPage = lazy(async () => ({
   default: (await import("./pages/PostPage")).PostPage,
 }));
 
+/** Also when the answer never comes. */
+const noFeatures: Features = { agent: false, call_prep: false };
+
 export function App() {
-  useWebMcp();
+  const state = useFetch(fetchFeatures);
+  const features = state.status === "ready" ? state.data : noFeatures;
+  useWebMcp(features);
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<HomePage />} />
+        <Route index element={<HomePage features={features} />} />
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:slug" element={<PostPage />} />
         <Route path="*" element={<NotFoundPage />} />
