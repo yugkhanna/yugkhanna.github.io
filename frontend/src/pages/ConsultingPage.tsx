@@ -71,6 +71,11 @@ export function ConsultingPage({ features }: { features: Features }) {
             </li>
           ))}
         </ul>
+        {profileState.status === "error" && (
+          <p role="alert" className={styles.contact}>
+            The ways to get in touch didn’t load. Reload the page to try again.
+          </p>
+        )}
         {profile && (
           <div className={styles.contact}>
             <ContactChoices

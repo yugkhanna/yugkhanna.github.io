@@ -185,12 +185,12 @@ describe("consulting page", () => {
     expect(screen.getByLabelText("What’s on your mind?")).toBeVisible();
   });
 
-  it("still tells about the work when the profile does not load", async () => {
+  it("says so when the ways to get in touch do not load", async () => {
     stubApi({});
     renderAt("/consulting");
-    expect(
-      await screen.findByText(/^Our agent says the job is done/),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "The ways to get in touch didn’t load.",
+    );
     expect(screen.queryByText("Send a message")).not.toBeInTheDocument();
   });
 });
