@@ -90,11 +90,19 @@ def run(client: TestClient, body: Json = QUESTION) -> list[Json]:
 
 
 def test_is_off_until_a_flag_is_set(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    assert client.get("/api/features").json() == {"agent": True, "call_prep": True}
+    assert client.get("/api/features").json() == {
+        "agent": True,
+        "call_prep": True,
+        "messages": False,
+    }
     model = script()
     monkeypatch.delenv("FEATURE_AGENT")
     monkeypatch.setenv("FEATURE_CALL_PREP", "0")
-    assert client.get("/api/features").json() == {"agent": False, "call_prep": False}
+    assert client.get("/api/features").json() == {
+        "agent": False,
+        "call_prep": False,
+        "messages": False,
+    }
     assert client.post("/api/agent/ask", json=QUESTION).status_code == 404
     assert client.post("/api/agent/prepare", json={"problem": "Help"}).status_code == 404
     assert model.prompts == []

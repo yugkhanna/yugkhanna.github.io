@@ -16,6 +16,22 @@
   color: var(--ink);
 }
 
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.light {
+  background: none;
+  color: var(--ink);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .section {
   display: grid;
   grid-template-columns: 1.35fr 1fr;

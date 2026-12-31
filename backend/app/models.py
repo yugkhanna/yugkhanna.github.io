@@ -113,6 +113,18 @@ class Features(BaseModel):
 
     agent: bool
     call_prep: bool
+    messages: bool = Field(
+        description="Whether /api/messages can send. If not, visitors use their own email app."
+    )
+
+
+class VisitorMessage(BaseModel):
+    message: NonBlank = Field(max_length=2000)
+    email: str = Field(max_length=254, pattern=r"^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$")
+    name: str = Field(default="", max_length=80, pattern=r"^[^\r\n]*$")
+    website: str = Field(
+        default="", max_length=200, description="Leave this empty. People never see the field."
+    )
 
 
 class PostRef(BaseModel):

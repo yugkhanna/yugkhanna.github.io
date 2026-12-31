@@ -60,6 +60,8 @@ export interface Profile {
 export interface Features {
   agent: boolean;
   call_prep: boolean;
+  /** Whether the site can send messages itself. If not, visitors use their own email app. */
+  messages: boolean;
 }
 
 export class ApiError extends Error {
@@ -75,6 +77,17 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(path, { signal: signal ?? null });
   if (!response.ok) throw new ApiError(response.status);
   return (await response.json()) as T;
+}
+
+export async function post(path: string, body: object, signal?: AbortSignal) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: signal ?? null,
+  });
+  if (!response.ok) throw new ApiError(response.status);
+  return response;
 }
 
 export const fetchPosts = (signal?: AbortSignal) =>

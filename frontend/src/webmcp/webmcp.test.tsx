@@ -79,7 +79,7 @@ describe("WebMCP tools", () => {
   it("drafts notes for a call without booking it", async () => {
     stubApi({
       ...site,
-      "/api/features": { agent: false, call_prep: true },
+      "/api/features": { agent: false, call_prep: true, messages: false },
       "/api/agent/prepare": {
         summary: "It loops.",
         agenda: ["Why"],

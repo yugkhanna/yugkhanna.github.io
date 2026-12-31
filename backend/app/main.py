@@ -3,7 +3,7 @@
 from collections.abc import AsyncIterator, Callable
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
 from app.agent.answer import answer
@@ -12,6 +12,7 @@ from app.agent.prepare import prepare
 from app.agent.recorded import load_run, replay
 from app.ask import ask
 from app.config import get_content_dir, is_on, show_placeholders
+from app.messages import MessageError, can_send, get_recipient, limit, send
 from app.models import (
     AgentQuestion,
     AskResult,
@@ -22,6 +23,7 @@ from app.models import (
     PostPage,
     PostSummary,
     Profile,
+    VisitorMessage,
 )
 from app.posts import load_posts
 from app.profile import load_profile
@@ -76,7 +78,29 @@ def read_profile(profile: Annotated[Profile, Depends(get_profile)]) -> Profile:
 
 @router.get("/features")
 def read_features() -> Features:
-    return Features(agent=is_on("agent"), call_prep=is_on("call_prep"))
+    return Features(agent=is_on("agent"), call_prep=is_on("call_prep"), messages=can_send())
+
+
+@router.post("/messages", status_code=204)
+def send_message(
+    message: VisitorMessage,
+    profile: Annotated[Profile, Depends(get_profile)],
+    request: Request,
+) -> None:
+    """Emails Yug a visitor's message. Yug's reply goes to the visitor's own address."""
+    recipient = get_recipient(profile)
+    if not can_send() or not recipient:
+        raise HTTPException(status_code=404)
+    if message.website:
+        return  # Only bots fill this in. They don't need to know that nothing was sent.
+    # Vercel sets this header itself, so a visitor can't make one up.
+    visitor = request.headers.get("x-real-ip") or (request.client.host if request.client else "")
+    if not limit.allows(visitor):
+        raise HTTPException(status_code=429, detail="Too many messages")
+    try:
+        send(message, recipient)
+    except MessageError as error:
+        raise HTTPException(status_code=503, detail="Not sent") from error
 
 
 def needs(feature: str) -> Callable[[], None]:

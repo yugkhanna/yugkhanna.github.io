@@ -1,6 +1,6 @@
 /** Talks to the AI on the back end. Keep these types in step with backend/app/models.py. */
 
-import { ApiError } from "./api";
+import { post } from "./api";
 
 export interface PostRef {
   slug: string;
@@ -39,17 +39,6 @@ export interface CallPlan {
 export const MAX_NOTES_LENGTH = 1200;
 /** The longest problem the API accepts. A problem has to fit in the notes, for when the AI fails. */
 export const MAX_PROBLEM_LENGTH = MAX_NOTES_LENGTH;
-
-async function post(path: string, body: object, signal?: AbortSignal) {
-  const response = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal: signal ?? null,
-  });
-  if (!response.ok) throw new ApiError(response.status);
-  return response;
-}
 
 /** Starts a run, and yields what the agent does as it happens: one JSON event on each line. */
 export async function* askTheAgent(
