@@ -5,6 +5,7 @@ import { Answer } from "../components/Answer";
 import { AskForm } from "../components/AskForm";
 import { BookButton, BookCall } from "../components/BookCall";
 import { Button } from "../components/Button";
+import { Latest } from "../components/Latest";
 import type { ProfileState } from "../components/Layout";
 import {
   type Features,
@@ -14,6 +15,7 @@ import {
 } from "../lib/api";
 import { useAgentRun } from "../lib/useAgentRun";
 import { useFetch } from "../lib/useFetch";
+import { useMedia } from "../lib/useMedia";
 import { Stack } from "../stack/Stack";
 import { aimOfRun, latestMove } from "../stack/aimOfRun";
 import { programs } from "../stack/programs";
@@ -39,6 +41,7 @@ function toLayers(posts: Layer[]): Layer[] {
 }
 
 export function HomePage({ features }: { features: Features }) {
+  const isOneColumn = useMedia("(max-width: 1100px)");
   const profileState = useOutletContext<ProfileState>();
   const profile =
     profileState.status === "ready" ? profileState.data : undefined;
@@ -103,6 +106,12 @@ export function HomePage({ features }: { features: Features }) {
     };
   }, [answer, isFollowing, move, postsState.status, posts]);
 
+  const latest = posts?.[0] && (
+    <div className={styles.latest}>
+      <Latest post={posts[0]} />
+    </div>
+  );
+
   return (
     <>
       <title>Yug Khanna</title>
@@ -119,6 +128,7 @@ export function HomePage({ features }: { features: Features }) {
           </div>
           {profile?.booking_url && <BookButton url={profile.booking_url} />}
         </div>
+        {isOneColumn && latest}
         <Stack layers={layers} aim={aim} className={styles.stack} />
         {posts && posts.length > 0 && (
           <div ref={askArea} className={styles.ask}>
@@ -145,6 +155,7 @@ export function HomePage({ features }: { features: Features }) {
             )}
           </div>
         )}
+        {!isOneColumn && latest}
       </div>
       {posts && posts.length > 0 && <HowItWorks hasAgent={features.agent} />}
       {profile && (profile.booking_url ?? email) && (

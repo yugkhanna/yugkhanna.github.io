@@ -18,16 +18,8 @@ export function BlogPage() {
   return (
     <>
       <title>Blog | Yug Khanna</title>
-      <header className={`wrap ${styles.header}`}>
-        <h1 className="display">
-          Deeper <br />
-          is older
-        </h1>
-        <p className={styles.intro}>
-          {posts.length === 1
-            ? "Each layer is a post, and this is the first one. It runs the idea it is about. Drag it to turn it."
-            : "Each layer is a post, and the marks between two layers are the months I wrote nothing. Every layer runs the idea it is about. Drag one to turn it."}
-        </p>
+      <header className="wrap">
+        <h1 className="visually-hidden">Blog</h1>
         {topics.length > 1 && (
           <div role="group" aria-label="Topic" className={styles.topics}>
             <Button

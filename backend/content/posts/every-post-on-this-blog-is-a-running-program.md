@@ -1,7 +1,7 @@
 ---
-title: My 17th blog post would have erased itself
+title: Every post on this blog is a running program
 summary: Sixteen lamps light sixteen tiles. Plug in one more and the first goes dark. How The Stack was designed and built.
-answer: Draw every plate on one hidden surface, then copy the picture out.
+answer: This site is a 3D stack. Each layer is an article, running a small program about its idea.
 published_at: 2026-12-30
 topic: software
 program: lamps

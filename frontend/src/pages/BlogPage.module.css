@@ -1,34 +1,15 @@
-.header {
-  padding-top: 60px;
-  padding-bottom: 20px;
-}
-
-.intro {
-  max-width: 30em;
-  margin-top: 18px;
-  font-size: 20px;
-  line-height: 1.42;
-}
-
 .topics {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 28px;
+  margin-top: 12px;
+  margin-bottom: 16px;
 }
 
 @media (max-width: 900px) {
-  .header {
-    padding-top: 30px;
-    padding-bottom: 10px;
-  }
-
-  .intro {
-    font-size: 18px;
-  }
-
   .topics {
     gap: 6px;
-    margin-top: 20px;
+    margin-top: 6px;
+    margin-bottom: 0;
   }
 }

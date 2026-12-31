@@ -15,7 +15,7 @@ from app import messages
 from app.main import app
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
-MESSAGE = {"message": "Hello there", "email": "visitor@example.com", "name": "Sam"}
+MESSAGE = {"message": "Hello there", "name": "Sam"}
 
 
 @pytest.fixture
@@ -51,8 +51,15 @@ def test_emails_the_message_to_the_site_owner(client: TestClient, resend: MagicM
     assert resend.call_args.args[0].get_header("Authorization") == "Bearer test-key"
     email = sent(resend)
     assert email["to"] == "yug@example.com"
-    assert email["reply_to"] == "visitor@example.com"
-    assert email["text"].startswith("Hello there\n\nName: Sam\nEmail: visitor@example.com\n")
+    assert email["text"] == "Hello there\n\nName: Sam\nEmail: not given"
+    assert "reply_to" not in email
+
+
+def test_replies_go_to_the_visitor(client: TestClient, resend: MagicMock) -> None:
+    address = "visitor@example.com"
+    client.post("/api/messages", json=MESSAGE | {"email": address})
+    assert sent(resend)["reply_to"] == address
+    assert sent(resend)["text"].endswith(f"Email: {address}")
 
 
 @pytest.mark.parametrize(
@@ -60,6 +67,7 @@ def test_emails_the_message_to_the_site_owner(client: TestClient, resend: MagicM
     [
         {"message": "  "},
         {"message": "x" * 2001},
+        {"name": " "},
         {"email": "not an address"},
         {"email": "a@example.com, b@example.com"},
         {"email": "a@example.com\nBcc: b@example.com"},

@@ -1,0 +1,83 @@
+/* The shadow takes the colour to both edges of the window, without making the page wider. */
+.band {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 56px;
+  align-items: end;
+  padding: 52px 0 56px;
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  color: var(--background);
+  clip-path: inset(0 -100vmax);
+}
+
+.band :focus-visible {
+  outline-color: var(--background);
+}
+
+.kicker {
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.band h2 {
+  margin-top: 12px;
+  font-size: 68px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.band h2 a {
+  text-decoration: none;
+}
+
+.summary {
+  font-size: 20px;
+  line-height: 1.42;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+  font-size: 15px;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .band {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 30px 0 34px;
+  }
+
+  .band h2 {
+    margin-top: 8px;
+    font-size: clamp(38px, 11.3vw, 60px);
+  }
+
+  .summary {
+    font-size: 18px;
+  }
+
+  .actions {
+    margin-top: 20px;
+  }
+}

@@ -72,7 +72,7 @@ describe("WebMCP tools", () => {
     const { call } = await renderWithWebMcp("/blog");
     await act(() => call("ask_the_stack", { question: "How do agents work?" }));
     expect(
-      await screen.findByRole("heading", { name: "Deeper is older" }),
+      await screen.findByRole("heading", { name: "Blog", level: 1 }),
     ).toBeInTheDocument();
   });
 
@@ -108,7 +108,7 @@ describe("WebMCP tools", () => {
     const { call } = await renderWithWebMcp();
     await act(() => call("open_page", { page: "blog" }));
     expect(
-      await screen.findByRole("heading", { name: "Deeper is older" }),
+      await screen.findByRole("heading", { name: "Blog", level: 1 }),
     ).toBeInTheDocument();
     await act(() => call("open_page", { page: "blog", slug: "a-post" }));
     expect(await screen.findByText("The body")).toBeInTheDocument();

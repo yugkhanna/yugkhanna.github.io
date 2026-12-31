@@ -16,6 +16,17 @@ interface Props {
 export function Timeline({ posts, topic }: Props) {
   return (
     <div className={styles.timeline}>
+      <p className={styles.axis}>
+        <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
+          <path
+            d="M7 1v13M1.5 8.5 7 14l5.5-5.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+        </svg>
+        Deeper is older
+      </p>
       <ol className="plain-list">
         {posts.map((post, index) => {
           const older = posts[index + 1];
@@ -40,6 +51,13 @@ export function Timeline({ posts, topic }: Props) {
                     <h2>{post.title}</h2>
                   </Link>
                   <p>{post.summary}</p>
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className={styles.read}
+                    aria-label={`Read the article: ${post.title}`}
+                  >
+                    Read the article
+                  </Link>
                 </div>
               </li>
               {older &&

@@ -87,7 +87,7 @@ def send_message(
     profile: Annotated[Profile, Depends(get_profile)],
     request: Request,
 ) -> None:
-    """Emails Yug a visitor's message. Yug's reply goes to the visitor's own address."""
+    """Emails Yug a visitor's message."""
     recipient = get_recipient(profile)
     if not can_send() or not recipient:
         raise HTTPException(status_code=404)

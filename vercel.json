@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": { "deploymentEnabled": false },
+  "redirects": [
+    {
+      "source": "/blog/my-17th-blog-post-would-have-erased-itself",
+      "destination": "/blog/every-post-on-this-blog-is-a-running-program",
+      "permanent": false
+    }
+  ],
   "services": {
     "frontend": {
       "root": "frontend/",

@@ -6,7 +6,12 @@ import { afterEach, vi } from "vitest";
 HTMLCanvasElement.prototype.getContext = () => null;
 window.scrollTo = () => undefined;
 window.matchMedia = (query) =>
-  ({ matches: false, media: query }) as MediaQueryList;
+  ({
+    matches: false,
+    media: query,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }) as unknown as MediaQueryList;
 
 afterEach(() => {
   cleanup();
