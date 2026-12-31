@@ -12,12 +12,13 @@ const countColours = (canvas) =>
 test("a visitor can go from the home page to a post", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Blog", exact: true }).click();
+  await expect(page.getByText("Deeper is older")).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Newer test post",
     "Older test post",
   ]);
   await expect(page.getByText("May", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: /Newer test post/ }).click();
+  await page.getByRole("link", { name: "Read the article: Newer test post" }).click();
   await expect(page.getByText("Newer body.")).toBeVisible();
   await expect(page).toHaveTitle("Newer test post | Yug Khanna");
 });

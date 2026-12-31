@@ -34,8 +34,8 @@ export function MessageForm({ email, canSend }: Props) {
     try {
       await sendMessage({
         message: message.trim(),
-        email: read("email"),
         name: read("name"),
+        email: read("email"),
         website: read("website"),
       });
       setMessage("");
@@ -49,7 +49,7 @@ export function MessageForm({ email, canSend }: Props) {
     <>
       <div role="status">
         {status === "sent" && (
-          <p className={styles.sent}>Sent. I’ll write back to your email.</p>
+          <p className={styles.sent}>Sent. Thank you for writing!</p>
         )}
       </div>
       {status !== "sent" && (
@@ -59,6 +59,34 @@ export function MessageForm({ email, canSend }: Props) {
             void submit(event);
           }}
         >
+          {canSend && (
+            <>
+              <label htmlFor={`${id}-name`}>Your name</label>
+              <input
+                id={`${id}-name`}
+                name="name"
+                autoComplete="name"
+                required
+                maxLength={80}
+                pattern=".*\S.*"
+                title="Your name"
+                readOnly={status === "sending"}
+              />
+              <label htmlFor={`${id}-email`}>
+                Your email, if you’d like a reply
+              </label>
+              <input
+                id={`${id}-email`}
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={254}
+                pattern="[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+"
+                title="An address like name@example.com"
+                readOnly={status === "sending"}
+              />
+            </>
+          )}
           <label htmlFor={`${id}-message`}>What’s on your mind?</label>
           <textarea
             id={`${id}-message`}
@@ -73,26 +101,6 @@ export function MessageForm({ email, canSend }: Props) {
           />
           {canSend ? (
             <>
-              <label htmlFor={`${id}-email`}>
-                Your email, so I can write back
-              </label>
-              <input
-                id={`${id}-email`}
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                maxLength={254}
-                pattern="[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+"
-                title="An address like name@example.com"
-              />
-              <label htmlFor={`${id}-name`}>Your name, if you like</label>
-              <input
-                id={`${id}-name`}
-                name="name"
-                autoComplete="name"
-                maxLength={80}
-              />
               {/* A trap for bots, which fill in every field. */}
               <input
                 name="website"

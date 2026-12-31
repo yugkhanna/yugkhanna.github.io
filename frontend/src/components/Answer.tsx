@@ -26,7 +26,12 @@ function Matches({ matches: [best, second] }: Pick<AskResult, "matches">) {
     <>
       <p className={styles.line}>{best.answer}</p>
       <p>
-        <Link to={`/blog/${best.slug}`}>{best.title}</Link>
+        <Link
+          to={`/blog/${best.slug}`}
+          aria-label={`Read the article: ${best.title}`}
+        >
+          Read the article
+        </Link>
       </p>
       {/* With nothing to compare it to, the best match is always 100%, which says nothing. */}
       {second && (

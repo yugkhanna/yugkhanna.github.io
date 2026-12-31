@@ -1,6 +1,6 @@
 # How many plates can a page hold?
 
-The experiment behind "My 17th blog post would have erased itself". It compares three ways to
+The experiment behind "Every post on this blog is a running program". It compares three ways to
 draw the site's plates:
 
 - `own`: every plate opens a WebGL surface of its own.

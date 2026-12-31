@@ -93,12 +93,10 @@ def send(message: VisitorMessage, recipient: str) -> None:
             {
                 "from": os.environ.get("MESSAGES_FROM") or DEFAULT_SENDER,
                 "to": recipient,
-                "reply_to": message.email,
                 "subject": "New message from your website",
-                "text": f"{message.message}\n\n"
-                f"Name: {message.name or 'not given'}\n"
-                f"Email: {message.email}\n\n"
-                "Reply to this email to answer.",
+                "text": f"{message.message}\n\nName: {message.name}\n"
+                f"Email: {message.email or 'not given'}",
+                **({"reply_to": message.email} if message.email else {}),
             }
         ).encode(),
     )

@@ -18,6 +18,22 @@
   content: "";
 }
 
+/* Names the direction of the thread, the way a label names an axis. */
+.axis {
+  position: relative;
+  left: calc(var(--thread) - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 200px;
+  padding: 18px 0 8px;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 17px;
+  transition: background 0.4s;
+}
+
 .layer {
   position: relative;
   display: flex;
@@ -42,14 +58,15 @@
 
 .text {
   flex: 1;
-  max-width: 436px;
+  max-width: 520px;
   margin-left: 36px;
   padding-right: 36px;
 }
 
 .text p {
-  margin-top: 8px;
-  color: var(--muted);
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 19px;
 }
 
 .link {
@@ -58,15 +75,28 @@
 }
 
 .link h2 {
-  margin-top: 4px;
-  font-size: 34px;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  margin-top: 10px;
+  font-size: 58px;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 .link:hover h2 {
   text-decoration: underline;
   text-decoration-thickness: 2.5px;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  margin-top: 22px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--background);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .month {
@@ -116,40 +146,94 @@
 }
 
 @media (max-width: 900px) {
+  /* The thread moves to the edge, like the line of a timeline, and everything hangs off it. */
   .timeline {
-    --thread: 50%;
-    --plate-height: clamp(210px, 66vw, 480px);
+    --thread: 29px;
+    --plate-height: clamp(210px, 62vw, 480px);
+  }
+
+  .axis {
+    left: 22px;
+    justify-content: flex-start;
+    width: fit-content;
+    margin-bottom: -5px;
+    padding: 16px 12px 21px 0;
+    font-size: 16px;
   }
 
   .layer {
-    display: block;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 22px 34px 56px;
+  }
+
+  /* The plate goes between the title and the summary. */
+  .text {
+    display: contents;
+  }
+
+  .link {
+    order: 1;
+    position: relative;
+  }
+  .plate {
+    order: 2;
+  }
+  .text > p {
+    order: 3;
+  }
+  .text > .read {
+    order: 4;
+  }
+
+  /* The post's own mark on the thread, with a gap around it. */
+  .link::before {
+    position: absolute;
+    top: 3px;
+    left: -37px;
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    border: 3px solid var(--background);
+    border-radius: 50%;
+    background: var(--ink);
+    transition: border-color 0.4s;
+    content: "";
   }
 
   .plate {
     position: relative;
-    width: 100%;
-    margin-left: 0;
-  }
-
-  /* Covers the thread, which would otherwise run through the words. */
-  .text {
-    position: relative;
-    max-width: none;
-    margin-left: 0;
-    padding: 2px 22px 18px;
-    background: var(--background);
-    transition: background 0.4s;
+    flex: none;
+    width: calc(100% + 34px);
+    margin: 4px -14px 0 -20px;
   }
 
   .link h2 {
-    font-size: 25px;
+    font-size: clamp(36px, 10.4vw, 60px);
+  }
+  .text p {
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .read {
+    justify-content: center;
+    margin-top: 18px;
   }
 
   .month {
-    height: 30px;
+    height: 34px;
+  }
+  .month span {
+    left: 56px;
+  }
+  .gap {
+    height: 90px;
   }
 
-  .gap {
-    height: 120px;
+  .bedrock {
+    left: 0;
+    width: auto;
+    padding: 0 22px 0 56px;
+    text-align: left;
   }
 }

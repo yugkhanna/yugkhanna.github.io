@@ -17,7 +17,7 @@ describe("App", () => {
     renderAt("/");
     await userEvent.click(screen.getByRole("link", { name: "Blog" }));
     expect(
-      await screen.findByRole("heading", { name: "Deeper is older" }),
+      await screen.findByRole("heading", { name: "Blog", level: 1 }),
     ).toBeInTheDocument();
   });
 
@@ -55,6 +55,15 @@ describe("App", () => {
 });
 
 describe("home page", () => {
+  it("puts the newest article in the band", async () => {
+    stubApi(site);
+    renderAt("/");
+    const band = (await screen.findByText("Latest article")).closest("section");
+    expect(
+      within(band as HTMLElement).getByRole("link", { name: "A post" }),
+    ).toHaveAttribute("href", "/blog/a-post");
+  });
+
   it("answers the first suggestion before anyone asks", async () => {
     stubApi(site);
     renderAt("/");
@@ -172,10 +181,7 @@ describe("sending a message", () => {
     );
   };
   const send = async () => {
-    await userEvent.type(
-      await screen.findByLabelText("Your email, so I can write back"),
-      "me@example.com",
-    );
+    await userEvent.type(await screen.findByLabelText("Your name"), "Sam");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
   };
 
@@ -192,8 +198,8 @@ describe("sending a message", () => {
       [];
     expect(JSON.parse(request?.body as string)).toEqual({
       message: "Hi & hello",
-      email: "me@example.com",
-      name: "",
+      name: "Sam",
+      email: "",
       website: "",
     });
   });
@@ -222,7 +228,7 @@ describe("sending a message", () => {
     expect(
       screen.getByRole("button", { name: "Continue in your email app" }),
     ).toBeInTheDocument();
-    expect(screen.queryByLabelText(/Your email/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Your name")).not.toBeInTheDocument();
     expect(screen.getByText(/Write to yug@example\.com/)).toBeInTheDocument();
   });
 
@@ -278,9 +284,7 @@ describe("blog page", () => {
   it("keeps the first post simple", async () => {
     stubApi({ ...site, "/api/posts": [post] });
     renderAt("/blog");
-    expect(
-      await screen.findByText(/this is the first one/),
-    ).toBeInTheDocument();
+    await screen.findByRole("heading", { name: "A post" });
     expect(
       screen.queryByRole("group", { name: "Topic" }),
     ).not.toBeInTheDocument();
@@ -305,7 +309,9 @@ describe("post page", () => {
   it("opens from the blog and leads to the next one down", async () => {
     stubApi(site);
     renderAt("/blog");
-    await userEvent.click(await screen.findByRole("link", { name: /A post/ }));
+    await userEvent.click(
+      await screen.findByRole("link", { name: "Read the article: A post" }),
+    );
     expect(await screen.findByText("The body")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("link", { name: /An older post/ }));
     expect(await screen.findByText("The older body")).toBeInTheDocument();

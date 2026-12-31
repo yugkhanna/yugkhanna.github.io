@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router";
 import { AgentRun } from "../components/AgentRun";
 import { Answer } from "../components/Answer";
+import { Latest } from "../components/Latest";
 import { AskForm } from "../components/AskForm";
 import { BookButton, BookCall } from "../components/BookCall";
 import { Button } from "../components/Button";
@@ -119,6 +120,11 @@ export function HomePage({ features }: { features: Features }) {
           </div>
           {profile?.booking_url && <BookButton url={profile.booking_url} />}
         </div>
+        {posts?.[0] && (
+          <div className={styles.latest}>
+            <Latest post={posts[0]} />
+          </div>
+        )}
         <Stack layers={layers} aim={aim} className={styles.stack} />
         {posts && posts.length > 0 && (
           <div ref={askArea} className={styles.ask}>

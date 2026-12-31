@@ -120,8 +120,13 @@ class Features(BaseModel):
 
 class VisitorMessage(BaseModel):
     message: NonBlank = Field(max_length=2000)
-    email: str = Field(max_length=254, pattern=r"^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$")
-    name: str = Field(default="", max_length=80, pattern=r"^[^\r\n]*$")
+    name: NonBlank = Field(max_length=80, pattern=r"^[^\r\n]*$")
+    email: str = Field(
+        default="",
+        max_length=254,
+        pattern=r"^([^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+)?$",
+        description="Where to send a reply, if the visitor wants one.",
+    )
     website: str = Field(
         default="", max_length=200, description="Leave this empty. People never see the field."
     )
