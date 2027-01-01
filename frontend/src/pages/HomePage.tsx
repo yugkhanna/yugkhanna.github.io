@@ -8,6 +8,7 @@ import { Button } from "../components/Button";
 import { BookButton } from "../components/ContactChoices";
 import { Latest } from "../components/Latest";
 import type { ProfileState } from "../components/Layout";
+import { TextWithLinks } from "../components/TextWithLinks";
 import {
   type Features,
   type ProgramName,
@@ -50,7 +51,11 @@ export function HomePage({ features }: { features: Features }) {
   const email = profile ? emailOf(profile) : null;
   const [params, setParams] = useSearchParams();
   const postsState = useFetch(fetchPosts);
-  const posts = postsState.status === "ready" ? postsState.data : undefined;
+  // What lies under the summary waits for it, so that nothing is pushed down the page later.
+  const isLoading =
+    postsState.status === "loading" || profileState.status === "loading";
+  const posts =
+    !isLoading && postsState.status === "ready" ? postsState.data : undefined;
 
   const suggestions = (posts ?? [])
     .flatMap(({ suggestion }) => suggestion ?? [])
@@ -86,11 +91,11 @@ export function HomePage({ features }: { features: Features }) {
   const move = latestMove(run?.events ?? []);
 
   const layers = useMemo(() => {
-    if (postsState.status === "loading") return noLayers;
+    if (isLoading) return noLayers;
     return posts?.length ? toLayers(posts) : allPrograms;
-  }, [postsState.status, posts]);
+  }, [isLoading, posts]);
   const aim = useMemo((): Aim | undefined => {
-    if (postsState.status === "loading") return undefined;
+    if (isLoading) return undefined;
     if (!posts?.length) return allLit;
     if (isFollowing) return aimOfRun(move, posts);
     if (answer.status === "loading") return undefined;
@@ -103,7 +108,7 @@ export function HomePage({ features }: { features: Features }) {
       focus: posts.findIndex(({ slug }) => slug === best.slug),
       weights: posts.map(({ slug }) => shares.get(slug) ?? 0),
     };
-  }, [answer, isFollowing, move, postsState.status, posts]);
+  }, [answer, isFollowing, isLoading, move, posts]);
 
   const latest = posts?.[0] && (
     <div className={styles.latest}>
@@ -122,7 +127,9 @@ export function HomePage({ features }: { features: Features }) {
           </h1>
           <div className={styles.about}>
             {profile?.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                <TextWithLinks text={paragraph} />
+              </p>
             ))}
           </div>
           {profile?.booking_url && <BookButton url={profile.booking_url} />}

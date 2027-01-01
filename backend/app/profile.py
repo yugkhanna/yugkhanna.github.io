@@ -12,7 +12,8 @@ from pydantic import ValidationError
 
 from app.models import Profile
 
-PLACEHOLDER = re.compile(r"\[.*\]", re.DOTALL)
+# A link in the summary, [words](address). TextWithLinks.tsx turns the same addresses into links.
+LINK = re.compile(r"\[[^\[\]]+\]\((?:/(?!/)|https://)[^()\[\]\s]*\)")
 
 
 class InvalidProfileError(ValueError):
@@ -20,7 +21,12 @@ class InvalidProfileError(ValueError):
 
 
 def is_placeholder(value: object) -> bool:
-    return isinstance(value, str) and PLACEHOLDER.search(value) is not None
+    return isinstance(value, str) and "[" in value
+
+
+def has_placeholder(paragraph: str) -> bool:
+    """Whether brackets are left once the links in a paragraph of the summary are taken out."""
+    return is_placeholder(LINK.sub("", paragraph))
 
 
 def load_profile(content_dir: Path, *, include_placeholders: bool = False) -> Profile:
@@ -34,7 +40,7 @@ def load_profile(content_dir: Path, *, include_placeholders: bool = False) -> Pr
         return profile
     return Profile(
         name=profile.name,
-        about=[text for text in profile.about if not is_placeholder(text)],
+        about=[text for text in profile.about if not has_placeholder(text)],
         booking_url=None if is_placeholder(profile.booking_url) else profile.booking_url,
         links=[
             link
