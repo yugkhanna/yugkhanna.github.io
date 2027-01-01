@@ -15,7 +15,7 @@ from app import messages
 from app.main import app
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
-MESSAGE = {"message": "Hello there", "name": "Sam"}
+MESSAGE = {"message": "Hello there", "name": "Sam", "email": "sam@example.com"}
 
 
 @pytest.fixture
@@ -51,15 +51,34 @@ def test_emails_the_message_to_the_site_owner(client: TestClient, resend: MagicM
     assert resend.call_args.args[0].get_header("Authorization") == "Bearer test-key"
     email = sent(resend)
     assert email["to"] == "yug@example.com"
-    assert email["text"] == "Hello there\n\nName: Sam\nEmail: not given"
-    assert "reply_to" not in email
+    assert email["subject"] == "Website message from Sam (sam@example.com)"
+    assert email["text"] == "Name: Sam\nEmail: sam@example.com\n\nHello there"
+    assert email["reply_to"] == "sam@example.com"
 
 
-def test_replies_go_to_the_visitor(client: TestClient, resend: MagicMock) -> None:
-    address = "visitor@example.com"
-    client.post("/api/messages", json=MESSAGE | {"email": address})
-    assert sent(resend)["reply_to"] == address
-    assert sent(resend)["text"].endswith(f"Email: {address}")
+@pytest.mark.parametrize("field", ["message", "name", "email"])
+def test_every_field_is_needed(client: TestClient, resend: MagicMock, field: str) -> None:
+    message = {name: text for name, text in MESSAGE.items() if name != field}
+    assert client.post("/api/messages", json=message).status_code == 422
+    assert client.post("/api/messages", json=MESSAGE | {field: ""}).status_code == 422
+    resend.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"name": "李"},
+        {"name": "Zoë O'Neill-Smith 3rd"},
+        {"message": "👍"},
+        {"email": " first.last+tag@mail.example.co.uk "},
+        {"email": "sam@xn--e1afmkfd.xn--p1ai"},
+    ],
+)
+def test_accepts_unusual_but_real_ones(
+    client: TestClient, resend: MagicMock, change: dict[str, str]
+) -> None:
+    assert client.post("/api/messages", json=MESSAGE | change).status_code == 204
+    resend.assert_called_once()
 
 
 @pytest.mark.parametrize(
@@ -72,6 +91,13 @@ def test_replies_go_to_the_visitor(client: TestClient, resend: MagicMock) -> Non
         {"email": "a@example.com, b@example.com"},
         {"email": "a@example.com\nBcc: b@example.com"},
         {"name": "Sam\nBcc: b@example.com"},
+        {"message": "\u200b\u200b"},
+        {"name": "\u200b"},
+        {"name": "."},
+        {"email": "sam@example"},
+        {"email": "sam@example..com"},
+        {"email": "sam@example.c"},
+        {"email": "sam\u200b@example.com"},
     ],
 )
 def test_refuses_what_is_not_a_message(

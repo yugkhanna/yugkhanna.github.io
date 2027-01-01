@@ -147,12 +147,13 @@ describe("home page summary", () => {
     stubApi(site);
     renderAt("/");
     expect(await screen.findByText("A highlight")).toBeInTheDocument();
-    const buttons = screen.getAllByRole("link", {
-      name: "Book a 15 min consultation",
-    });
-    expect(buttons).toHaveLength(2);
-    for (const button of buttons)
-      expect(button).toHaveAttribute("href", "https://example.com/book");
+    expect(screen.getByRole("link", { name: "Work with me" })).toHaveAttribute(
+      "href",
+      "/consulting",
+    );
+    expect(
+      screen.getByRole("link", { name: "Book a 15 min consultation" }),
+    ).toHaveAttribute("href", "https://example.com/book");
   });
 
   it("leaves out the call until there is a booking page", async () => {
@@ -242,6 +243,10 @@ describe("sending a message", () => {
   };
   const send = async () => {
     await userEvent.type(await screen.findByLabelText("Your name"), "Sam");
+    await userEvent.type(
+      screen.getByLabelText("Your email"),
+      "sam@example.com",
+    );
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
   };
 
@@ -259,9 +264,35 @@ describe("sending a message", () => {
     expect(JSON.parse(request?.body as string)).toEqual({
       message: "Hi & hello",
       name: "Sam",
-      email: "",
+      email: "sam@example.com",
       website: "",
     });
+    expect(
+      screen.getByText("Replies will go to sam@example.com."),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Write another message" }),
+    );
+    expect(screen.getByLabelText("What’s on your mind?")).toHaveValue("");
+  });
+
+  it("needs a name, an address and a message", async () => {
+    stubApi(canSend);
+    await write();
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    for (const field of ["Your name", "Your email", "What’s on your mind?"])
+      expect(screen.getByLabelText(field)).toBeRequired();
+    expect(fetch).not.toHaveBeenCalledWith("/api/messages", expect.anything());
+  });
+
+  it("says what to check when the site refuses it", async () => {
+    stubApi({
+      ...canSend,
+      "/api/messages": new Response(null, { status: 422 }),
+    });
+    await write();
+    await send();
+    expect(await screen.findByText(/Check your name/)).toBeInTheDocument();
   });
 
   it("keeps the message and offers the email app when sending fails", async () => {
