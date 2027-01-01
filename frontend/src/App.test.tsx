@@ -293,6 +293,9 @@ describe("sending a message", () => {
     await write();
     await send();
     expect(await screen.findByText(/Check your name/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "send it from your email app" }),
+    ).toBeInTheDocument();
   });
 
   it("keeps the message and offers the email app when sending fails", async () => {

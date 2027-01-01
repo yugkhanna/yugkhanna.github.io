@@ -1,9 +1,18 @@
 """Shapes returned by the API. Keep frontend/src/lib/api.ts in step with these."""
 
+import re
+import unicodedata
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
 
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -118,6 +127,21 @@ class Features(BaseModel):
     )
 
 
+def _clean_name(text: object) -> object:
+    """Pasted text brings tabs, and marks that can turn the words after them around."""
+    if not isinstance(text, str):
+        return text
+    text = re.sub("[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", text)
+    return re.sub(r"[^\S\r\n]+", " ", text)
+
+
+def _clean_address(text: object) -> object:
+    """Copying an address can bring invisible characters along."""
+    if not isinstance(text, str):
+        return text
+    return "".join(character for character in text if unicodedata.category(character) != "Cf")
+
+
 def _has_letter(text: str) -> str:
     """Refuses text that looks empty or says nothing, such as "." or an invisible space."""
     if not any(character.isalpha() for character in text):
@@ -142,13 +166,15 @@ class VisitorMessage(BaseModel):
     """Yug has to be able to tell who wrote, and to reply. MessageForm.tsx asks for the same."""
 
     message: Annotated[NonBlank, AfterValidator(_is_visible)] = Field(max_length=2000)
-    name: Annotated[NonBlank, AfterValidator(_has_letter)] = Field(
+    name: Annotated[NonBlank, BeforeValidator(_clean_name), AfterValidator(_has_letter)] = Field(
         max_length=80, pattern=r"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"
     )
-    email: Annotated[NonBlank, AfterValidator(_is_all_visible)] = Field(
-        max_length=254,
-        pattern=r"^[^\s@<>,;]+@([^\s@<>,;.]+\.)+[^\s@<>,;.]{2,}$",
-        description="Where to send a reply.",
+    email: Annotated[NonBlank, BeforeValidator(_clean_address), AfterValidator(_is_all_visible)] = (
+        Field(
+            max_length=254,
+            pattern=r"^[^\s@<>,;]+@([^\s@<>,;.]+\.)+[^\s@<>,;.]{2,}$",
+            description="Where to send a reply.",
+        )
     )
     website: str = Field(
         default="", max_length=200, description="Leave this empty. People never see the field."

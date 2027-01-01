@@ -81,6 +81,13 @@ def test_accepts_unusual_but_real_ones(
     resend.assert_called_once()
 
 
+def test_cleans_up_what_was_pasted(client: TestClient, resend: MagicMock) -> None:
+    pasted = {"name": "Sam\t \u202eSmith", "email": "\u200bsam@example.com\u202c"}
+    assert client.post("/api/messages", json=MESSAGE | pasted).status_code == 204
+    assert sent(resend)["subject"] == "Website message from Sam Smith (sam@example.com)"
+    assert sent(resend)["reply_to"] == "sam@example.com"
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -97,11 +104,13 @@ def test_accepts_unusual_but_real_ones(
         {"email": "sam@example"},
         {"email": "sam@example..com"},
         {"email": "sam@example.c"},
-        {"email": "sam\u200b@example.com"},
+        {"email": "sam\u0000@example.com"},
+        {"email": 5},
+        {"name": 5},
     ],
 )
 def test_refuses_what_is_not_a_message(
-    client: TestClient, resend: MagicMock, change: dict[str, str]
+    client: TestClient, resend: MagicMock, change: dict[str, object]
 ) -> None:
     assert client.post("/api/messages", json=MESSAGE | change).status_code == 422
     resend.assert_not_called()

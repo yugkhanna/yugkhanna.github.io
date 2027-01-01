@@ -149,15 +149,13 @@ export function MessageForm({ email, canSend }: Props) {
         </form>
       )}
       <div role="alert">
-        {status === "refused" && (
+        {(status === "refused" || status === "failed") && (
           <p className={styles.small}>
-            That didn’t send. Check your name, email address and message.
-          </p>
-        )}
-        {status === "failed" && (
-          <p className={styles.small}>
-            That didn’t send. Try again, or{" "}
-            <a href={mailto.href}>send it from your email app</a>.
+            That didn’t send.{" "}
+            {status === "refused"
+              ? "Check your name, email address and message"
+              : "Try again"}
+            , or <a href={mailto.href}>send it from your email app</a>.
             {!mailto.fits && " It’s too long to fill in, so copy it first."}
           </p>
         )}

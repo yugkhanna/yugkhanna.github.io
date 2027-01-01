@@ -242,6 +242,8 @@ test("the first button on the home page leads to Consulting", async ({
 });
 
 test("a message needs a name, a real address and words", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const address = `zoe.${"long".repeat(12)}@example.com`;
   // The test site has no address and no key, so these stand in for them.
   await page.route("**/api/profile", (route) =>
     route.fulfill({
@@ -276,7 +278,7 @@ test("a message needs a name, a real address and words", async ({ page }) => {
     [
       email,
       ["", "zoe", "zoe@example", "zoe@example..com", "zoe@example.c"],
-      "zoe@example.com",
+      address,
     ],
   ]) {
     for (const text of bad) {
@@ -289,10 +291,11 @@ test("a message needs a name, a real address and words", async ({ page }) => {
   }
   expect(sent).toEqual([]);
   await send.click();
-  await expect(
-    page.getByText("Replies will go to zoe@example.com."),
-  ).toBeVisible();
+  const replies = page.getByText(`Replies will go to ${address}.`);
+  await expect(replies).toBeVisible();
+  const { x, width } = await replies.boundingBox();
+  expect(x + width).toBeLessThanOrEqual(320);
   expect(sent).toEqual([
-    { message: "Hello", name: "Zoë", email: "zoe@example.com", website: "" },
+    { message: "Hello", name: "Zoë", email: address, website: "" },
   ]);
 });
