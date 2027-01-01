@@ -1,19 +1,29 @@
-import type { FormEvent } from "react";
+import { type FormEvent, useState } from "react";
 import { MAX_QUESTION_LENGTH, type PostSummary } from "../lib/api";
 import styles from "./AskForm.module.css";
 import { Button } from "./Button";
 
 interface Props {
+  /** The question that is being answered. */
   question: string;
+  /** What someone asked. Empty while the page answers a suggestion by itself. */
+  asked: string;
   suggestions: NonNullable<PostSummary["suggestion"]>[];
   onAsk: (question: string) => void;
 }
 
-export function AskForm({ question, suggestions, onAsk }: Props) {
+export function AskForm({ question, asked, suggestions, onAsk }: Props) {
+  const [text, setText] = useState(asked);
+  const [lastAsked, setLastAsked] = useState(asked);
+  // Links, suggestions, agents and the Back button ask too, so the box shows their question.
+  if (asked !== lastAsked) {
+    setLastAsked(asked);
+    setText(asked);
+  }
+
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const asked = new FormData(event.currentTarget).get("question");
-    if (typeof asked === "string" && asked.trim()) onAsk(asked.trim());
+    if (text.trim()) onAsk(text.trim());
   };
 
   return (
@@ -26,6 +36,10 @@ export function AskForm({ question, suggestions, onAsk }: Props) {
           <input
             id="question"
             name="question"
+            value={text}
+            onChange={(event) => {
+              setText(event.target.value);
+            }}
             autoComplete="off"
             maxLength={MAX_QUESTION_LENGTH}
             placeholder={suggestions[0]?.question ?? "What do you write about?"}

@@ -35,6 +35,9 @@ export function Demo({ post }: { post: PostSummary }) {
             onClick={() => {
               setMode(index);
               simulation.setMode(index);
+              // Shows the change even while the plates are paused.
+              if (!isPlaying) simulation.advance(1);
+              stage.refresh();
             }}
           >
             {name}
