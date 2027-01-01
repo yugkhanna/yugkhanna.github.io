@@ -4,14 +4,26 @@
 name: Yug Khanna
 
 # The summary under the name, one paragraph per item. Not a resume: say it the way you would tell
-# a friend. A paragraph with anything in [brackets] is left out of the live site as a whole.
+# a friend. Links are written [like this](https://example.com), or (/consulting) for a page of this
+# site. A paragraph with any other [brackets] is left out of the live site as a whole.
 about:
   - >-
-    I build software, AI and agentic systems. This site is one of them: every post becomes a layer
-    in the stack, and every layer is a small program, running right now.
+    I build the systems that let AI agents do real engineering work: the agents themselves, the
+    platform and infrastructure they run on, and the knowledge they draw from. Security is part of
+    the design, with guardrails on what agents can see and what data ever reaches a model.
   - >-
-    Before this I [built the coolest thing you have made] and [cracked the problem everyone was
-    stuck on]. Away from the keyboard, [what you do for fun].
+    Before that, I was a founding engineer twice, both times starting from a blank page. At ODAIA,
+    I helped build [Marketing Intelligence](https://www.odaia.ai/products/marketing-intelligence),
+    a system that learns from millions of signals and decides the next best move for every doctor,
+    then adapts as the world changes, every day. I led its attribution engine, which works out what
+    actually made a difference, and its sequencing engine, which picks the next channel, message
+    and moment. At Lytehouse, I built the entire computer vision system from scratch, with motion
+    and object detection that understood live video as it happened.
+  - >-
+    I love system design, complex systems and pushing what AI can do. This site is one experiment:
+    every post is a layer in the stack, running its own small program. If you’re designing
+    something ambitious with agents, or want a second pair of eyes on it, [let’s work on it
+    together](/consulting).
 
 # Where "Book a 15 min consultation" goes, such as a Cal.com page.
 booking_url: https://cal.com/yug-khanna-yevsib/15min

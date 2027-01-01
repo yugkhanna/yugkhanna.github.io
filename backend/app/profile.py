@@ -12,7 +12,8 @@ from pydantic import ValidationError
 
 from app.models import Profile
 
-PLACEHOLDER = re.compile(r"\[.*\]", re.DOTALL)
+# Anything in brackets, except a Markdown link: [words](address).
+PLACEHOLDER = re.compile(r"\[[^\]]*\](?!\()")
 
 
 class InvalidProfileError(ValueError):

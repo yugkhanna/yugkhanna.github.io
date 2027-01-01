@@ -56,7 +56,7 @@
   line-height: 1;
 }
 
-/* Room for three lines, so the page does not jump while they load. */
+/* Some room, so the page jumps less while the words load. */
 .about {
   min-height: 85px;
   margin-top: 24px;
@@ -68,7 +68,7 @@
   margin-top: 0.7em;
 }
 
-.intro a {
+.intro > a {
   margin-top: 22px;
 }
 

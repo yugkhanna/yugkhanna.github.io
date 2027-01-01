@@ -47,4 +47,6 @@ says that it is a real run.
 
 # Changing the home page
 
-Edit `profile.yaml` for the summary about you, the booking link and the footer links. Anything still in `[square brackets]` is left out of the live site.
+Edit `profile.yaml` for the summary about you, the booking link and the footer links. The summary can
+hold links, written `[words](https://example.com)` or `[words](/consulting)`. Anything else in
+`[square brackets]` is left out of the live site.

@@ -8,6 +8,7 @@ import { Button } from "../components/Button";
 import { BookButton } from "../components/ContactChoices";
 import { Latest } from "../components/Latest";
 import type { ProfileState } from "../components/Layout";
+import { TextWithLinks } from "../components/TextWithLinks";
 import {
   type Features,
   type ProgramName,
@@ -122,7 +123,9 @@ export function HomePage({ features }: { features: Features }) {
           </h1>
           <div className={styles.about}>
             {profile?.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                <TextWithLinks text={paragraph} />
+              </p>
             ))}
           </div>
           {profile?.booking_url && <BookButton url={profile.booking_url} />}
