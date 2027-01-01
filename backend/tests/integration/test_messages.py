@@ -51,7 +51,7 @@ def test_emails_the_message_to_the_site_owner(client: TestClient, resend: MagicM
     assert resend.call_args.args[0].get_header("Authorization") == "Bearer test-key"
     email = sent(resend)
     assert email["to"] == "yug@example.com"
-    assert email["subject"] == "Website message from Sam (sam@example.com)"
+    assert email["subject"] == "Website message from sam@example.com (Sam)"
     assert email["text"] == "Name: Sam\nEmail: sam@example.com\n\nHello there"
     assert email["reply_to"] == "sam@example.com"
 
@@ -85,7 +85,7 @@ def test_accepts_unusual_but_real_ones(
 def test_cleans_up_what_was_pasted(client: TestClient, resend: MagicMock) -> None:
     pasted = {"name": "Sam\t \u202eSmith", "email": "\u200bsam@example.com\u202c"}
     assert client.post("/api/messages", json=MESSAGE | pasted).status_code == 204
-    assert sent(resend)["subject"] == "Website message from Sam Smith (sam@example.com)"
+    assert sent(resend)["subject"] == "Website message from sam@example.com (Sam Smith)"
     assert sent(resend)["reply_to"] == "sam@example.com"
 
 

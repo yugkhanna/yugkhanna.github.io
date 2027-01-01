@@ -102,6 +102,11 @@ export function MessageForm({ email, canSend }: Props) {
                 maxLength={254}
                 pattern="[^\s@<>,;.]+(\.[^\s@<>,;.]+)*@([^\s@<>,;.\-]([^\s@<>,;.]*[^\s@<>,;.\-])?\.)+[^\s@<>,;.\-][^\s@<>,;.]*[^\s@<>,;.\-]"
                 title="An address like name@example.com"
+                onChange={({ target }) => {
+                  // Copied addresses can bring invisible characters, which browsers refuse.
+                  const clean = target.value.replace(/\p{Cf}/gu, "");
+                  if (clean !== target.value) target.value = clean;
+                }}
                 readOnly={status === "sending"}
               />
             </>

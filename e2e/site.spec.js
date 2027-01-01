@@ -297,6 +297,9 @@ test("a message needs a name, a real address and words", async ({ page }) => {
     await field.fill(good);
     expect(await isValid(field)).toBe(true);
   }
+  // Copied addresses can bring characters that nobody can see.
+  await email.fill(`\u200b${address}`);
+  expect(await isValid(email)).toBe(true);
   expect(sent).toEqual([]);
   await send.click();
   const replies = page.getByText(`Replies will go to ${address}.`);
