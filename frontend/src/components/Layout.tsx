@@ -4,6 +4,8 @@ import { type Profile, fetchProfile } from "../lib/api";
 import { type FetchState, useFetch } from "../lib/useFetch";
 import { stage } from "../stack/stage";
 import { useMotion } from "../stack/useMotion";
+import { Button } from "./Button";
+import { ErrorBoundary } from "./ErrorBoundary";
 import styles from "./Layout.module.css";
 import { ThemePicker } from "./ThemePicker";
 
@@ -44,9 +46,12 @@ export function Layout() {
         </div>
       </header>
       <main id="main" tabIndex={-1} className={styles.main}>
-        <Suspense fallback={<p className="wrap">Loading…</p>}>
-          <Outlet context={profile} />
-        </Suspense>
+        {/* A page can fail to load after a new version of the site replaced its files. */}
+        <ErrorBoundary key={pathname} fallback={<PageError />}>
+          <Suspense fallback={<p className="wrap">Loading…</p>}>
+            <Outlet context={profile} />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <footer className={`wrap ${styles.footer}`}>
         {profile.status === "ready" &&
@@ -64,6 +69,21 @@ export function Layout() {
           {isPlaying ? "Pause the motion" : "Play the motion"}
         </button>
       </footer>
+    </div>
+  );
+}
+
+function PageError() {
+  return (
+    <div className="wrap" role="alert">
+      <p>This page could not load.</p>
+      <Button
+        onClick={() => {
+          window.location.reload();
+        }}
+      >
+        Reload the page
+      </Button>
     </div>
   );
 }

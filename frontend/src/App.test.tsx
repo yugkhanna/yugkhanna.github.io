@@ -103,6 +103,26 @@ describe("home page", () => {
     expect(screen.queryByText(/% match/)).not.toBeInTheDocument();
   });
 
+  it("shows the question that it answers in the box", async () => {
+    stubApi(site);
+    renderAt("/?q=How%20do%20agents%20work%3F");
+    const box = await screen.findByLabelText("Ask the stack");
+    expect(box).toHaveValue("How do agents work?");
+    await userEvent.click(screen.getByRole("button", { name: "Caching" }));
+    expect(box).toHaveValue("How does caching work?");
+  });
+
+  it("asks the same question again after an error", async () => {
+    stubApi(site);
+    renderAt("/?q=caching");
+    expect(
+      await screen.findByText(/The stack could not answer/),
+    ).toBeInTheDocument();
+    stubApi({ ...site, "/api/ask?q=caching": answerTo("caching") });
+    await userEvent.click(screen.getByRole("button", { name: "Ask" }));
+    expect(await screen.findByText("The answer.")).toBeInTheDocument();
+  });
+
   it("says when nothing matches", async () => {
     stubApi({
       ...site,

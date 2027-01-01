@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router";
 import { AgentRun } from "../components/AgentRun";
 import { Answer } from "../components/Answer";
@@ -61,11 +61,14 @@ export function HomePage({ features }: { features: Features }) {
     .flatMap(({ suggestion }) => suggestion ?? [])
     .slice(0, SUGGESTIONS);
   // The question lives in the address, so an answer can be shared and agents can set it.
-  const question = params.get("q") ?? suggestions[0]?.question ?? "";
+  const asked = params.get("q") ?? "";
+  const question = asked || (suggestions[0]?.question ?? "");
+  // A new object asks the same question again.
+  const [retry, setRetry] = useState({});
   const load = useCallback(
     (signal: AbortSignal) =>
-      question ? askTheStack(question, signal) : Promise.resolve(null),
-    [question],
+      retry && question ? askTheStack(question, signal) : Promise.resolve(null),
+    [question, retry],
   );
   const answer = useFetch(load);
 
@@ -74,8 +77,8 @@ export function HomePage({ features }: { features: Features }) {
   const run = agent.run?.question === question ? agent.run : null;
   const hasFailed = run?.events.some(({ type }) => type === "error");
   const askArea = useRef<HTMLDivElement>(null);
-  const watchAgent = (asked: string) => {
-    agent.start(asked);
+  const watchAgent = (next: string) => {
+    agent.start(next);
     // In one column the stack is above the question, so bring both into view.
     if (matchMedia("(max-width: 1100px)").matches)
       requestAnimationFrame(() =>
@@ -140,10 +143,13 @@ export function HomePage({ features }: { features: Features }) {
           <div ref={askArea} className={styles.ask}>
             <AskForm
               question={question}
+              asked={asked}
               suggestions={suggestions}
-              onAsk={(asked) => {
-                void setParams({ q: asked }, { preventScrollReset: true });
-                if (features.agent) watchAgent(asked);
+              onAsk={(next) => {
+                if (next === question && answer.status === "error")
+                  setRetry({});
+                void setParams({ q: next }, { preventScrollReset: true });
+                if (features.agent) watchAgent(next);
               }}
             />
             {run && <AgentRun run={run} />}
