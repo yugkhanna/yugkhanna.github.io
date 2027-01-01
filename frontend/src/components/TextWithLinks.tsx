@@ -1,9 +1,12 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
 
-const LINK = /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/;
+const LINK = /\[([^[\]]+)\]\((\/(?!\/)[^()[\]\s]*|https:\/\/[^()[\]\s]*)\)/;
 
-/** One paragraph of plain text, where [words](address) becomes a link. */
+/**
+ * One paragraph of plain text, where [words](address) becomes a link. The back end's profile.py
+ * knows the same links, so that it can tell them from [placeholders].
+ */
 export function TextWithLinks({ text }: { text: string }) {
   // split() gives text, words, address, text, words, address, and so on.
   const parts = text.split(LINK);

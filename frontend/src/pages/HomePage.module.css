@@ -1,11 +1,8 @@
 /* Wide screens: words on the left, and the stack fills the right from the top of the page. */
 .hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  /* As tall as the stack, also while there are no posts. */
-  min-height: 872px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: start;
 }
 
 .latest {
@@ -13,10 +10,14 @@
   margin-top: 60px;
 }
 
+/* Stays in view beside the words, down to the question that lights it up. */
 .stack {
-  position: absolute;
-  top: -68px;
-  right: max(-80px, calc((1280px - 100vw) / 2));
+  position: sticky;
+  top: min(0px, calc(100vh - 860px));
+  grid-area: 1 / 1 / 3 / 2;
+  justify-self: end;
+  margin-top: -68px;
+  margin-right: calc(clamp(-80px, (1280px - 100vw) / 2, 0px) - 56px);
   width: min(60vw, 820px);
   height: 940px;
   mask-image: linear-gradient(#000 82%, transparent);
@@ -25,6 +26,7 @@
 .intro,
 .ask {
   position: relative;
+  grid-column: 1;
   width: min(470px, 38vw);
 }
 
@@ -47,6 +49,7 @@
 }
 
 .intro {
+  grid-row: 1;
   padding-top: 44px;
 }
 
@@ -56,9 +59,7 @@
   line-height: 1;
 }
 
-/* Some room, so the page jumps less while the words load. */
 .about {
-  min-height: 85px;
   margin-top: 24px;
   font-size: 20px;
   line-height: 1.42;
@@ -72,8 +73,9 @@
   margin-top: 22px;
 }
 
-/* Keeps the words as tall as the stack beside them. */
+/* Room for an answer, so the page does not jump between questions. */
 .ask {
+  grid-row: 2;
   min-height: 330px;
   margin-top: 34px;
 }
@@ -116,8 +118,9 @@
 /* One column: the words, then the stack, then the question. */
 @media (max-width: 1100px) {
   .hero {
+    display: flex;
+    flex-direction: column;
     align-items: stretch;
-    min-height: 0;
   }
 
   .latest {
@@ -146,10 +149,10 @@
   .stack {
     position: relative;
     top: 0;
-    right: 0;
     width: 100vw;
     height: clamp(470px, 90vw, 760px);
     margin-top: 4px;
+    margin-right: 0;
     margin-left: 50%;
     transform: translateX(-50%);
   }
