@@ -1,0 +1,15 @@
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .topics {
+    gap: 6px;
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+}

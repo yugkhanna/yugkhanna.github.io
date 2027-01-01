@@ -26,6 +26,7 @@ jobs:
       VERCEL_ORG_ID: team_ccLK4PgEOArdMdTnTKcTQtwQ
       VERCEL_PROJECT_ID: prj_76GH2qokZja7ySXRP7CROKcpTwGf
       PRODUCTION_URL: https://yugkhanna.vercel.app
+      DEV_URL: https://yugkhanna-dev.vercel.app # Follows the dev branch in Vercel's settings.
       TARGET: ${{ inputs.target }}
       BRANCH: ${{ github.head_ref || github.ref_name }}
     steps:
@@ -65,6 +66,7 @@ jobs:
           echo "$output"
           url=$(grep -oE 'https://[A-Za-z0-9.-]+\.vercel\.app' <<< "$output" | head -n 1)
           if [ "$TARGET" = production ]; then url=$PRODUCTION_URL; fi
+          if [ "$BRANCH" = dev ]; then url=$DEV_URL; fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Check the live site
         if: inputs.target == 'production'

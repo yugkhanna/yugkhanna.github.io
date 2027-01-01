@@ -1,0 +1,32 @@
+/* Room for a two-line answer, so the page does not jump while one loads. */
+.answer {
+  min-height: 130px;
+  margin-top: 30px;
+}
+
+.line {
+  margin-bottom: 8px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.note {
+  font-size: 20px;
+}
+
+.share {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .answer {
+    margin-top: 20px;
+  }
+
+  .line {
+    font-size: 23px;
+  }
+}

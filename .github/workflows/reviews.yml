@@ -1,0 +1,33 @@
+name: Reviews
+
+# The reviews are done by whoever prepares the pull request, following CLAUDE.md. This
+# only checks that both are recorded for the newest commit, so new commits need new reviews.
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+concurrency:
+  group: reviews-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  recorded:
+    name: Reviews recorded
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          BODY: ${{ github.event.pull_request.body }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for review in "Code review" "Security review"; do
+            if ! grep -qE "^$review of ${HEAD:0:7}[0-9a-f]*: .*[[:alnum:]]" <<< "$BODY"; then
+              echo "::error::The description needs a line that starts with '$review of ${HEAD:0:7}: '"
+              missing=1
+            fi
+          done
+          exit $missing

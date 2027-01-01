@@ -1,21 +1,63 @@
 """Shapes returned by the API. Keep frontend/src/lib/api.ts in step with these."""
 
 from datetime import date
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+Topic = Literal["agents", "models", "software"]
+
+# Each program is a file in frontend/src/stack/programs/ with the same name.
+Program = Literal[
+    "agents",
+    "ask",
+    "attention",
+    "cache",
+    "call",
+    "curve",
+    "eval",
+    "lamps",
+    "life",
+    "python",
+    "small",
+    "sort",
+    "test",
+    "waves",
+]
+
+
+class Suggestion(BaseModel):
+    """A question offered as a button on the home page."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    question: str
 
 
 class PostSummary(BaseModel):
     slug: str
     title: str
     summary: str
+    answer: str
     published_at: date
+    topic: Topic
+    program: Program
     tags: list[str]
+    suggestion: Suggestion | None
     reading_minutes: int
 
 
 class Post(PostSummary):
     body_markdown: str
+
+
+class PostPage(Post):
+    """A post, plus the next older one to read after it."""
+
+    older: PostSummary | None
 
 
 class PostMetadata(BaseModel):
@@ -25,6 +67,140 @@ class PostMetadata(BaseModel):
 
     title: str
     summary: str
+    answer: str
     published_at: date
+    topic: Topic
+    program: Program
     tags: list[str] = []
+    suggestion: Suggestion | None = None
     draft: bool = False
+
+
+class Match(BaseModel):
+    slug: str
+    title: str
+    answer: str
+    share: float = Field(description="This post's part of the total match, from 0 to 1.")
+
+
+class AskResult(BaseModel):
+    question: str
+    matches: list[Match] = Field(description="Best match first. Empty when nothing fits.")
+
+
+class ProfileModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ProfileLink(ProfileModel):
+    label: str
+    url: str
+
+
+class Profile(ProfileModel):
+    name: str
+    about: list[str] = Field(
+        description="A short, informal summary with career highlights, one paragraph per item."
+    )
+    booking_url: str | None = Field(
+        default=None, description="Where anyone can book a 15 minute call with Yug."
+    )
+    links: list[ProfileLink]
+
+
+class Features(BaseModel):
+    """Which unfinished features this deployment shows."""
+
+    agent: bool
+    call_prep: bool
+    messages: bool = Field(
+        description="Whether /api/messages can send. If not, visitors use their own email app."
+    )
+
+
+class VisitorMessage(BaseModel):
+    message: NonBlank = Field(max_length=2000)
+    name: NonBlank = Field(max_length=80, pattern=r"^[^\r\n]*$")
+    email: str = Field(
+        default="",
+        max_length=254,
+        pattern=r"^([^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+)?$",
+        description="Where to send a reply, if the visitor wants one.",
+    )
+    website: str = Field(
+        default="", max_length=200, description="Leave this empty. People never see the field."
+    )
+
+
+class PostRef(BaseModel):
+    slug: str
+    title: str
+
+
+ToolName = Literal["search_posts", "read_post", "read_about_yug"]
+
+
+class ReplayEvent(BaseModel):
+    """Comes first when the rest was saved from an earlier run."""
+
+    type: Literal["replay"] = "replay"
+    recorded_at: date
+
+
+class StepEvent(BaseModel):
+    """The agent used a tool."""
+
+    type: Literal["step"] = "step"
+    tool: ToolName
+    detail: str = Field(description="What it searched for, or the title of what it read.")
+    posts: list[PostRef] = Field(description="The posts it found or read.")
+
+
+class AnswerEvent(BaseModel):
+    type: Literal["answer"] = "answer"
+    text: str = Field(description="Plain text.")
+    posts: list[PostRef] = Field(description="The posts the agent read.")
+
+
+class UsageEvent(BaseModel):
+    type: Literal["usage"] = "usage"
+    steps: int
+    tokens: int
+    seconds: float
+    dollars: float
+
+
+class ErrorEvent(BaseModel):
+    """Comes last, in place of an answer."""
+
+    type: Literal["error"] = "error"
+    reason: Literal["limit", "declined", "unavailable"]
+
+
+Event = ReplayEvent | StepEvent | AnswerEvent | UsageEvent | ErrorEvent
+
+
+class RecordedRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str
+    recorded_at: date
+    events: list[StepEvent | AnswerEvent | UsageEvent]
+
+
+class AgentQuestion(BaseModel):
+    question: NonBlank = Field(max_length=200)
+
+
+class CallProblem(BaseModel):
+    problem: NonBlank = Field(max_length=1200)
+
+
+class CallPlan(BaseModel):
+    """Notes for a call. Nothing is booked, sent or stored."""
+
+    summary: str
+    agenda: list[str]
+    question: str = Field(description="Something to think about before the call.")
+    posts: list[PostRef] = Field(description="Posts about the same problem.")
+    answered_by: PostRef | None = Field(description="A post that may already answer it.")

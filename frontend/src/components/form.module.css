@@ -1,0 +1,49 @@
+.prepare {
+  margin-top: 14px;
+}
+
+.form {
+  margin-top: 22px;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form textarea,
+.form input:not([hidden]) {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
+  resize: vertical;
+}
+
+.form textarea + label,
+.form input + label {
+  margin-top: 14px;
+}
+
+.submit {
+  margin-top: 14px;
+}
+
+.sent {
+  margin-top: 22px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.small {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.found {
+  margin-top: 18px;
+}

@@ -1,0 +1,73 @@
+.column {
+  width: 100%;
+  max-width: 724px;
+  margin: 0 auto;
+  padding: 50px 22px 0;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: 76px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+/* It only takes the focus from the back to top button. */
+.title:focus {
+  outline: none;
+}
+
+.older {
+  padding-top: 90px;
+}
+
+.older h2 {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--ink);
+  font-size: 20px;
+}
+
+.olderPlate {
+  height: min(60vw, 400px);
+}
+
+.older a {
+  display: block;
+  text-decoration: none;
+}
+
+.older strong {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.older a:hover strong {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .column {
+    padding-top: 26px;
+  }
+
+  .title {
+    font-size: clamp(38px, 11.3vw, 60px);
+  }
+
+  .older {
+    padding-top: 56px;
+  }
+
+  .older strong {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 360px) {
+  .column {
+    padding-inline: 16px;
+  }
+}

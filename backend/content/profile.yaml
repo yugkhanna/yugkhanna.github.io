@@ -1,0 +1,38 @@
+# What the home page says about Yug. Text in [square brackets] still needs Yug's own words:
+# it shows on local and preview sites, and is left out of the live one.
+
+name: Yug Khanna
+
+# The summary under the name, one paragraph per item. Not a resume: say it the way you would tell
+# a friend. Links are written [like this](https://example.com), or (/consulting) for a page of this
+# site. A paragraph with any other [brackets] is left out of the live site as a whole.
+about:
+  - >-
+    I build the systems that let AI agents do real engineering work: the agents themselves, the
+    platform and infrastructure they run on, and the knowledge they draw from. Security is part of
+    the design, with guardrails on what agents can see and what data ever reaches a model.
+  - >-
+    Before that, I was a founding engineer twice, both times starting from a blank page. At ODAIA,
+    I helped build [Marketing Intelligence](https://www.odaia.ai/products/marketing-intelligence),
+    a system that learns from millions of signals and decides the next best move for every doctor,
+    then adapts as the world changes, every day. I led its attribution engine, which works out what
+    actually made a difference, and its sequencing engine, which picks the next channel, message
+    and moment. At Lytehouse, I built the entire computer vision system from scratch, with motion
+    and object detection that understood live video as it happened.
+  - >-
+    I love system design, complex systems and pushing what AI can do. This site is one experiment:
+    every post is a layer in the stack, running its own small program. If you’re designing
+    something ambitious with agents, or want a second pair of eyes on it, [let’s work on it
+    together](/consulting).
+
+# Where "Book a 15 min consultation" goes, such as a Cal.com page.
+booking_url: https://cal.com/yug-khanna-yevsib/15min
+
+# The LinkedIn and GitHub addresses come from the 2018 site.
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/yug-khanna-a54163b8/
+  - label: GitHub
+    url: https://github.com/yugkhanna
+  - label: Email
+    url: mailto:yugkhanna1@gmail.com

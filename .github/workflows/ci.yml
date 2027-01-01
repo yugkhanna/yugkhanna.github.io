@@ -2,6 +2,7 @@ name: CI and deploy
 
 on:
   pull_request:
+    branches: [dev]
   push:
     branches: [dev, master]
 
@@ -84,14 +85,22 @@ jobs:
       github.ref == 'refs/heads/dev' ||
       (github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login != 'dependabot[bot]' &&
-      github.base_ref != 'master')
+      github.event.pull_request.user.login != 'dependabot[bot]')
     permissions:
       contents: read
       id-token: write
     uses: ./.github/workflows/deploy.yml
     with:
       target: preview
+
+  announce:
+    name: Announce dev
+    needs: [preview]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/announce.yml
 
   production:
     name: Deploy production

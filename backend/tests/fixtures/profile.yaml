@@ -1,0 +1,10 @@
+name: Test Person
+about:
+  - Summary used by tests only.
+  - Before this I [did something].
+booking_url: https://example.com/book
+links:
+  - label: GitHub
+    url: https://example.com/github
+  - label: Email
+    url: "[address]"

@@ -1,0 +1,38 @@
+/* Always takes its space, so that the button coming and going never moves the page. */
+.dock {
+  position: sticky;
+  bottom: 20px;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: 48px;
+  margin-top: 24px;
+  pointer-events: none;
+}
+
+.button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 1.5px solid var(--background);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--background);
+  pointer-events: auto;
+}
+
+.button svg {
+  width: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+}
+
+/* Beside the text where there is room. */
+@media (min-width: 901px) {
+  .dock {
+    margin-right: -76px;
+  }
+}

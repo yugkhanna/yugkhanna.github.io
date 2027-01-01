@@ -1,0 +1,127 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+}
+
+.main {
+  flex: 1;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  padding-top: 90px;
+  padding-bottom: 44px;
+}
+
+.footer a,
+.footer button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.footer button {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding-top: 12px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .links {
+    gap: 16px;
+  }
+
+  /* On the home page there is no name, so the colours and links take the full width. */
+  .controls:first-child {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .footer {
+    padding-top: 56px;
+    padding-bottom: 28px;
+  }
+
+  .footer button {
+    margin-left: 0;
+  }
+}
+
+/* Room for the name, the colours and three links on the narrowest phones. */
+@media (max-width: 389px) {
+  .header {
+    font-size: 15px;
+  }
+
+  .controls {
+    gap: 2px;
+  }
+
+  .links {
+    gap: 9px;
+  }
+}

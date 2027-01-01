@@ -32,10 +32,7 @@ def parse_post(slug: str, text: str) -> tuple[PostMetadata, Post]:
     body = "\n".join(lines[end + 1 :]).strip()
     post = Post(
         slug=slug,
-        title=metadata.title,
-        summary=metadata.summary,
-        published_at=metadata.published_at,
-        tags=metadata.tags,
+        **metadata.model_dump(exclude={"draft"}),
         reading_minutes=max(1, math.ceil(len(body.split()) / WORDS_PER_MINUTE)),
         body_markdown=body,
     )
@@ -43,7 +40,7 @@ def parse_post(slug: str, text: str) -> tuple[PostMetadata, Post]:
 
 
 def load_posts(posts_dir: Path) -> list[Post]:
-    """Published posts, newest first. Drafts are left out."""
+    """Published posts, newest first. Drafts are always left out."""
     posts = []
     for path in posts_dir.glob("*.md"):
         metadata, post = parse_post(path.stem, path.read_text(encoding="utf-8"))
