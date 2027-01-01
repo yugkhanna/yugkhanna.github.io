@@ -4,8 +4,8 @@ import { AgentRun } from "../components/AgentRun";
 import { Answer } from "../components/Answer";
 import { AskForm } from "../components/AskForm";
 import { BookCall } from "../components/BookCall";
+import bookCall from "../components/BookCall.module.css";
 import { Button } from "../components/Button";
-import { BookButton } from "../components/ContactChoices";
 import { Latest } from "../components/Latest";
 import type { ProfileState } from "../components/Layout";
 import { TextWithLinks } from "../components/TextWithLinks";
@@ -135,7 +135,11 @@ export function HomePage({ features }: { features: Features }) {
               </p>
             ))}
           </div>
-          {profile?.booking_url && <BookButton url={profile.booking_url} />}
+          {profile && (
+            <Link to="/consulting" className={bookCall.button}>
+              Work with me
+            </Link>
+          )}
         </div>
         {isOneColumn && latest}
         <Stack layers={layers} aim={aim} className={styles.stack} />

@@ -93,10 +93,11 @@ def send(message: VisitorMessage, recipient: str) -> None:
             {
                 "from": os.environ.get("MESSAGES_FROM") or DEFAULT_SENDER,
                 "to": recipient,
-                "subject": "New message from your website",
-                "text": f"{message.message}\n\nName: {message.name}\n"
-                f"Email: {message.email or 'not given'}",
-                **({"reply_to": message.email} if message.email else {}),
+                # The address first, because a name can have someone else's address in it.
+                "subject": f"Website message from {message.email} ({message.name})",
+                # Who it is from comes first, where the message itself can't imitate it.
+                "text": f"Name: {message.name}\nEmail: {message.email}\n\n{message.message}",
+                "reply_to": message.email,
             }
         ).encode(),
     )

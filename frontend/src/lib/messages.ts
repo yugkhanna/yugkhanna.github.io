@@ -6,7 +6,6 @@ export const MAX_MESSAGE_LENGTH = 2000;
 export interface VisitorMessage {
   message: string;
   name: string;
-  /** Empty when the visitor doesn't want a reply. */
   email: string;
   /** A trap for bots. People leave it empty. */
   website: string;

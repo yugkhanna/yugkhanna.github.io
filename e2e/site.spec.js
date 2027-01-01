@@ -232,3 +232,83 @@ for (const width of [320, 361, 375, 390, 768, 1101, 1920])
       expect(cutOff, path).toEqual([]);
     }
   });
+
+test("the first button on the home page leads to Consulting", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Work with me" }).click();
+  await expect(page).toHaveURL("/consulting");
+});
+
+test("a message needs a name, a real address and words", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const address = `zoe.${"long".repeat(12)}@example.com`;
+  // The test site has no address and no key, so these stand in for them.
+  await page.route("**/api/profile", (route) =>
+    route.fulfill({
+      json: {
+        name: "Test Person",
+        about: [],
+        booking_url: null,
+        links: [{ label: "Email", url: "mailto:owner@example.com" }],
+      },
+    }),
+  );
+  await page.route("**/api/features", (route) =>
+    route.fulfill({ json: { agent: false, call_prep: false, messages: true } }),
+  );
+  const sent = [];
+  await page.route("**/api/messages", (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Send a message" }).click();
+  const name = page.getByLabel("Your name");
+  const email = page.getByLabel("Your email");
+  const message = page.getByLabel("What’s on your mind?");
+  const send = page.getByRole("button", { name: "Send", exact: true });
+  const isValid = (field) => field.evaluate((input) => input.checkValidity());
+
+  await message.fill("Hello");
+  await send.click();
+  for (const [field, bad, good] of [
+    [name, ["", " ", "."], "Zoë"],
+    [
+      email,
+      [
+        "",
+        "zoe",
+        "zoe@example",
+        "zoe@example..com",
+        "zoe@example.c",
+        "zoe..z@example.com",
+        "zoe@-example.com",
+      ],
+      address,
+    ],
+  ]) {
+    for (const text of bad) {
+      await field.fill(text);
+      expect(await isValid(field), `"${text}"`).toBe(false);
+      await send.click();
+    }
+    await field.fill(good);
+    expect(await isValid(field)).toBe(true);
+  }
+  // Copied addresses can bring characters that nobody can see.
+  await email.fill(`\u200b${address}`);
+  expect(await isValid(email)).toBe(true);
+  expect(sent).toEqual([]);
+  await send.click();
+  const replies = page.getByText(`Replies will go to ${address}.`);
+  await expect(replies).toBeVisible();
+  const { x, width } = await replies.boundingBox();
+  expect(x + width).toBeLessThanOrEqual(320);
+  expect(sent).toEqual([
+    { message: "Hello", name: "Zoë", email: address, website: "" },
+  ]);
+  await page.getByRole("button", { name: "Write another message" }).click();
+  await expect(name).toBeFocused();
+});
