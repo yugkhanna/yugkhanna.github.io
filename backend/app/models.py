@@ -162,6 +162,11 @@ def _is_all_visible(text: str) -> str:
     return text
 
 
+# Parts of an address. Dots separate words, and a domain's words can't start or end with a hyphen.
+_WORD = r"[^\s@<>,;.]"
+_EDGE = r"[^\s@<>,;.\-]"
+
+
 class VisitorMessage(BaseModel):
     """Yug has to be able to tell who wrote, and to reply. MessageForm.tsx asks for the same."""
 
@@ -172,7 +177,8 @@ class VisitorMessage(BaseModel):
     email: Annotated[NonBlank, BeforeValidator(_clean_address), AfterValidator(_is_all_visible)] = (
         Field(
             max_length=254,
-            pattern=r"^[^\s@<>,;]+@([^\s@<>,;.]+\.)+[^\s@<>,;.]{2,}$",
+            pattern=rf"^{_WORD}+(\.{_WORD}+)*"
+            rf"@({_EDGE}({_WORD}*{_EDGE})?\.)+{_EDGE}{_WORD}*{_EDGE}$",
             description="Where to send a reply.",
         )
     )

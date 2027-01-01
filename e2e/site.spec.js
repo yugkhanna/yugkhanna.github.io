@@ -277,7 +277,15 @@ test("a message needs a name, a real address and words", async ({ page }) => {
     [name, ["", " ", "."], "Zoë"],
     [
       email,
-      ["", "zoe", "zoe@example", "zoe@example..com", "zoe@example.c"],
+      [
+        "",
+        "zoe",
+        "zoe@example",
+        "zoe@example..com",
+        "zoe@example.c",
+        "zoe..z@example.com",
+        "zoe@-example.com",
+      ],
       address,
     ],
   ]) {
@@ -298,4 +306,6 @@ test("a message needs a name, a real address and words", async ({ page }) => {
   expect(sent).toEqual([
     { message: "Hello", name: "Zoë", email: address, website: "" },
   ]);
+  await page.getByRole("button", { name: "Write another message" }).click();
+  await expect(name).toBeFocused();
 });

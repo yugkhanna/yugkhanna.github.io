@@ -84,6 +84,8 @@ export function MessageForm({ email, canSend }: Props) {
                 id={`${id}-name`}
                 name="name"
                 autoComplete="name"
+                // "Write another message" disappears, so the keyboard continues here.
+                autoFocus={sentFrom !== ""}
                 required
                 maxLength={80}
                 pattern=".*\p{L}.*"
@@ -98,7 +100,7 @@ export function MessageForm({ email, canSend }: Props) {
                 autoComplete="email"
                 required
                 maxLength={254}
-                pattern="[^\s@<>,;]+@([^\s@<>,;.]+\.)+[^\s@<>,;.]{2,}"
+                pattern="[^\s@<>,;.]+(\.[^\s@<>,;.]+)*@([^\s@<>,;.\-]([^\s@<>,;.]*[^\s@<>,;.\-])?\.)+[^\s@<>,;.\-][^\s@<>,;.]*[^\s@<>,;.\-]"
                 title="An address like name@example.com"
                 readOnly={status === "sending"}
               />
