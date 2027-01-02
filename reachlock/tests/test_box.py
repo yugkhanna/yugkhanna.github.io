@@ -390,13 +390,16 @@ attempt("owner's rights from the start")(lambda: os.open("new", os.O_CREAT | os.
 attempt("owner's rights without a name")(
     lambda: os.open(".", os.O_TMPFILE | os.O_RDWR, 0o4755)
 )
+# Not what it opens for itself: libffi keeps its own library open.
 attempt("open files")(
     lambda: [
         to
         for x in os.listdir("/proc/self/fd")
         if int(x) > 2
         and os.path.exists(f"/proc/self/fd/{x}")
-        and not (to := os.readlink(f"/proc/self/fd/{x}")).startswith(("/proc/", __file__, "PYTHON"))
+        and not (to := os.readlink(f"/proc/self/fd/{x}")).startswith(
+            ("/proc/", "/usr/lib/", __file__, "PYTHON")
+        )
     ]
 )
 json.dump(found, open("found", "w"))
