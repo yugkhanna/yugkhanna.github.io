@@ -79,6 +79,8 @@ jobs:
           node-version: 24
       - run: uv audit --locked --preview-features audit-command
         working-directory: backend
+      - run: uv audit --locked --preview-features audit-command
+        working-directory: reachlock
       - run: npm audit --package-lock-only --audit-level=moderate
         working-directory: frontend
       - run: npm audit --package-lock-only --audit-level=moderate

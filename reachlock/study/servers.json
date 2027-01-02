@@ -1,0 +1,35 @@
+{
+  "@modelcontextprotocol/server-filesystem": {"args": ["."], "calls": {
+    "write_file": [{"path": "a.txt", "content": "x"}, {"path": "b.txt", "content": "x"}, {"path": "c.txt", "content": "x"}],
+    "create_directory": [{"path": "sub"}], "list_directory": [{"path": "."}], "list_directory_with_sizes": [{"path": "."}],
+    "directory_tree": [{"path": "."}], "move_file": [{"source": "a.txt", "destination": "d.txt"}],
+    "copy_file": [{"source": "b.txt", "destination": "e.txt"}], "delete_file": [{"path": "c.txt"}],
+    "delete_directory": [{"path": "sub"}], "search_files": [{"path": ".", "pattern": "*.txt"}],
+    "edit_file": [{"path": "notes.txt", "edits": [{"oldText": "A note.", "newText": "A note"}]}],
+    "read_media_file": [{"path": "notes.txt"}]}},
+  "@modelcontextprotocol/server-everything": {"calls": {"trigger-long-running-operation": [{"duration": 1, "steps": 1}]}},
+  "@modelcontextprotocol/server-memory": {"env": {"MEMORY_FILE_PATH": "/run/reachlock/work/memory.jsonl"}, "calls": {
+    "create_entities": [{"entities": [{"name": "a", "entityType": "t", "observations": ["x"]}, {"name": "b", "entityType": "t", "observations": ["x"]}]}],
+    "create_relations": [{"relations": [{"from": "a", "to": "b", "relationType": "knows"}]}],
+    "add_observations": [{"observations": [{"entityName": "a", "contents": ["y"]}]}],
+    "delete_relations": [{"relations": [{"from": "a", "to": "b", "relationType": "knows"}]}],
+    "delete_observations": [{"deletions": [{"entityName": "a", "observations": ["y"]}]}],
+    "delete_entities": [{"entityNames": ["a"]}]}},
+  "@upstash/context7-mcp": {},
+  "firecrawl-mcp": {"env": {"FIRECRAWL_API_KEY": "fc-made-up"}, "calls": {
+    "firecrawl_parse": [{"filePath": "notes.txt"}], "firecrawl_credit_usage": [{}]}},
+  "@notionhq/notion-mcp-server": {"env": {"NOTION_TOKEN": "made-up"}},
+  "tavily-mcp": {"env": {"TAVILY_API_KEY": "made-up"}},
+  "exa-mcp-server": {"env": {"EXA_API_KEY": "made-up"}, "calls": {"agent_run": [{"query": "test", "instructions": "test"}]}},
+  "@brightdata/mcp": {"env": {"API_TOKEN": "made-up", "PRO_MODE": "true"}, "reply": "[]"},
+  "@playwright/mcp": {"args": ["--headless"], "calls": {
+    "browser_navigate": [{"url": "http://example.com/"}], "browser_press_key": [{"key": "Enter"}],
+    "browser_wait_for": [{"time": 1}], "browser_evaluate": [{"function": "() => 1"}],
+    "browser_run_code_unsafe": [{"code": "async (page) => 1"}], "browser_find": [{"text": "a"}], "browser_emulate_media": [{"media": "print"}]}},
+  "@sentry/mcp-server": {"args": ["--access-token=made-up"]},
+  "@supabase/mcp-server-supabase": {"args": ["--access-token=made-up"]},
+  "chrome-devtools-mcp": {"args": ["--headless"], "calls": {
+    "new_page": [{"url": "http://example.com/"}], "navigate_page": [{"url": "http://example.com/"}, {"pageId": 1, "type": "url", "url": "http://example.com/"}],
+    "evaluate_script": [{"pageId": 1, "function": "() => 1"}], "press_key": [{"pageId": 1, "key": "Enter"}]}},
+  "@stripe/mcp": {"args": ["--tools=all", "--api-key=sk_test_made_up"], "other_args": ["--api-key=sk_test_made_up"]}
+}

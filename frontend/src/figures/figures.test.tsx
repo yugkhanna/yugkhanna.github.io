@@ -6,6 +6,7 @@ import type { WebMcpTool } from "../webmcp/types";
 import { parseFigure } from "./Figure";
 import { scorePosts } from "./FallingQuestion";
 import { figures } from "./index";
+import { servers, totals } from "./reach";
 
 const posts = import.meta.glob<string>("../../../backend/content/posts/*.md", {
   query: "?raw",
@@ -26,7 +27,11 @@ describe("figures in Markdown", () => {
     expect(screen.getByText("A caption.").tagName).toBe("FIGCAPTION");
     const figure = document.querySelector("figure");
     await waitFor(() => {
-      expect(figure?.querySelector("canvas, svg, img, i")).toBeTruthy();
+      expect(
+        figure?.querySelector(
+          "canvas, svg, img, i, input, button, table, strong",
+        ),
+      ).toBeTruthy();
     });
   });
 
@@ -119,5 +124,96 @@ describe("the experiment", () => {
     await expect(
       tool?.execute({ plates: 3, method: "constructor" }),
     ).rejects.toThrow("method must be");
+  });
+});
+
+describe("the update recordings", () => {
+  // Strangers chose these names, and the agent tool hands them to visitors' agents.
+  it("holds names and paths only, never sentences", () => {
+    for (const { releases } of servers)
+      for (const { powers, update } of releases) {
+        for (const tool of [
+          ...(update?.added ?? []),
+          ...(update?.removed ?? []),
+          ...(update?.reworded ?? []),
+        ])
+          expect(tool).toMatch(/^[\w.-]{1,64}$/);
+        for (const power of powers)
+          expect(power).toMatch(
+            /^((host|read|write|run) [\w./~*@+-]{1,100}|run a browser|run its own (command|code\/[\w./~*@+-]{1,100})|write its own code|(read|write) \/proc of other programs)$/,
+          );
+      }
+  });
+
+  it("lights only the updates that reached for something new", async () => {
+    show("quiet-alarm");
+    const quiet = await screen.findByText(/^\d+ of \d+ updates$/);
+    const fresh = servers.flatMap(({ releases }) =>
+      releases.filter(({ update }) => update && update.fresh.length > 0),
+    );
+    expect(quiet).toHaveTextContent(
+      `${String(fresh.length)} of ${String(totals.updates)} updates`,
+    );
+    expect(fresh).toHaveLength(totals.powers);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Did any file change?" }),
+    );
+    expect(quiet).toHaveTextContent(
+      `${String(totals.files)} of ${String(totals.updates)} updates`,
+    );
+  });
+
+  it("lets an agent look up an update, and shows it to the reader", async () => {
+    const registerTool = vi.fn((tool: WebMcpTool) => {
+      void tool;
+      return Promise.resolve();
+    });
+    document.modelContext = { registerTool };
+    show("open-the-box");
+    await waitFor(() => {
+      expect(registerTool).toHaveBeenCalled();
+    });
+    Element.prototype.scrollIntoView = vi.fn();
+    const tool = registerTool.mock.calls[0]?.[0];
+    const server = "@upstash/context7-mcp";
+    const list = JSON.parse((await tool?.execute({ server })) ?? "") as {
+      versions: string[];
+    };
+    expect(list.versions).toContain("4.9.16");
+    const answer = JSON.parse(
+      (await tool?.execute({ server, version: "4.9.16" })) ?? "",
+    ) as object;
+    expect(answer).toMatchObject({
+      new_powers: ["read ~/.config/context7"],
+      tools_added: [],
+    });
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Look in ~/.config/context7 (new)",
+    );
+    await expect(tool?.execute({ server: "toString" })).rejects.toThrow(
+      "server must be",
+    );
+    await expect(tool?.execute({ server, version: "0" })).rejects.toThrow(
+      "version must be one of",
+    );
+  });
+
+  it("scores a reviewer who lets everything in", async () => {
+    show("play-the-reviewer");
+    for (let round = 0; round < 7; round++)
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Let it in" }),
+      );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "You let 3 of the 3 new reaches through, and stopped 0 updates for nothing.",
+    );
+  });
+
+  it("shows what our lock missed", async () => {
+    show("who-stopped-what");
+    const words = await screen.findByRole("row", {
+      name: /Only the description/,
+    });
+    expect(words).toHaveTextContent("Gets through");
   });
 });
