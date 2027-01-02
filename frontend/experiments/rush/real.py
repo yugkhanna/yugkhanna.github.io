@@ -11,6 +11,7 @@ import argparse
 import heapq
 import http.client
 import json
+import os
 import random
 import threading
 import time
@@ -170,6 +171,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8100)
     parser.add_argument("--out", type=Path, required=True)
     o = parser.parse_args()
+    o.out.parent.mkdir(parents=True, exist_ok=True)
     before, during, after = (float(x) for x in o.phases.split(","))
     end = before + during + after
     plan = random.Random(o.seed)
@@ -206,14 +208,14 @@ def main() -> None:
             body |= {"temperature": 0, "ignore_eos": True}
             try:
                 link = http.client.HTTPConnection("localhost", o.port, timeout=3600)
-                link.request(
-                    "POST", "/v1/completions", json.dumps(body), {"content-type": "application/json"}
-                )
+                headers = {"content-type": "application/json"}
+                link.request("POST", "/v1/completions", json.dumps(body), headers)
                 usage = json.load(link.getresponse())["usage"]
                 link.close()
             except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
+                # A lost agent would keep its place for ever, so the run counts for nothing.
                 print("request failed", error, flush=True)
-                return
+                os._exit(1)
             kept = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
             with lock:
                 steps.append(
@@ -222,9 +224,9 @@ def main() -> None:
                 )
             text += [r.randrange(100, 40000) for _ in range(STEP_TOKENS)]
             if step < STEPS - 1 and entrance.must_leave(team):
-                back = now()
+                entry["sent_back"] = now()
                 entrance.enter(team)
-                entry["again"] = entry.get("again", 0.0) + now() - back
+                entry["again"] = entry.get("again", 0.0) + now() - entry.pop("sent_back")
             # Most tools are quick. Some take a while.
             quick = r.random() < 0.7
             time.sleep(

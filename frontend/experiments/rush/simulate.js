@@ -1,4 +1,4 @@
-/** Runs every rule against every cheat, and writes the article's numbers to results.json. */
+/** Runs every rule against every cheat, and writes the article's numbers to simulated.json. */
 import { writeFileSync } from "node:fs";
 import process from "node:process";
 import { RUSH, simulate } from "../../src/figures/rush/simulate.ts";

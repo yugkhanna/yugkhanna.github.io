@@ -34,7 +34,10 @@ def summary(file: Path) -> dict[str, object]:
         late = [x for x in run["agents"] if members(x["team"]) and x["arrived"] >= before]
         # Whoever is still at the entrance has waited as well.
         waited = [
-            (x["entered"] if x["entered"] >= 0 else end) - x["arrived"] + x.get("again", 0)
+            (x["entered"] if x["entered"] >= 0 else end)
+            - x["arrived"]
+            + x.get("again", 0)
+            + (end - x["sent_back"] if "sent_back" in x else 0)
             for x in late
         ]
         waits[group] = round(statistics.mean(waited), 1) if waited else None
@@ -44,7 +47,8 @@ def summary(file: Path) -> dict[str, object]:
 
 def main() -> None:
     runs = [summary(x) for x in sorted(Path(sys.argv[1]).glob("*.json"))]
-    Path(__file__).with_name("measured.json").write_text(json.dumps({"runs": runs}, indent=1) + "\n")
+    words = json.dumps({"runs": runs}, indent=1) + "\n"
+    Path(__file__).with_name("measured.json").write_text(words)
     for run in runs:
         print(run["rule"], run["cheats"], run["seed"], run["waits"])
         print("  ", *(f"{m['seconds']}/{m['kept']}/{m['steps']}" for m in run["minutes"]))
