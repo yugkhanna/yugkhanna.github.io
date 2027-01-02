@@ -14,6 +14,7 @@ export type ProgramName =
   | "life"
   | "python"
   | "reach"
+  | "rush"
   | "small"
   | "sort"
   | "test"

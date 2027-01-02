@@ -117,3 +117,23 @@ test("an agent can look up an update, and the reader sees the same one", async (
   expect(answer.new_powers).toEqual(["host ai.stripe.com"]);
   await expect(page.getByText("Contact ai.stripe.com (new)")).toBeVisible();
 });
+
+test("the rush runs in the browser, for a reader and for an agent", async ({
+  page,
+}) => {
+  await offerTools(page);
+  await page.goto("/blog/older-post");
+  const game = page.locator('[data-figure="run-a-team"]');
+  await game.getByRole("button", { name: "Keep my places" }).click();
+  await game.getByRole("button", { name: "Start the rush" }).click();
+  await expect(game.getByRole("status")).toContainText("It paid.");
+
+  const answer = await callTool(page, "play_rush", {
+    rule: "pay",
+    strategy: "fake",
+  });
+  expect(answer.your_wait_seconds).toBeGreaterThan(
+    answer.your_wait_if_fair_seconds,
+  );
+  await expect(game.getByRole("status")).toContainText("It backfired.");
+});

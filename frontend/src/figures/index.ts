@@ -28,4 +28,20 @@ export const figures: Record<string, ComponentType> = {
   "who-stopped-what": lazy(() => import("./WhoStoppedWhat")),
   "woke-up": lazy(() => import("./WokeUp")),
   "approval-rule": lazy(() => import("./ApprovalRule")),
+  "no-comeback": lazy(() => import("./rush/NoComeback")),
+  "the-loop": lazy(() => import("./rush/TheLoop")),
+  "four-promises": lazy(async () => ({
+    default: (await import("./rush/Waits")).FourPromises,
+  })),
+  "still-here": lazy(async () => ({
+    default: (await import("./rush/Waits")).StillHere,
+  })),
+  "run-a-team": lazy(() => import("./rush/RunATeam")),
+  "which-rule": lazy(async () => ({
+    default: (await import("./rush/Waits")).WhichRule,
+  })),
+  "simulated-and-real": lazy(async () => ({
+    default: (await import("./rush/Waits")).SimAndReal,
+  })),
+  "rush-checklist": lazy(() => import("./rush/RushChecklist")),
 };

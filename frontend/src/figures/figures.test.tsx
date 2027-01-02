@@ -7,6 +7,8 @@ import { parseFigure } from "./Figure";
 import { scorePosts } from "./FallingQuestion";
 import { figures } from "./index";
 import { servers, totals } from "./reach";
+import { playRush } from "./rush/RunATeam";
+import { type Rule, simulate } from "./rush/simulate";
 
 const posts = import.meta.glob<string>("../../../backend/content/posts/*.md", {
   query: "?raw",
@@ -215,5 +217,44 @@ describe("the update recordings", () => {
       name: /Only the description/,
     });
     expect(words).toHaveTextContent("Gets through");
+  });
+});
+
+describe("the rush", () => {
+  it("runs the same way every time", () => {
+    const rush = () => simulate({ rule: "pay", teams: ["fake"], seed: 7 });
+    expect(rush()).toEqual(rush());
+  });
+
+  it("only recovers with a line at the entrance", () => {
+    const last = (rule: Rule) => simulate({ rule }).minutes.at(-1)?.seconds;
+    expect(last("none")).toBeGreaterThan(100);
+    expect(last("line")).toBeLessThan(5);
+  });
+
+  it("makes keeping places pay under a plain line, and cost under the meter", () => {
+    const line = playRush("line", "fake");
+    expect(line.you).toBeLessThan(line.fair / 2);
+    const pay = playRush("pay", "fake");
+    expect(pay.you).toBeGreaterThan(pay.fair);
+  });
+
+  it("turns down an agent's made-up rules", async () => {
+    const registerTool = vi.fn((tool: WebMcpTool) => {
+      void tool;
+      return Promise.resolve();
+    });
+    document.modelContext = { registerTool };
+    show("run-a-team");
+    await waitFor(() => {
+      expect(registerTool).toHaveBeenCalled();
+    });
+    const tool = registerTool.mock.calls[0]?.[0];
+    await expect(
+      tool?.execute({ rule: "toString", strategy: "keep" }),
+    ).rejects.toThrow("rule must be");
+    await expect(
+      tool?.execute({ rule: "line", strategy: "steal" }),
+    ).rejects.toThrow("strategy must be");
   });
 });
