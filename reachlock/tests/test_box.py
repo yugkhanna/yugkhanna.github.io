@@ -421,6 +421,7 @@ def test_a_held_tool_that_attacks_the_box(tmp_path: Path, work: Path, home: Path
         *QUIET_FILES,
         "/sys/devices",
         "/dev",
+        os.path.realpath("/etc/resolv.conf"),
         "/var/tmp",
         str(tmp_path),
         PYTHON,

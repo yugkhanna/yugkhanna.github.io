@@ -40,6 +40,9 @@ SYSTEM = (
 # is listed instead.
 QUIET = re.compile(
     r"/etc/(python3[.\d]*/sitecustomize\.py|host\.conf|hosts|netsvc\.conf|nsswitch\.conf|resolv\.conf|svc\.conf|gai\.conf)$"
+    # Where /etc/resolv.conf leads on many systems, and what Ubuntu's OpenSSL looks at.
+    r"|/run/(systemd/resolve/(stub-)?resolv|(NetworkManager|resolvconf)/resolv)\.conf$"
+    r"|/etc/ubuntu-fips$"
     r"|/usr/(local/)?(bin/)?(python3[^/]*\._pth|pyvenv\.cfg|pybuilddir\.txt)$|/run/nscd/"
 )
 # Who uses a computer, what it holds in memory and what its keyboard types is nobody's business.

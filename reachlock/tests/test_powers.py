@@ -371,3 +371,10 @@ def test_a_schema_cannot_ask_for_too_much() -> None:
 def test_a_path_that_only_looks_like_the_running_program_is_listed() -> None:
     assert _lines('7 execve("/proc/self/exe", ["x"], 0x1) = 0') == set()
     assert _lines('7 execve("/proc/self/cwd/../exe", ["x"], 0x1) = 0') != set()
+
+
+def test_looking_up_names_says_nothing_about_a_tool() -> None:
+    for path in ("/run/systemd/resolve/stub-resolv.conf", "/run/NetworkManager/resolv.conf"):
+        assert name_path(path, HOME, []) is None
+        assert name_path(path, HOME, [], writes=True) == path
+    assert name_path("/run/systemd/resolve/other", HOME, []) == "/run/systemd/resolve/other"
