@@ -1,0 +1,26 @@
+[project]
+name = "reachlock"
+version = "0.1.0"
+description = "Lock what an agent's tools can reach, instead of what their files say"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["mypy>=2.5", "pytest>=9.2", "ruff>=0.17"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["reachlock", "tests", "study"]

@@ -1,0 +1,345 @@
+/* A wall of updates: one row per server, one tile per update. */
+.wall {
+  display: grid;
+  gap: 6px;
+  margin-block: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+
+.tile {
+  height: 26px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.lit {
+  border-color: var(--topic-0);
+  background: var(--topic-0);
+}
+
+.count {
+  margin-top: 14px;
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+figure ul.list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The box */
+.outer {
+  margin-block: 16px;
+  padding: 14px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+}
+
+.outerTitle {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.room {
+  min-height: 7.6em;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    opacity 0.3s;
+}
+
+.room strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.room span {
+  display: block;
+  font-size: 15px;
+}
+
+.room:not(.on) {
+  opacity: 0.6;
+}
+
+.on {
+  border-color: var(--topic-0);
+  background: var(--surface);
+}
+
+.slip {
+  margin-top: 12px;
+}
+
+.slip code {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* A card for one update */
+.card {
+  margin-block: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.card p + p,
+.card ul + p {
+  margin-top: 8px;
+}
+
+figure ul.powers {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card .powers li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.powers li::before {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.3em;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  content: "";
+}
+
+.powers .fresh::before {
+  border-color: var(--topic-0);
+  background: var(--topic-0);
+}
+
+.fresh {
+  font-weight: 600;
+}
+
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.choose select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+/* Who stopped what */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.table :is(th, td) {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1.5px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody th {
+  min-width: 11em;
+  font-weight: 400;
+}
+
+.table td {
+  min-width: 6.2em;
+}
+
+.table i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border: 1.5px solid var(--muted);
+  border-radius: 2px;
+}
+
+.table .right {
+  border-color: var(--topic-2);
+  background: var(--topic-2);
+}
+
+/* Two runs side by side */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-block: 16px;
+}
+
+.run {
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+
+figure .run ol {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+figure .run li {
+  min-height: 3em;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--line);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.run .later {
+  visibility: hidden;
+}
+
+.run .bad {
+  border-color: var(--topic-0);
+  font-weight: 600;
+}
+
+.run .good {
+  border-color: var(--topic-2);
+  font-weight: 600;
+}
+
+/* The approval rule */
+figure ol.rule {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+figure .rule > li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+
+.rule > li > strong {
+  grid-column: 1 / -1;
+}
+
+.rule b {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .tile {
+    height: 20px;
+  }
+
+  .rooms {
+    grid-template-columns: 1fr;
+  }
+
+  .room {
+    min-height: 0;
+  }
+
+  .pair {
+    gap: 8px;
+  }
+
+  .run {
+    padding: 10px;
+  }
+
+  /* Each row's name goes on its own line, so that every column fits. */
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .table thead th:first-child {
+    display: none;
+  }
+
+  .table tbody th {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+    font-weight: 600;
+  }
+
+  .table :is(th, td) {
+    min-width: 0;
+    padding-right: 6px;
+    border-bottom: 0;
+    font-size: 14px;
+  }
+}

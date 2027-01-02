@@ -26,6 +26,7 @@
         "required_status_checks": [
           { "context": "Backend", "integration_id": 15368 },
           { "context": "Frontend", "integration_id": 15368 },
+          { "context": "Reachlock", "integration_id": 15368 },
           { "context": "End to end", "integration_id": 15368 },
           { "context": "Secret scan", "integration_id": 15368 },
           { "context": "CodeQL (python)", "integration_id": 15368 },

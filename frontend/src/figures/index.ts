@@ -16,4 +16,16 @@ export const figures: Record<string, ComponentType> = {
   "one-frame": lazy(() => import("./OneFrame")),
   "cost-chart": lazy(() => import("./CostChart")),
   "whole-stack": lazy(() => import("./WholeStack")),
+  "every-alarm": lazy(async () => ({
+    default: (await import("./UpdateWall")).EveryAlarm,
+  })),
+  "quiet-alarm": lazy(async () => ({
+    default: (await import("./UpdateWall")).QuietAlarm,
+  })),
+  "glass-box": lazy(() => import("./GlassBox")),
+  "open-the-box": lazy(() => import("./OpenTheBox")),
+  "play-the-reviewer": lazy(() => import("./PlayTheReviewer")),
+  "who-stopped-what": lazy(() => import("./WhoStoppedWhat")),
+  "woke-up": lazy(() => import("./WokeUp")),
+  "approval-rule": lazy(() => import("./ApprovalRule")),
 };

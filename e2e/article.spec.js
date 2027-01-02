@@ -9,6 +9,18 @@ const countColours = (canvas) =>
     return new Set(new Uint32Array(data.buffer)).size;
   });
 
+/** Stands in for a browser with WebMCP, and keeps the tools that the page offers. */
+const offerTools = (page) =>
+  page.addInitScript(() => {
+    window.tools = new Map();
+    document.modelContext = {
+      registerTool: (tool, { signal }) => {
+        window.tools.set(tool.name, tool);
+        signal.addEventListener("abort", () => window.tools.delete(tool.name));
+        return Promise.resolve();
+      },
+    };
+  });
 /** Test machines have no graphics card, so the processor draws every plate. */
 const slow = { timeout: 15_000 };
 
@@ -52,16 +64,7 @@ test("the experiment runs in an article and hands the site its surface back", as
 test("an agent can run the experiment on that article only", async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    window.tools = new Map();
-    document.modelContext = {
-      registerTool: (tool, { signal }) => {
-        window.tools.set(tool.name, tool);
-        signal.addEventListener("abort", () => window.tools.delete(tool.name));
-        return Promise.resolve();
-      },
-    };
-  });
+  await offerTools(page);
   const hasTool = () =>
     page.evaluate(() => window.tools.has("run_plate_experiment"));
   await page.goto("/blog/newer-post");
@@ -88,4 +91,29 @@ test("an agent can run the experiment on that article only", async ({
   });
   expect(stopped).toBe("stopped");
   await expect.poll(hasTool).toBe(false);
+});
+
+const callTool = async (page, name, input) => {
+  await expect
+    .poll(() => page.evaluate((tool) => window.tools.has(tool), name))
+    .toBe(true);
+  return JSON.parse(
+    await page.evaluate(
+      ([tool, given]) => window.tools.get(tool).execute(given),
+      [name, input],
+    ),
+  );
+};
+
+test("an agent can look up an update, and the reader sees the same one", async ({
+  page,
+}) => {
+  await offerTools(page);
+  await page.goto("/blog/older-post");
+  const answer = await callTool(page, "inspect_update", {
+    server: "@stripe/mcp",
+    version: "0.2.3",
+  });
+  expect(answer.new_powers).toEqual(["host ai.stripe.com"]);
+  await expect(page.getByText("Contact ai.stripe.com (new)")).toBeVisible();
 });

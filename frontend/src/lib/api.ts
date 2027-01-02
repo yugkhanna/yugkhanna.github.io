@@ -13,6 +13,7 @@ export type ProgramName =
   | "lamps"
   | "life"
   | "python"
+  | "reach"
   | "small"
   | "sort"
   | "test"

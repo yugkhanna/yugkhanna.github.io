@@ -8,3 +8,8 @@ program: cache
 tags: [python]
 ---
 Older body.
+
+```figure
+open-the-box
+The recordings.
+```

@@ -48,6 +48,20 @@ describe("programs", () => {
     expect(weights[2]).toBeGreaterThan(weights[1] ?? 1);
   });
 
+  it("opens a door that is not on the list, unless the tool is held", () => {
+    const statuses = (mode: number) => {
+      const simulation = new Simulation("reach");
+      simulation.setMode(mode);
+      return Array.from({ length: 320 }, () => {
+        simulation.advance(1);
+        return simulation.getStatus();
+      });
+    };
+    expect(statuses(0)).toContain("Update 5: a new door, opened");
+    expect(statuses(1)).toContain("Update 5: a new door, held shut");
+    expect(statuses(1)).toContain("Update 4: nothing new");
+  });
+
   it("puts out a lamp for every one past the limit, unless they share", () => {
     const darkCounts = (mode: number) => {
       const simulation = new Simulation("lamps");
