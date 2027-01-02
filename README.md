@@ -16,6 +16,7 @@ Stack: every blog post is a plate that runs a small program about its idea, and 
 | `backend/app/agent/`   | The AI: the agent behind "Ask the stack", and the call notes        |
 | `backend/content/`     | Posts and the home page's words. [How to change them](backend/content/README.md) |
 | `frontend/experiments/` | Tests behind an article's numbers, and their results              |
+| `reachlock/`           | A lock for what an agent's tools can reach, from an article. [How it works](reachlock/README.md) |
 | `e2e/`                 | Browser tests that run the front end and back end together          |
 | `vercel.json`          | Sends `/api/` to the back end and everything else to the front end  |
 

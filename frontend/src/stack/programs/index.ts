@@ -10,6 +10,8 @@ import { evaluation } from "./eval";
 import { lamps } from "./lamps";
 import { life } from "./life";
 import { python } from "./python";
+import { reach } from "./reach";
+import { rush } from "./rush";
 import { small } from "./small";
 import { sort } from "./sort";
 import { test } from "./test";
@@ -52,6 +54,8 @@ export const programs: Record<ProgramName, Program> = {
   lamps,
   life,
   python,
+  reach,
+  rush,
   small,
   sort,
   test,

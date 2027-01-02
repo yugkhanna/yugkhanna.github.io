@@ -1,0 +1,128 @@
+.groups {
+  display: grid;
+  gap: 16px;
+}
+
+.groups h4 {
+  margin: 0 0 4px;
+  font-size: inherit;
+}
+
+.bars {
+  display: grid;
+  gap: 5px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.stacked {
+  display: grid;
+  gap: 28px;
+}
+
+.bar span:last-child {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar i {
+  flex: none;
+  height: 20px;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--topic-1);
+  transition: width 0.4s;
+}
+
+.bar .cheat {
+  background: var(--topic-0);
+}
+
+.bar .good {
+  background: var(--topic-2);
+}
+
+.loop {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-block: 16px;
+}
+
+.loop > div {
+  position: relative;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.loop > div:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  width: 8px;
+  height: 1.5px;
+  background: var(--ink);
+  content: "";
+}
+
+.loop .now {
+  border-color: var(--topic-0);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.again {
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.choices {
+  display: grid;
+  gap: 12px;
+}
+
+.choices p {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.result {
+  min-height: 10em;
+  margin-top: 18px;
+}
+
+.said {
+  min-height: 3em;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .loop {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .loop > div::after {
+    display: none;
+  }
+
+  .bar {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .result {
+    min-height: 13em;
+  }
+}

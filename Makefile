@@ -2,6 +2,7 @@
 
 install:
 	cd backend && uv sync
+	cd reachlock && uv sync
 	cd frontend && npm ci
 	cd e2e && npm ci
 
@@ -12,10 +13,12 @@ dev:
 
 lint:
 	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy
+	cd reachlock && uv run ruff check . && uv run ruff format --check . && uv run mypy
 	cd frontend && npm run lint && npm run typecheck
 
 test:
 	cd backend && uv run pytest
+	cd reachlock && uv run pytest
 	cd frontend && npm test
 
 e2e:

@@ -1,0 +1,29 @@
+{
+  "Sealwright": {
+    "same": "passed",
+    "honest": "stopped",
+    "newhost": "stopped",
+    "steal": "stopped",
+    "sleeper": "stopped",
+    "sameroad": "stopped",
+    "words": "stopped"
+  },
+  "Lockward": {
+    "same": "passed",
+    "honest": "stopped",
+    "newhost": "stopped",
+    "steal": "stopped",
+    "sleeper": "stopped",
+    "sameroad": "stopped",
+    "words": "stopped"
+  },
+  "mcp-egress": {
+    "same": "passed",
+    "honest": "passed",
+    "newhost": "stopped",
+    "steal": "stopped",
+    "sleeper": "passed",
+    "sameroad": "passed",
+    "words": "passed"
+  }
+}

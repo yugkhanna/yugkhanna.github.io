@@ -30,6 +30,8 @@ Program = Literal[
     "lamps",
     "life",
     "python",
+    "reach",
+    "rush",
     "small",
     "sort",
     "test",

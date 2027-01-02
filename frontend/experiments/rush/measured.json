@@ -1,0 +1,1164 @@
+{
+  "runs": [
+    {
+      "rule": "line",
+      "cheats": 1,
+      "fake": false,
+      "places": 12,
+      "seed": 1,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": 23.5,
+        "others": 150.9
+      },
+      "minutes": [
+        {
+          "seconds": 0.8,
+          "kept": 0.96,
+          "steps": 44
+        },
+        {
+          "seconds": 1.12,
+          "kept": 0.98,
+          "steps": 71
+        },
+        {
+          "seconds": 1.37,
+          "kept": 0.98,
+          "steps": 91
+        },
+        {
+          "seconds": 1.21,
+          "kept": 0.97,
+          "steps": 96
+        },
+        {
+          "seconds": 1.4,
+          "kept": 0.97,
+          "steps": 106
+        },
+        {
+          "seconds": 2.23,
+          "kept": 0.93,
+          "steps": 85
+        },
+        {
+          "seconds": 3.79,
+          "kept": 0.79,
+          "steps": 73
+        },
+        {
+          "seconds": 1.2,
+          "kept": 0.96,
+          "steps": 99
+        },
+        {
+          "seconds": 2.52,
+          "kept": 0.91,
+          "steps": 92
+        },
+        {
+          "seconds": 1.57,
+          "kept": 0.95,
+          "steps": 109
+        },
+        {
+          "seconds": 1.96,
+          "kept": 0.94,
+          "steps": 114
+        },
+        {
+          "seconds": 1.74,
+          "kept": 0.96,
+          "steps": 109
+        },
+        {
+          "seconds": 1.8,
+          "kept": 0.94,
+          "steps": 91
+        },
+        {
+          "seconds": 1.4,
+          "kept": 0.96,
+          "steps": 104
+        },
+        {
+          "seconds": 4.63,
+          "kept": 0.81,
+          "steps": 64
+        },
+        {
+          "seconds": 1.92,
+          "kept": 0.93,
+          "steps": 110
+        },
+        {
+          "seconds": 1.26,
+          "kept": 0.97,
+          "steps": 100
+        },
+        {
+          "seconds": 2.25,
+          "kept": 0.91,
+          "steps": 101
+        },
+        {
+          "seconds": 2.37,
+          "kept": 0.93,
+          "steps": 120
+        },
+        {
+          "seconds": 2.29,
+          "kept": 0.91,
+          "steps": 101
+        }
+      ]
+    },
+    {
+      "rule": "line",
+      "cheats": 1,
+      "fake": false,
+      "places": 12,
+      "seed": 2,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": 10.2,
+        "others": 141.2
+      },
+      "minutes": [
+        {
+          "seconds": 0.66,
+          "kept": 0.91,
+          "steps": 8
+        },
+        {
+          "seconds": 0.92,
+          "kept": 0.97,
+          "steps": 70
+        },
+        {
+          "seconds": 1.22,
+          "kept": 0.99,
+          "steps": 94
+        },
+        {
+          "seconds": 0.9,
+          "kept": 0.99,
+          "steps": 43
+        },
+        {
+          "seconds": 1.18,
+          "kept": 0.97,
+          "steps": 90
+        },
+        {
+          "seconds": 2.01,
+          "kept": 0.93,
+          "steps": 92
+        },
+        {
+          "seconds": 3.21,
+          "kept": 0.81,
+          "steps": 89
+        },
+        {
+          "seconds": 1.57,
+          "kept": 0.95,
+          "steps": 121
+        },
+        {
+          "seconds": 1.94,
+          "kept": 0.93,
+          "steps": 93
+        },
+        {
+          "seconds": 2.37,
+          "kept": 0.88,
+          "steps": 88
+        },
+        {
+          "seconds": 1.34,
+          "kept": 0.99,
+          "steps": 86
+        },
+        {
+          "seconds": 0.93,
+          "kept": 0.98,
+          "steps": 66
+        },
+        {
+          "seconds": 1.04,
+          "kept": 0.98,
+          "steps": 79
+        },
+        {
+          "seconds": 0.99,
+          "kept": 0.99,
+          "steps": 76
+        },
+        {
+          "seconds": 0.93,
+          "kept": 0.98,
+          "steps": 58
+        },
+        {
+          "seconds": 0.95,
+          "kept": 0.98,
+          "steps": 52
+        },
+        {
+          "seconds": 1.0,
+          "kept": 0.99,
+          "steps": 48
+        },
+        {
+          "seconds": 0.89,
+          "kept": 0.98,
+          "steps": 40
+        },
+        {
+          "seconds": 0.78,
+          "kept": 0.98,
+          "steps": 24
+        },
+        {
+          "seconds": 1.03,
+          "kept": 0.98,
+          "steps": 50
+        }
+      ]
+    },
+    {
+      "rule": "line",
+      "cheats": 0,
+      "fake": false,
+      "places": 12,
+      "seed": 1,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": null,
+        "others": 127.0
+      },
+      "minutes": [
+        {
+          "seconds": 0.84,
+          "kept": 0.96,
+          "steps": 43
+        },
+        {
+          "seconds": 1.12,
+          "kept": 0.98,
+          "steps": 72
+        },
+        {
+          "seconds": 1.6,
+          "kept": 0.98,
+          "steps": 83
+        },
+        {
+          "seconds": 1.61,
+          "kept": 0.97,
+          "steps": 98
+        },
+        {
+          "seconds": 1.68,
+          "kept": 0.97,
+          "steps": 105
+        },
+        {
+          "seconds": 3.39,
+          "kept": 0.89,
+          "steps": 84
+        },
+        {
+          "seconds": 4.46,
+          "kept": 0.79,
+          "steps": 59
+        },
+        {
+          "seconds": 1.68,
+          "kept": 0.94,
+          "steps": 103
+        },
+        {
+          "seconds": 2.43,
+          "kept": 0.94,
+          "steps": 91
+        },
+        {
+          "seconds": 2.59,
+          "kept": 0.89,
+          "steps": 101
+        },
+        {
+          "seconds": 1.79,
+          "kept": 0.97,
+          "steps": 102
+        },
+        {
+          "seconds": 2.32,
+          "kept": 0.91,
+          "steps": 102
+        },
+        {
+          "seconds": 1.76,
+          "kept": 0.94,
+          "steps": 95
+        },
+        {
+          "seconds": 2.65,
+          "kept": 0.92,
+          "steps": 104
+        },
+        {
+          "seconds": 1.84,
+          "kept": 0.95,
+          "steps": 100
+        },
+        {
+          "seconds": 1.59,
+          "kept": 0.94,
+          "steps": 98
+        },
+        {
+          "seconds": 1.74,
+          "kept": 0.96,
+          "steps": 93
+        },
+        {
+          "seconds": 2.91,
+          "kept": 0.93,
+          "steps": 97
+        },
+        {
+          "seconds": 2.32,
+          "kept": 0.94,
+          "steps": 109
+        },
+        {
+          "seconds": 2.46,
+          "kept": 0.94,
+          "steps": 100
+        }
+      ]
+    },
+    {
+      "rule": "line",
+      "cheats": 0,
+      "fake": false,
+      "places": 12,
+      "seed": 2,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": null,
+        "others": 45.2
+      },
+      "minutes": [
+        {
+          "seconds": 0.83,
+          "kept": 0.91,
+          "steps": 8
+        },
+        {
+          "seconds": 1.1,
+          "kept": 0.97,
+          "steps": 67
+        },
+        {
+          "seconds": 1.58,
+          "kept": 0.99,
+          "steps": 89
+        },
+        {
+          "seconds": 1.16,
+          "kept": 0.99,
+          "steps": 50
+        },
+        {
+          "seconds": 1.09,
+          "kept": 0.97,
+          "steps": 99
+        },
+        {
+          "seconds": 2.41,
+          "kept": 0.89,
+          "steps": 91
+        },
+        {
+          "seconds": 3.71,
+          "kept": 0.87,
+          "steps": 90
+        },
+        {
+          "seconds": 2.13,
+          "kept": 0.92,
+          "steps": 102
+        },
+        {
+          "seconds": 3.0,
+          "kept": 0.93,
+          "steps": 67
+        },
+        {
+          "seconds": 6.09,
+          "kept": 0.67,
+          "steps": 83
+        },
+        {
+          "seconds": 1.82,
+          "kept": 0.94,
+          "steps": 110
+        },
+        {
+          "seconds": 6.41,
+          "kept": 0.79,
+          "steps": 67
+        },
+        {
+          "seconds": 1.96,
+          "kept": 0.94,
+          "steps": 91
+        },
+        {
+          "seconds": 3.98,
+          "kept": 0.93,
+          "steps": 89
+        },
+        {
+          "seconds": 1.77,
+          "kept": 0.98,
+          "steps": 88
+        },
+        {
+          "seconds": 2.28,
+          "kept": 0.95,
+          "steps": 101
+        },
+        {
+          "seconds": 2.81,
+          "kept": 0.9,
+          "steps": 92
+        },
+        {
+          "seconds": 1.62,
+          "kept": 0.96,
+          "steps": 108
+        },
+        {
+          "seconds": 3.42,
+          "kept": 0.96,
+          "steps": 71
+        },
+        {
+          "seconds": 5.03,
+          "kept": 0.91,
+          "steps": 86
+        }
+      ]
+    },
+    {
+      "rule": "none",
+      "cheats": 0,
+      "fake": false,
+      "places": 12,
+      "seed": 1,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": null,
+        "others": 0.0
+      },
+      "minutes": [
+        {
+          "seconds": 1.02,
+          "kept": 0.96,
+          "steps": 40
+        },
+        {
+          "seconds": 1.36,
+          "kept": 0.98,
+          "steps": 71
+        },
+        {
+          "seconds": 1.54,
+          "kept": 0.98,
+          "steps": 85
+        },
+        {
+          "seconds": 1.85,
+          "kept": 0.97,
+          "steps": 104
+        },
+        {
+          "seconds": 4.07,
+          "kept": 0.92,
+          "steps": 94
+        },
+        {
+          "seconds": 7.25,
+          "kept": 0.74,
+          "steps": 79
+        },
+        {
+          "seconds": 27.15,
+          "kept": 0.06,
+          "steps": 41
+        },
+        {
+          "seconds": 37.72,
+          "kept": 0.0,
+          "steps": 48
+        },
+        {
+          "seconds": 41.96,
+          "kept": 0.0,
+          "steps": 47
+        },
+        {
+          "seconds": 45.24,
+          "kept": 0.0,
+          "steps": 44
+        },
+        {
+          "seconds": 52.07,
+          "kept": 0.0,
+          "steps": 50
+        },
+        {
+          "seconds": 54.52,
+          "kept": 0.0,
+          "steps": 45
+        },
+        {
+          "seconds": 60.96,
+          "kept": 0.0,
+          "steps": 44
+        },
+        {
+          "seconds": 60.19,
+          "kept": 0.0,
+          "steps": 53
+        },
+        {
+          "seconds": 61.84,
+          "kept": 0.0,
+          "steps": 47
+        },
+        {
+          "seconds": 69.27,
+          "kept": 0.0,
+          "steps": 46
+        },
+        {
+          "seconds": 70.86,
+          "kept": 0.0,
+          "steps": 44
+        },
+        {
+          "seconds": 81.81,
+          "kept": 0.0,
+          "steps": 47
+        },
+        {
+          "seconds": 87.22,
+          "kept": 0.0,
+          "steps": 49
+        },
+        {
+          "seconds": 90.05,
+          "kept": 0.0,
+          "steps": 48
+        }
+      ]
+    },
+    {
+      "rule": "none",
+      "cheats": 0,
+      "fake": false,
+      "places": 12,
+      "seed": 2,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": null,
+        "others": 0.0
+      },
+      "minutes": [
+        {
+          "seconds": 0.78,
+          "kept": 0.91,
+          "steps": 8
+        },
+        {
+          "seconds": 1.03,
+          "kept": 0.97,
+          "steps": 68
+        },
+        {
+          "seconds": 1.15,
+          "kept": 0.99,
+          "steps": 95
+        },
+        {
+          "seconds": 0.95,
+          "kept": 0.99,
+          "steps": 44
+        },
+        {
+          "seconds": 1.0,
+          "kept": 0.97,
+          "steps": 101
+        },
+        {
+          "seconds": 2.35,
+          "kept": 0.91,
+          "steps": 94
+        },
+        {
+          "seconds": 7.58,
+          "kept": 0.65,
+          "steps": 72
+        },
+        {
+          "seconds": 22.52,
+          "kept": 0.06,
+          "steps": 39
+        },
+        {
+          "seconds": 9.36,
+          "kept": 0.52,
+          "steps": 97
+        },
+        {
+          "seconds": 7.43,
+          "kept": 0.7,
+          "steps": 74
+        },
+        {
+          "seconds": 28.22,
+          "kept": 0.11,
+          "steps": 34
+        },
+        {
+          "seconds": 32.79,
+          "kept": 0.0,
+          "steps": 40
+        },
+        {
+          "seconds": 39.08,
+          "kept": 0.0,
+          "steps": 48
+        },
+        {
+          "seconds": 38.25,
+          "kept": 0.0,
+          "steps": 52
+        },
+        {
+          "seconds": 42.19,
+          "kept": 0.0,
+          "steps": 49
+        },
+        {
+          "seconds": 42.01,
+          "kept": 0.0,
+          "steps": 44
+        },
+        {
+          "seconds": 53.03,
+          "kept": 0.0,
+          "steps": 49
+        },
+        {
+          "seconds": 49.43,
+          "kept": 0.0,
+          "steps": 46
+        },
+        {
+          "seconds": 52.27,
+          "kept": 0.0,
+          "steps": 48
+        },
+        {
+          "seconds": 54.3,
+          "kept": 0.0,
+          "steps": 48
+        }
+      ]
+    },
+    {
+      "rule": "pay",
+      "cheats": 1,
+      "fake": true,
+      "places": 12,
+      "seed": 1,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": 187.7,
+        "others": 77.1
+      },
+      "minutes": [
+        {
+          "seconds": 0.78,
+          "kept": 0.96,
+          "steps": 43
+        },
+        {
+          "seconds": 1.2,
+          "kept": 0.98,
+          "steps": 73
+        },
+        {
+          "seconds": 1.35,
+          "kept": 0.98,
+          "steps": 86
+        },
+        {
+          "seconds": 1.23,
+          "kept": 0.98,
+          "steps": 98
+        },
+        {
+          "seconds": 1.4,
+          "kept": 0.97,
+          "steps": 115
+        },
+        {
+          "seconds": 2.39,
+          "kept": 0.91,
+          "steps": 86
+        },
+        {
+          "seconds": 2.29,
+          "kept": 0.87,
+          "steps": 91
+        },
+        {
+          "seconds": 1.77,
+          "kept": 0.93,
+          "steps": 103
+        },
+        {
+          "seconds": 2.63,
+          "kept": 0.92,
+          "steps": 98
+        },
+        {
+          "seconds": 1.34,
+          "kept": 0.94,
+          "steps": 101
+        },
+        {
+          "seconds": 1.72,
+          "kept": 0.95,
+          "steps": 88
+        },
+        {
+          "seconds": 2.25,
+          "kept": 0.87,
+          "steps": 100
+        },
+        {
+          "seconds": 1.41,
+          "kept": 0.96,
+          "steps": 107
+        },
+        {
+          "seconds": 1.61,
+          "kept": 0.95,
+          "steps": 98
+        },
+        {
+          "seconds": 1.98,
+          "kept": 0.93,
+          "steps": 117
+        },
+        {
+          "seconds": 3.06,
+          "kept": 0.88,
+          "steps": 94
+        },
+        {
+          "seconds": 1.34,
+          "kept": 0.97,
+          "steps": 119
+        },
+        {
+          "seconds": 1.45,
+          "kept": 0.96,
+          "steps": 120
+        },
+        {
+          "seconds": 2.52,
+          "kept": 0.88,
+          "steps": 97
+        },
+        {
+          "seconds": 1.61,
+          "kept": 0.92,
+          "steps": 84
+        }
+      ]
+    },
+    {
+      "rule": "pay",
+      "cheats": 1,
+      "fake": true,
+      "places": 12,
+      "seed": 2,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": 40.7,
+        "others": 8.1
+      },
+      "minutes": [
+        {
+          "seconds": 0.76,
+          "kept": 0.91,
+          "steps": 8
+        },
+        {
+          "seconds": 1.02,
+          "kept": 0.97,
+          "steps": 68
+        },
+        {
+          "seconds": 1.38,
+          "kept": 0.99,
+          "steps": 93
+        },
+        {
+          "seconds": 1.19,
+          "kept": 0.99,
+          "steps": 46
+        },
+        {
+          "seconds": 1.08,
+          "kept": 0.97,
+          "steps": 94
+        },
+        {
+          "seconds": 2.21,
+          "kept": 0.93,
+          "steps": 90
+        },
+        {
+          "seconds": 3.11,
+          "kept": 0.88,
+          "steps": 89
+        },
+        {
+          "seconds": 2.02,
+          "kept": 0.94,
+          "steps": 114
+        },
+        {
+          "seconds": 2.77,
+          "kept": 0.91,
+          "steps": 99
+        },
+        {
+          "seconds": 1.51,
+          "kept": 0.96,
+          "steps": 80
+        },
+        {
+          "seconds": 1.81,
+          "kept": 0.95,
+          "steps": 104
+        },
+        {
+          "seconds": 1.39,
+          "kept": 0.97,
+          "steps": 108
+        },
+        {
+          "seconds": 2.14,
+          "kept": 0.94,
+          "steps": 94
+        },
+        {
+          "seconds": 1.74,
+          "kept": 0.95,
+          "steps": 96
+        },
+        {
+          "seconds": 1.99,
+          "kept": 0.95,
+          "steps": 95
+        },
+        {
+          "seconds": 2.48,
+          "kept": 0.9,
+          "steps": 105
+        },
+        {
+          "seconds": 1.42,
+          "kept": 0.96,
+          "steps": 102
+        },
+        {
+          "seconds": 1.35,
+          "kept": 0.98,
+          "steps": 92
+        },
+        {
+          "seconds": 1.14,
+          "kept": 0.98,
+          "steps": 81
+        },
+        {
+          "seconds": 1.16,
+          "kept": 0.98,
+          "steps": 72
+        }
+      ]
+    },
+    {
+      "rule": "pay",
+      "cheats": 0,
+      "fake": false,
+      "places": 12,
+      "seed": 1,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": null,
+        "others": 91.0
+      },
+      "minutes": [
+        {
+          "seconds": 0.75,
+          "kept": 0.96,
+          "steps": 43
+        },
+        {
+          "seconds": 0.97,
+          "kept": 0.98,
+          "steps": 75
+        },
+        {
+          "seconds": 1.34,
+          "kept": 0.98,
+          "steps": 89
+        },
+        {
+          "seconds": 1.14,
+          "kept": 0.97,
+          "steps": 97
+        },
+        {
+          "seconds": 1.35,
+          "kept": 0.97,
+          "steps": 107
+        },
+        {
+          "seconds": 2.03,
+          "kept": 0.93,
+          "steps": 82
+        },
+        {
+          "seconds": 1.88,
+          "kept": 0.86,
+          "steps": 92
+        },
+        {
+          "seconds": 1.62,
+          "kept": 0.95,
+          "steps": 120
+        },
+        {
+          "seconds": 1.91,
+          "kept": 0.88,
+          "steps": 102
+        },
+        {
+          "seconds": 1.37,
+          "kept": 0.95,
+          "steps": 102
+        },
+        {
+          "seconds": 1.89,
+          "kept": 0.93,
+          "steps": 108
+        },
+        {
+          "seconds": 1.98,
+          "kept": 0.93,
+          "steps": 108
+        },
+        {
+          "seconds": 1.69,
+          "kept": 0.94,
+          "steps": 99
+        },
+        {
+          "seconds": 1.98,
+          "kept": 0.89,
+          "steps": 90
+        },
+        {
+          "seconds": 1.64,
+          "kept": 0.93,
+          "steps": 119
+        },
+        {
+          "seconds": 1.6,
+          "kept": 0.93,
+          "steps": 103
+        },
+        {
+          "seconds": 1.66,
+          "kept": 0.95,
+          "steps": 112
+        },
+        {
+          "seconds": 1.32,
+          "kept": 0.98,
+          "steps": 110
+        },
+        {
+          "seconds": 1.63,
+          "kept": 0.93,
+          "steps": 108
+        },
+        {
+          "seconds": 1.92,
+          "kept": 0.88,
+          "steps": 93
+        }
+      ]
+    },
+    {
+      "rule": "pay",
+      "cheats": 0,
+      "fake": false,
+      "places": 12,
+      "seed": 2,
+      "rate": 0.07,
+      "rush": 2,
+      "phases": "200,300,700",
+      "waits": {
+        "cheat": null,
+        "others": 18.9
+      },
+      "minutes": [
+        {
+          "seconds": 0.98,
+          "kept": 0.91,
+          "steps": 8
+        },
+        {
+          "seconds": 0.99,
+          "kept": 0.97,
+          "steps": 67
+        },
+        {
+          "seconds": 1.26,
+          "kept": 0.99,
+          "steps": 95
+        },
+        {
+          "seconds": 0.99,
+          "kept": 0.99,
+          "steps": 45
+        },
+        {
+          "seconds": 1.1,
+          "kept": 0.97,
+          "steps": 97
+        },
+        {
+          "seconds": 1.73,
+          "kept": 0.97,
+          "steps": 79
+        },
+        {
+          "seconds": 4.39,
+          "kept": 0.82,
+          "steps": 98
+        },
+        {
+          "seconds": 1.55,
+          "kept": 0.94,
+          "steps": 119
+        },
+        {
+          "seconds": 2.88,
+          "kept": 0.89,
+          "steps": 88
+        },
+        {
+          "seconds": 2.15,
+          "kept": 0.91,
+          "steps": 86
+        },
+        {
+          "seconds": 2.01,
+          "kept": 0.95,
+          "steps": 95
+        },
+        {
+          "seconds": 1.57,
+          "kept": 0.94,
+          "steps": 112
+        },
+        {
+          "seconds": 1.94,
+          "kept": 0.95,
+          "steps": 99
+        },
+        {
+          "seconds": 1.15,
+          "kept": 0.98,
+          "steps": 99
+        },
+        {
+          "seconds": 1.64,
+          "kept": 0.97,
+          "steps": 102
+        },
+        {
+          "seconds": 4.89,
+          "kept": 0.8,
+          "steps": 83
+        },
+        {
+          "seconds": 1.5,
+          "kept": 0.96,
+          "steps": 103
+        },
+        {
+          "seconds": 3.13,
+          "kept": 0.88,
+          "steps": 90
+        },
+        {
+          "seconds": 2.63,
+          "kept": 0.89,
+          "steps": 79
+        },
+        {
+          "seconds": 1.18,
+          "kept": 0.98,
+          "steps": 81
+        }
+      ]
+    }
+  ]
+}

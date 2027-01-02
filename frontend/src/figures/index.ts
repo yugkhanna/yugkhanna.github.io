@@ -16,4 +16,32 @@ export const figures: Record<string, ComponentType> = {
   "one-frame": lazy(() => import("./OneFrame")),
   "cost-chart": lazy(() => import("./CostChart")),
   "whole-stack": lazy(() => import("./WholeStack")),
+  "every-alarm": lazy(async () => ({
+    default: (await import("./UpdateWall")).EveryAlarm,
+  })),
+  "quiet-alarm": lazy(async () => ({
+    default: (await import("./UpdateWall")).QuietAlarm,
+  })),
+  "glass-box": lazy(() => import("./GlassBox")),
+  "open-the-box": lazy(() => import("./OpenTheBox")),
+  "play-the-reviewer": lazy(() => import("./PlayTheReviewer")),
+  "who-stopped-what": lazy(() => import("./WhoStoppedWhat")),
+  "woke-up": lazy(() => import("./WokeUp")),
+  "approval-rule": lazy(() => import("./ApprovalRule")),
+  "no-comeback": lazy(() => import("./rush/NoComeback")),
+  "the-loop": lazy(() => import("./rush/TheLoop")),
+  "four-promises": lazy(async () => ({
+    default: (await import("./rush/Waits")).FourPromises,
+  })),
+  "still-here": lazy(async () => ({
+    default: (await import("./rush/Waits")).StillHere,
+  })),
+  "run-a-team": lazy(() => import("./rush/RunATeam")),
+  "which-rule": lazy(async () => ({
+    default: (await import("./rush/Waits")).WhichRule,
+  })),
+  "simulated-and-real": lazy(async () => ({
+    default: (await import("./rush/Waits")).SimAndReal,
+  })),
+  "rush-checklist": lazy(() => import("./rush/RushChecklist")),
 };

@@ -18,7 +18,7 @@ draft: true
 
 - `topic` sets the colour: `agents`, `models` or `software`.
 - `program` is the small animation on the post's plate: `agents`, `ask`, `attention`, `cache`,
-  `call`, `curve`, `eval`, `lamps`, `life`, `python`, `small`, `sort`, `test` or `waves`. To write a
+  `call`, `curve`, `eval`, `lamps`, `life`, `python`, `reach`, `rush`, `small`, `sort`, `test` or `waves`. To write a
   new one, see `frontend/src/stack/programs/`.
 - `answer` is what "Ask the stack" replies with. It finds a post by its title, its `tags` and then
   its text, so add the words people would use in a question.
