@@ -133,14 +133,14 @@ A simulation agrees with whoever wrote it. So the same rush ran against a real o
 
 ```figure
 simulated-and-real
-Average waits at the entrance in four cases, on the real server and in the simulation. On the real server, under first come, first served, everybody waits 1 min 26 s when nobody cheats. When one team keeps its places, it waits 17 s and the others 2 min 26 s. When teams pay for their time, everybody waits 55 s, and a team that keeps its places waits 1 min 51 s, the others 43 s. In the simulation, keeping places also pays under the first rule and costs the cheat under the second, with bigger differences.
+Average waits at the entrance in four cases, on the real server and in the simulation. On the real server, under first come, first served, everybody waits 1 min 26 s when nobody cheats. When one team keeps its places, it waits 17 s and the others 2 min 26 s. When teams pay for their time, everybody waits 55 s, and a team that keeps its places waits 1 min 54 s, the others 43 s. In the simulation, keeping places also pays under the first rule and costs the cheat under the second, with bigger differences.
 ```
 
 It agreed on all three points, in both runs of each case.
 
 - **The collapse.** With an open door, the server went down both times and was still getting slower when we stopped. With a line, it stayed up both times.
 - **The cheat pays.** Under first come, first served, the team that kept its places waited 24 seconds instead of 127 in one run, and 10 instead of 45 in the other. The other teams waited longer both times.
-- **The meter turns it around.** Under the paying rule, the same trick doubled the cheat's wait, from 91 seconds to 181 and from 19 to 41. The other teams waited less than before.
+- **The meter turns it around.** Under the paying rule, the same trick doubled the cheat's wait, from 91 seconds to 188 and from 19 to 41. The other teams waited less than before.
 
 The sizes don't match, and they shouldn't. In the simulation, the honest teams wait six times as long when somebody cheats. On the real server it was one fifth longer in one run and three times as long in the other. Twenty minutes isn't four hours, and a place that's never given back hurts more the longer you watch.
 
