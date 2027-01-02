@@ -2,10 +2,24 @@
 title: The rush ended. The AI server never recovered.
 summary: Each tile is the work an AI server saved for one agent. A rush fills the board, ends, and the board stays hot. Then one team finds the trick.
 answer: Put a line in front of a shared AI server, and make every team pay for the time it holds a place.
-published_at: 2027-01-01
+published_at: 2027-01-02
 topic: software
 program: rush
-tags: [server, inference, agents, queue, cache, fairness, gpu, vllm, capacity, rush, overload, game]
+tags:
+  [
+    server,
+    inference,
+    agents,
+    queue,
+    cache,
+    fairness,
+    gpu,
+    vllm,
+    capacity,
+    rush,
+    overload,
+    game,
+  ]
 suggestion:
   label: Shared AI servers
   question: How should teams share one AI server?
@@ -17,10 +31,10 @@ The server doesn't.
 
 ```figure
 no-comeback
-Our test on a real model server. Before the rush, a step takes one to two seconds. During it, steps slow down. Ten minutes after the rush has ended, with the door open, a step takes SLOW seconds and is still getting slower. With a line at the entrance, the same rush passes and a step stays near LINE seconds.
+Two runs on a real model server. Before the rush, a step takes about one second. With the door open, steps slow down during the rush and keep slowing after it: more than ten minutes later a step takes 90 seconds in one run and 54 in the other, and both are still climbing. With a line at the entrance, the same rushes pass, and a step takes one to seven seconds.
 ```
 
-Nothing was broken. No request failed, no process crashed, and the traffic chart looked perfectly healthy. A person on call would stare at it and restart the server, and that would work, and nobody would know why.
+Nothing was broken. No request failed, no process crashed, and the traffic was back to normal. A person on call would stare at it and restart the server, and that would probably work, and nobody would know why.
 
 I wanted to know why. Then I wanted to fix it, and that turned out to be the easy part. The hard part started when I asked what a team would do to get around the fix.
 
@@ -32,12 +46,14 @@ The saved work takes up memory, and there's only so much of it.
 
 ```figure
 the-loop
-The circle that keeps the server down, in four steps. An agent goes off to use a tool. Somebody else needs the room, so its saved work is dropped. The agent comes back and everything is read again. Everybody waits longer, so more agents are inside at once. Below it, steps a minute on the real server: it can do 117 when work is kept and about 52 when it is lost, and normal traffic asks for 96.
+The circle that keeps the server down, in four steps. An agent goes off to use a tool. Somebody else needs the room, so its saved work is dropped. The agent comes back and everything is read again. Everybody waits longer, so more agents are inside at once. Below it, steps a minute on the real server. In its best minute, with the work kept, it did 121. With the work lost it averages 47. Normal traffic asks for 84.
 ```
 
-Look at the three bars, because the whole story is in them. With its saved work, this server handles more than normal traffic asks for. Without it, it handles about half. Normal traffic sits **between the two**.
+Look at the three bars, because the whole story is in them. With its saved work, this server handles more than normal traffic asks for. Without it, it handles little more than half of that. Normal traffic sits **between the two**.
 
-So the server has two steady states at the same load. In one it keeps up, and because it keeps up, work stays saved. In the other it has lost the work, and because it has lost it, it can never get far enough ahead to win it back. The rush doesn't overload the server. It pushes it from one state to the other, and then it isn't needed any more.
+So the server has two steady states at the same load. In one it keeps up, and because it keeps up, work stays saved. In the other it has lost the work, and because it has lost it, it can never get far enough ahead to win it back. The rush only has to push it from one state to the other. After that, it isn't needed any more.
+
+Look at the dashed line in the first chart again. Just after the rush, that server had almost climbed out: a step was down from 23 seconds to 7, and most of the work was being kept again. Then ordinary traffic pushed it back down.
 
 This has been seen on real traffic. [RampMeter](https://arxiv.org/html/2612.38927), a paper from December, shows the collapse on recorded agent workloads. If your server only recovers when someone restarts it, this is worth checking first.
 
@@ -58,11 +74,11 @@ The lie doesn't matter. Neither does the truth. Knowing who comes back first hel
 
 If the trouble is too many agents inside, let fewer in. Decide how many agents fit with their work saved, and make the next one wait outside until somebody finishes. An agent that waits at the door has no saved work to lose.
 
-In our simulation that took the collapse from 24 runs in 24 to none. On the real server it's the flat line in the first chart. This part isn't new either: RampMeter holds sessions at the entrance as well, and vLLM's [new router](https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling) schedules whole agent runs.
+In our simulation that took the collapse from 24 runs in 24 to none. On the real server it's the pair of low lines in the first chart. This part isn't new either: RampMeter holds sessions at the entrance as well, and vLLM's [new router](https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling) schedules whole agent runs.
 
 So that's solved. First come, first served, as in any bakery.
 
-There's one assumption in it. The door opens when somebody *leaves*, and the server knows that an agent has left because its team says so.
+There's one assumption in it. The door opens when somebody _leaves_, and the server knows that an agent has left because its team says so.
 
 ## "I'm still here"
 
@@ -117,12 +133,18 @@ A simulation agrees with whoever wrote it. So the same rush ran against a real o
 
 ```figure
 simulated-and-real
-Average waits at the entrance in three cases, on the real server and in the simulation. REALCAPTION
+Average waits at the entrance in four cases, on the real server and in the simulation. On the real server, under first come, first served, everybody waits 1 min 26 s when nobody cheats. When one team keeps its places, it waits 17 s and the others 2 min 26 s. When teams pay for their time, everybody waits 55 s, and a team that keeps its places waits 1 min 51 s, the others 43 s. In the simulation, keeping places also pays under the first rule and costs the cheat under the second, with bigger differences.
 ```
 
-REALTEXT
+It agreed on all three points, in both runs of each case.
 
-It's small, and you should weigh it that way. The model has 135 million parameters and ran on two processor cores, the rush was five minutes long, and its text was random words. Each real case ran RUNS. What carries over to a big server is the shape, which depends on one ratio: how much slower the server is when it has lost its work. Here that was about four times. Longer conversations make it worse.
+- **The collapse.** With an open door, the server went down both times and was still getting slower when we stopped. With a line, it stayed up both times.
+- **The cheat pays.** Under first come, first served, the team that kept its places waited 24 seconds instead of 127 in one run, and 10 instead of 45 in the other. The other teams waited longer both times.
+- **The meter turns it around.** Under the paying rule, the same trick doubled the cheat's wait, from 91 seconds to 181 and from 19 to 41. The other teams waited less than before.
+
+The sizes don't match, and they shouldn't. In the simulation, the honest teams wait six times as long when somebody cheats. On the real server it was one fifth longer in one run and three times as long in the other. Twenty minutes isn't four hours, and a place that's never given back hurts more the longer you watch.
+
+It's small, and you should weigh it that way. The model has 135 million parameters and ran on two processor cores, the rush was five minutes long, and its text was random words. The server had 12 places, and a place was lent for four minutes and not ten. Each case ran twice, which is enough to see a direction and not enough to trust a number. What I expect to carry over to a big server is the shape, which depends on one ratio: how much slower the server is when it has lost its work. Here it finished two and a half times fewer steps. In the simulation the gap is about four times. Longer conversations make it worse.
 
 And the collapse isn't a law of nature. With a third fewer agents in the simulation, the server got up by itself every time. If your normal traffic fits even without saved work, you don't have this problem. You may also be paying for twice the hardware you need.
 

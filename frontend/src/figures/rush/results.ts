@@ -17,6 +17,16 @@ export const realRun = (rule: string, cheats = 0, seed = 1) =>
     (run) => run.rule === rule && run.cheats === cheats && run.seed === seed,
   );
 
+/** The average wait of the two real runs of a case, in seconds. */
+export function realWaits(rule: string, cheats: number) {
+  const runs = realRuns.filter(
+    (run) => run.rule === rule && run.cheats === cheats,
+  );
+  const mean = (group: "cheat" | "others") =>
+    runs.reduce((sum, { waits }) => sum + (waits[group] ?? 0), 0) / runs.length;
+  return { cheat: mean("cheat"), others: mean("others") };
+}
+
 /** The middle of many simulated runs, from experiments/rush/simulate.js. */
 export const simulatedRuns = simulated.runs;
 export const simulatedResult = (name: string) =>

@@ -3,7 +3,7 @@ import { Button } from "../../components/Button";
 import figure from "../Figure.module.css";
 import { Bars } from "./Bars";
 import styles from "./Rush.module.css";
-import { realRun } from "./results";
+import { realRuns } from "./results";
 
 const STEPS = [
   {
@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     name: "The agent is back. Its work is gone.",
-    text: "The server reads the whole conversation again from the first word. On our server that takes about four times as long.",
+    text: "The server reads the whole conversation again from the first word, and everybody else waits while it does.",
   },
   {
     name: "Everybody waits longer.",
@@ -24,8 +24,8 @@ const STEPS = [
   },
 ];
 
-/** Steps a minute, all from the run with an open door. */
-const minutes = realRun("none")?.minutes.slice(0, -1) ?? [];
+/** Every full minute of every real run. */
+const minutes = realRuns.flatMap((run) => run.minutes);
 const best = Math.max(...minutes.map(({ steps }) => steps));
 const lost = minutes.filter(({ kept }) => kept !== null && kept < 0.01);
 const redone = lost.reduce((sum, { steps }) => sum + steps, 0) / lost.length;
@@ -61,9 +61,9 @@ export default function TheLoop() {
       <Bars
         say={(value) => String(Math.round(value))}
         bars={[
-          { name: "Can do, work kept", value: best, kind: "good" },
+          { name: "Best minute, work kept", value: best, kind: "good" },
           { name: "Asked for, no rush", value: NEEDED },
-          { name: "Can do, work lost", value: redone, kind: "cheat" },
+          { name: "Average, work lost", value: redone, kind: "cheat" },
         ]}
       />
     </>

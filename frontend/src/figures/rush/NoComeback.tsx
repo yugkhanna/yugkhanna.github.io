@@ -3,7 +3,7 @@ import { realRun } from "./results";
 
 const WIDTH = 640;
 const HEIGHT = 310;
-const LEFT = 42;
+const LEFT = 56;
 const RIGHT = 12;
 const TOP = 30;
 const BOTTOM = 50;
@@ -15,16 +15,20 @@ const SERIES = [
   { rule: "line", name: "A line at the entrance", colour: "var(--topic-2)" },
 ].map((one) => ({
   ...one,
-  points: (realRun(one.rule)?.minutes ?? [])
-    // The last minute was cut short.
-    .slice(0, -1)
-    .flatMap(({ seconds }, minute) =>
-      seconds === null ? [] : [{ minute: minute + 0.5, seconds }],
+  runs: [1, 2].map((seed) => ({
+    seed,
+    points: (realRun(one.rule, 0, seed)?.minutes ?? []).flatMap(
+      ({ seconds }, minute) =>
+        seconds === null ? [] : [{ minute: minute + 0.5, seconds }],
     ),
+  })),
 }));
-const length = Math.max(...SERIES.map(({ points }) => points.length));
+const LINES = SERIES.flatMap(({ runs, ...one }) =>
+  runs.map((run) => ({ ...one, ...run })),
+);
+const length = Math.max(...LINES.map(({ points }) => points.length));
 const highest = Math.max(
-  ...SERIES.flatMap(({ points }) => points.map(({ seconds }) => seconds)),
+  ...LINES.flatMap(({ points }) => points.map(({ seconds }) => seconds)),
 );
 const top = Math.ceil(highest / 20) * 20;
 const xOf = (minute: number) =>
@@ -37,7 +41,9 @@ const marks = Array.from({ length: top / 20 + 1 }, (_, i) => i * 20);
 export default function NoComeback() {
   return (
     <>
-      <p className={styles.chartTitle}>Seconds an agent waits for one step</p>
+      <p className={styles.chartTitle}>
+        Seconds an agent waits for one step, in two runs. The second is dashed
+      </p>
       <div className={styles.legend}>
         {SERIES.map(({ rule, name, colour }) => (
           <span key={rule} style={{ color: colour }}>
@@ -49,7 +55,7 @@ export default function NoComeback() {
         viewBox={`0 0 ${String(WIDTH)} ${String(HEIGHT)}`}
         className={styles.chart}
         role="img"
-        aria-label="Measured on a real server. With an open door, a step takes longer and longer during the rush, and goes on climbing after it. With a line at the entrance it stays flat near the bottom."
+        aria-label="Measured on a real server. With an open door, a step takes longer and longer during the rush, and goes on climbing after it, in both runs. With a line at the entrance it stays near the bottom."
       >
         <rect
           x={xOf(RUSH.start)}
@@ -89,9 +95,9 @@ export default function NoComeback() {
         <text x={xOf(length / 2)} y={HEIGHT - 2} textAnchor="middle">
           Minutes
         </text>
-        {SERIES.map(({ rule, colour, points }) => (
+        {LINES.map(({ rule, seed, colour, points }) => (
           <polyline
-            key={rule}
+            key={`${rule} ${String(seed)}`}
             points={points
               .map(
                 ({ minute, seconds }) =>
@@ -102,6 +108,7 @@ export default function NoComeback() {
             stroke={colour}
             strokeWidth={3}
             strokeLinejoin="round"
+            strokeDasharray={seed === 2 ? "7 5" : undefined}
           />
         ))}
       </svg>
@@ -111,8 +118,10 @@ export default function NoComeback() {
           <thead>
             <tr>
               <th>Minute</th>
-              {SERIES.map(({ rule, name }) => (
-                <th key={rule}>{name}</th>
+              {LINES.map(({ rule, seed, name }) => (
+                <th key={`${rule} ${String(seed)}`}>
+                  {name}, run {seed}
+                </th>
               ))}
             </tr>
           </thead>
@@ -120,8 +129,8 @@ export default function NoComeback() {
             {Array.from({ length }, (_, minute) => (
               <tr key={minute}>
                 <td>{minute + 1}</td>
-                {SERIES.map(({ rule, points }) => (
-                  <td key={rule}>
+                {LINES.map(({ rule, seed, points }) => (
+                  <td key={`${rule} ${String(seed)}`}>
                     {points
                       .find((point) => point.minute === minute + 0.5)
                       ?.seconds.toFixed(1)}

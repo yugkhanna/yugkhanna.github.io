@@ -2,7 +2,7 @@ import figure from "../Figure.module.css";
 import reach from "../Reach.module.css";
 import { Bars } from "./Bars";
 import styles from "./Rush.module.css";
-import { realRun, sayClock, simulatedResult } from "./results";
+import { realWaits, sayClock, simulatedResult } from "./results";
 
 const waitsOf = (name: string) => {
   const result = simulatedResult(name);
@@ -148,7 +148,13 @@ const REAL = [
     cheats: 1,
   },
   {
-    title: "Pay for your time. One team keeps its places",
+    title: "Pay for your time. Nobody cheats",
+    rule: "pay",
+    name: "pay",
+    cheats: 0,
+  },
+  {
+    title: "Pay for your time. One team keeps its places, and looks busy",
     rule: "pay",
     name: "pay fake",
     cheats: 1,
@@ -159,7 +165,7 @@ const REAL = [
 export function SimAndReal() {
   const groups = REAL.map(({ title, rule, name, cheats }) => ({
     title,
-    real: realRun(rule, cheats)?.waits,
+    real: realWaits(rule, cheats),
     simulated: waitsOf(name),
     hasCheat: cheats > 0,
   }));
@@ -167,15 +173,14 @@ export function SimAndReal() {
     <div className={styles.stacked}>
       {(["real", "simulated"] as const).map((kind) => {
         const longest = Math.max(
-          ...groups.flatMap((group) => [
-            group[kind]?.cheat ?? 0,
-            group[kind]?.others ?? 0,
-          ]),
+          ...groups.flatMap((group) => [group[kind].cheat, group[kind].others]),
         );
         return (
           <div key={kind} className={styles.groups}>
             <p className={figure.chartTitle}>
-              {kind === "real" ? "A real server" : "The simulation"}
+              {kind === "real"
+                ? "A real server, 20 minutes, average of two runs"
+                : "The simulation, four hours, middle of 24 runs"}
             </p>
             {groups.map(({ title, hasCheat, ...group }) => (
               <div key={title}>
@@ -187,14 +192,14 @@ export function SimAndReal() {
                       ? [
                           {
                             name: "The cheat",
-                            value: group[kind]?.cheat ?? 0,
+                            value: group[kind].cheat,
                             kind: "cheat" as const,
                           },
                         ]
                       : []),
                     {
                       name: hasCheat ? "The others" : "All teams",
-                      value: group[kind]?.others ?? 0,
+                      value: group[kind].others,
                     },
                   ]}
                 />
