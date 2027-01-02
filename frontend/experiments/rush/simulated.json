@@ -1,0 +1,1833 @@
+{
+  "runs": 24,
+  "results": [
+    {
+      "name": "none",
+      "rule": "none",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 0,
+        "low": 0,
+        "high": 0
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 1
+      },
+      "stepAtTheEnd": {
+        "middle": 731.4,
+        "low": 670.2,
+        "high": 793.1
+      },
+      "stillDown": 24
+    },
+    {
+      "name": "none told",
+      "rule": "none",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 0,
+        "low": 0,
+        "high": 0
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 1
+      },
+      "stepAtTheEnd": {
+        "middle": 707.8,
+        "low": 610.6,
+        "high": 744.8
+      },
+      "stillDown": 24
+    },
+    {
+      "name": "none one lies",
+      "rule": "none",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 0,
+        "low": 0,
+        "high": 0
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 1
+      },
+      "stepAtTheEnd": {
+        "middle": 719.6,
+        "low": 662.4,
+        "high": 767.8
+      },
+      "stillDown": 24
+    },
+    {
+      "name": "none all lie",
+      "rule": "none",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 0,
+        "low": 0,
+        "high": 0
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 1.2
+      },
+      "stepAtTheEnd": {
+        "middle": 733,
+        "low": 637.3,
+        "high": 796.6
+      },
+      "stillDown": 24
+    },
+    {
+      "name": "line",
+      "rule": "line",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 107.1,
+        "low": 39.8,
+        "high": 138.7
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "line keep",
+      "rule": "line",
+      "cheats": 1,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 4.1,
+        "low": 0.2,
+        "high": 20.8
+      },
+      "othersWait": {
+        "middle": 688.9,
+        "low": 239.7,
+        "high": 1179.6
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "line fake",
+      "rule": "line",
+      "cheats": 1,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 4.1,
+        "low": 0.2,
+        "high": 20.8
+      },
+      "othersWait": {
+        "middle": 688.9,
+        "low": 239.7,
+        "high": 1179.6
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "line names",
+      "rule": "line",
+      "cheats": 1,
+      "cheat": "names",
+      "cheatWaits": {
+        "middle": 98.4,
+        "low": 36.2,
+        "high": 143.8
+      },
+      "othersWait": {
+        "middle": 110.6,
+        "low": 40.9,
+        "high": 136.8
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "line all keep",
+      "rule": "line",
+      "cheats": 4,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 456.9,
+        "low": 134.6,
+        "high": 935.8
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.7,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "line all fake",
+      "rule": "line",
+      "cheats": 4,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 456.9,
+        "low": 134.6,
+        "high": 935.8
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.7,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "equal",
+      "rule": "equal",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 149.4,
+        "low": 72.3,
+        "high": 220.6
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "equal keep",
+      "rule": "equal",
+      "cheats": 1,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 168.2,
+        "low": 89.3,
+        "high": 284.7
+      },
+      "othersWait": {
+        "middle": 159.5,
+        "low": 57,
+        "high": 228
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "equal fake",
+      "rule": "equal",
+      "cheats": 1,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 168.2,
+        "low": 89.3,
+        "high": 284.7
+      },
+      "othersWait": {
+        "middle": 159.5,
+        "low": 57,
+        "high": 228
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "equal names",
+      "rule": "equal",
+      "cheats": 1,
+      "cheat": "names",
+      "cheatWaits": {
+        "middle": 7.5,
+        "low": 1.7,
+        "high": 12.6
+      },
+      "othersWait": {
+        "middle": 1316,
+        "low": 760.8,
+        "high": 1524.6
+      },
+      "stepBefore": {
+        "middle": 0.7,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "equal all keep",
+      "rule": "equal",
+      "cheats": 4,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 149.4,
+        "low": 72.3,
+        "high": 220.6
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "equal all fake",
+      "rule": "equal",
+      "cheats": 4,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 149.4,
+        "low": 72.3,
+        "high": 220.6
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "lend",
+      "rule": "lend",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 108.1,
+        "low": 37.2,
+        "high": 138.9
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "lend keep",
+      "rule": "lend",
+      "cheats": 1,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 116.9,
+        "low": 32.2,
+        "high": 199.5
+      },
+      "othersWait": {
+        "middle": 113.1,
+        "low": 30.9,
+        "high": 164.8
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "lend fake",
+      "rule": "lend",
+      "cheats": 1,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 12,
+        "low": 0.2,
+        "high": 21.7
+      },
+      "othersWait": {
+        "middle": 434.9,
+        "low": 198.6,
+        "high": 1156.8
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "lend names",
+      "rule": "lend",
+      "cheats": 1,
+      "cheat": "names",
+      "cheatWaits": {
+        "middle": 8.6,
+        "low": 4.6,
+        "high": 18.8
+      },
+      "othersWait": {
+        "middle": 139.8,
+        "low": 49.3,
+        "high": 184.1
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "lend all keep",
+      "rule": "lend",
+      "cheats": 4,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 139.4,
+        "low": 103.4,
+        "high": 223.4
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "lend all fake",
+      "rule": "lend",
+      "cheats": 4,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 456.9,
+        "low": 134.6,
+        "high": 935.8
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.7,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "pay",
+      "rule": "pay",
+      "cheats": 0,
+      "cheat": "honest",
+      "cheatWaits": null,
+      "othersWait": {
+        "middle": 104.6,
+        "low": 36.8,
+        "high": 134.9
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "pay keep",
+      "rule": "pay",
+      "cheats": 1,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 205.5,
+        "low": 99.6,
+        "high": 419.1
+      },
+      "othersWait": {
+        "middle": 106.8,
+        "low": 44.7,
+        "high": 225.3
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "pay fake",
+      "rule": "pay",
+      "cheats": 1,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 205.5,
+        "low": 99.6,
+        "high": 419.1
+      },
+      "othersWait": {
+        "middle": 106.8,
+        "low": 44.7,
+        "high": 225.3
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "pay names",
+      "rule": "pay",
+      "cheats": 1,
+      "cheat": "names",
+      "cheatWaits": {
+        "middle": 5.5,
+        "low": 3.2,
+        "high": 7.6
+      },
+      "othersWait": {
+        "middle": 138.2,
+        "low": 48.7,
+        "high": 200.3
+      },
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "pay all keep",
+      "rule": "pay",
+      "cheats": 4,
+      "cheat": "keep",
+      "cheatWaits": {
+        "middle": 200.3,
+        "low": 112,
+        "high": 387
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    },
+    {
+      "name": "pay all fake",
+      "rule": "pay",
+      "cheats": 4,
+      "cheat": "fake",
+      "cheatWaits": {
+        "middle": 200.3,
+        "low": 112,
+        "high": 387
+      },
+      "othersWait": null,
+      "stepBefore": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.8
+      },
+      "stepAtTheEnd": {
+        "middle": 0.8,
+        "low": 0.7,
+        "high": 0.9
+      },
+      "stillDown": 0
+    }
+  ],
+  "sizes": [
+    {
+      "size": "a third fewer agents",
+      "none": {
+        "name": "a third fewer agents",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stepAtTheEnd": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stillDown": 0
+      },
+      "line": {
+        "name": "a third fewer agents",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 1.5,
+          "low": 0.4,
+          "high": 23.2
+        },
+        "stepBefore": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stepAtTheEnd": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a third fewer agents",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 0.3,
+          "low": 0,
+          "high": 1.9
+        },
+        "othersWait": {
+          "middle": 12.9,
+          "low": 1.9,
+          "high": 36.2
+        },
+        "stepBefore": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stepAtTheEnd": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a third fewer agents",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 1.6,
+          "low": 0.4,
+          "high": 23.4
+        },
+        "stepBefore": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stepAtTheEnd": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a third fewer agents",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 3.8,
+          "low": 0,
+          "high": 29.9
+        },
+        "othersWait": {
+          "middle": 3,
+          "low": 0.1,
+          "high": 15.3
+        },
+        "stepBefore": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stepAtTheEnd": {
+          "middle": 0.6,
+          "low": 0.6,
+          "high": 0.6
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a sixth fewer agents",
+      "none": {
+        "name": "a sixth fewer agents",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 471.7,
+          "low": 0.7,
+          "high": 576.8
+        },
+        "stillDown": 20
+      },
+      "line": {
+        "name": "a sixth fewer agents",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 19.9,
+          "low": 4,
+          "high": 55.2
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a sixth fewer agents",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 2.2,
+          "low": 0,
+          "high": 15.6
+        },
+        "othersWait": {
+          "middle": 93.5,
+          "low": 27.4,
+          "high": 164.6
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stepAtTheEnd": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a sixth fewer agents",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 20.5,
+          "low": 5.2,
+          "high": 51.8
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a sixth fewer agents",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 85.4,
+          "low": 13.6,
+          "high": 124.1
+        },
+        "othersWait": {
+          "middle": 17.9,
+          "low": 8.4,
+          "high": 42.7
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a sixth more agents",
+      "none": {
+        "name": "a sixth more agents",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 1.1,
+          "low": 0.8,
+          "high": 3.1
+        },
+        "stepAtTheEnd": {
+          "middle": 940.7,
+          "low": 848.3,
+          "high": 1036.4
+        },
+        "stillDown": 24
+      },
+      "line": {
+        "name": "a sixth more agents",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 259.8,
+          "low": 133.2,
+          "high": 533.5
+        },
+        "stepBefore": {
+          "middle": 1,
+          "low": 0.9,
+          "high": 1.1
+        },
+        "stepAtTheEnd": {
+          "middle": 1,
+          "low": 0.8,
+          "high": 1.1
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a sixth more agents",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 16.6,
+          "low": 2.1,
+          "high": 92.7
+        },
+        "othersWait": {
+          "middle": 1395.5,
+          "low": 753.1,
+          "high": 2310
+        },
+        "stepBefore": {
+          "middle": 0.9,
+          "low": 0.8,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.9,
+          "low": 0.7,
+          "high": 1
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a sixth more agents",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 294.8,
+          "low": 150,
+          "high": 445
+        },
+        "stepBefore": {
+          "middle": 0.9,
+          "low": 0.9,
+          "high": 1.1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.9,
+          "low": 0.8,
+          "high": 1.1
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a sixth more agents",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 398.3,
+          "low": 164,
+          "high": 657
+        },
+        "othersWait": {
+          "middle": 296.4,
+          "low": 154.5,
+          "high": 461.8
+        },
+        "stepBefore": {
+          "middle": 1,
+          "low": 0.9,
+          "high": 1.1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.9,
+          "low": 0.8,
+          "high": 1.2
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a rush of 1.5 times",
+      "none": {
+        "name": "a rush of 1.5 times",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 418.9,
+          "low": 0.7,
+          "high": 668.1
+        },
+        "stillDown": 13
+      },
+      "line": {
+        "name": "a rush of 1.5 times",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 9.5,
+          "low": 4.3,
+          "high": 24
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a rush of 1.5 times",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 0.3,
+          "low": 0,
+          "high": 4
+        },
+        "othersWait": {
+          "middle": 147.7,
+          "low": 44.2,
+          "high": 491.1
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a rush of 1.5 times",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 11.1,
+          "low": 4.9,
+          "high": 34.1
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a rush of 1.5 times",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 26.3,
+          "low": 4.8,
+          "high": 81.4
+        },
+        "othersWait": {
+          "middle": 9.8,
+          "low": 4.5,
+          "high": 29.4
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a rush of 3 times",
+      "none": {
+        "name": "a rush of 3 times",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 951.7,
+          "low": 906.2,
+          "high": 1026.6
+        },
+        "stillDown": 24
+      },
+      "line": {
+        "name": "a rush of 3 times",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 445.2,
+          "low": 285.7,
+          "high": 570.2
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a rush of 3 times",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 50.7,
+          "low": 8.7,
+          "high": 187.9
+        },
+        "othersWait": {
+          "middle": 1354.9,
+          "low": 634.5,
+          "high": 2103
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a rush of 3 times",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 408.2,
+          "low": 276.3,
+          "high": 582.6
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a rush of 3 times",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 722.7,
+          "low": 412,
+          "high": 1050.4
+        },
+        "othersWait": {
+          "middle": 429.2,
+          "low": 218.9,
+          "high": 557.1
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a third less room",
+      "none": {
+        "name": "a third less room",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 1.8,
+          "low": 1.3,
+          "high": 25.7
+        },
+        "stepAtTheEnd": {
+          "middle": 818.4,
+          "low": 714.5,
+          "high": 893.1
+        },
+        "stillDown": 24
+      },
+      "line": {
+        "name": "a third less room",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 1407.2,
+          "low": 1097.2,
+          "high": 1787.9
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a third less room",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 96.6,
+          "low": 18.6,
+          "high": 246.1
+        },
+        "othersWait": {
+          "middle": 2963.7,
+          "low": 2022.3,
+          "high": 3491.2
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.8
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a third less room",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 1354,
+          "low": 1098.6,
+          "high": 1776.5
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a third less room",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 1730.7,
+          "low": 1232.8,
+          "high": 2437.3
+        },
+        "othersWait": {
+          "middle": 1556.7,
+          "low": 1241.9,
+          "high": 2003.5
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.8,
+          "high": 0.9
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a third more room",
+      "none": {
+        "name": "a third more room",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 637.8,
+          "low": 0.9,
+          "high": 685
+        },
+        "stillDown": 20
+      },
+      "line": {
+        "name": "a third more room",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 25.1,
+          "low": 8.4,
+          "high": 49.3
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a third more room",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 3.2,
+          "low": 0,
+          "high": 19.7
+        },
+        "othersWait": {
+          "middle": 39.9,
+          "low": 16.5,
+          "high": 76.7
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a third more room",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 25,
+          "low": 8.4,
+          "high": 39.7
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a third more room",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 59.3,
+          "low": 10.7,
+          "high": 104.9
+        },
+        "othersWait": {
+          "middle": 11.4,
+          "low": 3.8,
+          "high": 31.4
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a quarter fewer places",
+      "none": {
+        "name": "a quarter fewer places",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 731.4,
+          "low": 670.2,
+          "high": 793.1
+        },
+        "stillDown": 24
+      },
+      "line": {
+        "name": "a quarter fewer places",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 845.5,
+          "low": 527.5,
+          "high": 1108.8
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.8,
+          "high": 0.9
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a quarter fewer places",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 29.5,
+          "low": 3.1,
+          "high": 129.3
+        },
+        "othersWait": {
+          "middle": 2282.7,
+          "low": 1264.6,
+          "high": 2769.9
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.7,
+          "high": 0.7
+        },
+        "stepAtTheEnd": {
+          "middle": 0.7,
+          "low": 0.6,
+          "high": 0.7
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a quarter fewer places",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 795.6,
+          "low": 447.5,
+          "high": 1118.5
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.8,
+          "high": 0.8
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a quarter fewer places",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 865.3,
+          "low": 548.7,
+          "high": 1390.2
+        },
+        "othersWait": {
+          "middle": 870.2,
+          "low": 483,
+          "high": 1237.3
+        },
+        "stepBefore": {
+          "middle": 0.7,
+          "low": 0.7,
+          "high": 0.8
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.8,
+          "high": 0.8
+        },
+        "stillDown": 0
+      }
+    },
+    {
+      "size": "a quarter more places",
+      "none": {
+        "name": "a quarter more places",
+        "rule": "none",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 0,
+          "low": 0,
+          "high": 0
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 731.4,
+          "low": 670.2,
+          "high": 793.1
+        },
+        "stillDown": 24
+      },
+      "line": {
+        "name": "a quarter more places",
+        "rule": "line",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 51.6,
+          "low": 15.6,
+          "high": 94.1
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1.1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1.1
+        },
+        "stillDown": 0
+      },
+      "lineFake": {
+        "name": "a quarter more places",
+        "rule": "line",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 15.7,
+          "low": 0.2,
+          "high": 46.2
+        },
+        "othersWait": {
+          "middle": 88.3,
+          "low": 46.7,
+          "high": 141.9
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stillDown": 0
+      },
+      "pay": {
+        "name": "a quarter more places",
+        "rule": "pay",
+        "cheats": 0,
+        "cheat": "honest",
+        "cheatWaits": null,
+        "othersWait": {
+          "middle": 51.6,
+          "low": 23.4,
+          "high": 89.5
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1.1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stillDown": 0
+      },
+      "payFake": {
+        "name": "a quarter more places",
+        "rule": "pay",
+        "cheats": 1,
+        "cheat": "fake",
+        "cheatWaits": {
+          "middle": 204.7,
+          "low": 113.2,
+          "high": 337.5
+        },
+        "othersWait": {
+          "middle": 32.2,
+          "low": 17.7,
+          "high": 70.2
+        },
+        "stepBefore": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 1
+        },
+        "stepAtTheEnd": {
+          "middle": 0.8,
+          "low": 0.7,
+          "high": 0.9
+        },
+        "stillDown": 0
+      }
+    }
+  ]
+}

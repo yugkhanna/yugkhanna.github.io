@@ -62,6 +62,19 @@ describe("programs", () => {
     expect(statuses(1)).toContain("Update 4: nothing new");
   });
 
+  it("stays busy long after a rush, unless there is a line at the door", () => {
+    const queueAt = (mode: number) => {
+      const simulation = new Simulation("rush");
+      simulation.setMode(mode);
+      simulation.advance(450);
+      return Number(
+        /over: (\d+) in the queue/.exec(simulation.getStatus())?.[1],
+      );
+    };
+    expect(queueAt(0)).toBeGreaterThan(15);
+    expect(queueAt(1)).toBeLessThan(5);
+  });
+
   it("puts out a lamp for every one past the limit, unless they share", () => {
     const darkCounts = (mode: number) => {
       const simulation = new Simulation("lamps");
